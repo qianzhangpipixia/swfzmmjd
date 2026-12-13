@@ -2,7 +2,7 @@
  * 作用：装到桌面后离线也能用；联网时优先取新版本页面，同时把新版本缓存下来。
  * 更新：一般直接替换 index.html 即可（页面走“缓存优先 + 后台更新”）。
  */
-const VER = 'swfz-v2.4';
+const VER = 'swfz-v2.5';
 const CORE = [
   './',
   './index.html',
