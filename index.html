@@ -227,6 +227,7 @@ td.r,th.r{text-align:right}
 .gtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .gname{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .glink{border:0;background:var(--red-soft);color:var(--red);font:inherit;font-size:11px;padding:2px 7px;border-radius:99px;cursor:pointer}
+.glink.done{background:#e8f1ea;color:#2c6a3f;cursor:default}
 .gstat{text-align:right;white-space:nowrap;font-size:11.5px;color:var(--ink3);line-height:1.55}
 .gstat b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
 .gdesc{font-size:11.5px;color:var(--ink3);line-height:1.72;margin-top:5px}
@@ -268,6 +269,14 @@ td.r,th.r{text-align:right}
 .gub-k{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11.5px}
 .gub-k.ok{background:#e7f0e2;border-color:#cfe0c7;color:#4c6c45}
 .guban .btn{margin-left:auto;padding:4px 9px;font-size:11.5px}
+/* 非课程学分项：成长档案自动认定 */
+.autobox{background:#fbf7ee;border:1px solid #eadfca;border-radius:12px;padding:11px 12px;margin:2px 0 10px;display:flex;flex-direction:column;gap:9px}
+.autobox.ok{background:#f2f7ef;border-color:#cfe0c7}
+.autobox .auto-h{font-size:12px;color:var(--ink3);letter-spacing:.02em}
+.autobox .auto-chips{display:flex;flex-wrap:wrap;gap:7px}
+.autobox .auto-note{font-size:13px;color:var(--ink2);line-height:1.6}
+.autobox .auto-note b{color:var(--ink)}
+.autobox .btn{align-self:flex-start;padding:6px 12px;font-size:12.5px}
 #stat-growth .sg-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);color:var(--ink2)}
 #stat-growth .sg-row:last-child{border-bottom:0}
 #stat-growth .sg-row b{font-variant-numeric:tabular-nums}
@@ -887,7 +896,7 @@ dxyyFz:[["英语演讲",2,"3"]],
 /* 公共数学课（E 级别 · 3 学分） */
 sx:[["大学文科数学",3,"1"],["量化推理",3,"1"]],
 /* 人工智能与数据技术平台课 */
-ai:[["人工智能与数据技术基础",2,"1-2"],["Python程序设计",2,"1-3"],["数据管理与数据挖掘",2,"—"],["数据思维",2,"—"],["AI数据处理基础：Python数据分析",2,"—"],["人工智能与机器学习",2,"—"],["人工智能与大模型应用",2,"—"],["智能媒体生成与应用实践",2,"—"],["网页设计与编程",2,"—"],["移动App开发",2,"—"]],
+ai:[["人工智能与数据技术基础",2,"1-2"],["Python程序设计",2,"1-3"],["数据管理与数据挖掘",2,"1-3"],["数据思维",2,"1-3"],["AI数据处理基础：Python数据分析",2,"1-3"],["人工智能与机器学习",2,"1-3"],["人工智能与大模型应用",2,"1-3"],["智能媒体生成与应用实践",2,"1-3"],["网页设计与编程",2,"1-3"],["移动App开发",2,"1-3"]],
 /* 公共体育课 */
 ty:[["足球",1,"1-4"],["篮球",1,"1-4"],["排球",1,"1-4"],["游泳",1,"1-4"],["太极拳",1,"1-4"],["健美操",1,"1-4"],["体育运动基础",1,"1-4"],["田径",1,"1-4"],["体质健康",1,"1-4"],["啦啦操",1,"1-4"],["瑜伽",1,"1-4"],["体育舞蹈",1,"1-4"],["健美",1,"1-4"],["中华韵",1,"1-4"],["五禽戏",1,"1-4"],["养生",1,"1-4"],["太极剑",1,"1-4"],["乒乓球",1,"1-4"],["网球",1,"1-4"],["羽毛球",1,"1-4"],["羽毛球进阶",1,"1-4"],["篮球进阶",1,"1-4"],["匹克球",1,"1-4"],["气排球",1,"1-4"],["高尔夫",1,"1-4"],["棒垒球",1,"1-4"],["散打",1,"1-4"],["跆拳道",1,"1-4"],["拓展训练",1,"1-4"],["篮球裁判",1,"1-4"],["定向运动",1,"1-4"],["轮滑",1,"1-4"],["田径理论与裁判法实践",1,"1-4"]],
 /* 专业基础课 · 法学类（16 学分） */
@@ -1092,6 +1101,11 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } };
 
+/* 非课程学分项：达成「成长档案」里的目标后自动认定学分，不再列课程清单 */
+const AUTO_UNITS = {zyz:'vol', ld:'lab', zy:'career', tscp:['lect1','lect2'], yjxl:['research']};
+const AUTO_NAMES = {zyz:['志愿服务'], ld:['劳动教育'], zy:['职业生涯教育'], tscp:['专业特色创新训练'], yjxl:['研究训练']};
+const autoIdsOf = id => AUTO_UNITS[id] ? (Array.isArray(AUTO_UNITS[id]) ? AUTO_UNITS[id] : [AUTO_UNITS[id]]) : null;
+
 /* 兼容旧数据：补齐预选课结构 */
 function normState(o){
   o = (o && typeof o === 'object' && Array.isArray(o.records)) ? o : {records: []};
@@ -1123,6 +1137,10 @@ function normState(o){
   /* v2.2 把「美育讲座 / 艺术实践」拆成两项：旧记录与目标归到「美育讲座」 */
   o.growth.logs.forEach(l => { if (l.item === 'art') l.item = 'art1'; });
   if (o.growth.targets.art != null && o.growth.targets.art1 == null) o.growth.targets.art1 = o.growth.targets.art;
+  /* v2.7：非课程项改由成长档案自动认定，清掉旧的「认定」占位课程记录与预选 */
+  const names = n => AUTO_NAMES[n] || [];
+  o.records = o.records.filter(r => !AUTO_UNITS[r.unit] || r.custom || !names(r.unit).includes(String(r.name)));
+  Object.keys(o.plan.picks).forEach(k => { if (AUTO_UNITS[k]) delete o.plan.picks[k]; });
   return o;
 }
 function load(){
@@ -1172,7 +1190,15 @@ const recUnitName = r => r.unitName || unitOf(r.unit).name;
 const recInScope = r => recMatch(unitOf(r.unit), r);
 const recsOf = id => state.records.filter(r => r.unit === id);
 const matchedRecs = u => recsOf(u.id).filter(r => recMatch(u, r));
-const sumOf = id => creditSum(matchedRecs(unitOf(id)));
+const autoDone = u => {
+  const ids = autoIdsOf(u.id);
+  return !!ids && ids.every(id => { const it = gItemOf(id); return it && gDoneOf(it); });
+};
+const autoCreditsOf = u => (autoIdsOf(u.id) && autoDone(u)) ? u.need : 0;
+const sumOf = id => {
+  const u = unitOf(id);
+  return (u && autoIdsOf(u.id) ? autoCreditsOf(u) : 0) + creditSum(matchedRecs(u));
+};
 const totalEarned = () => creditSum(state.records);
 const outScopeCredits = () => creditSum(state.records.filter(r => !recInScope(r)));
 const cappedOf = u => Math.min(sumOf(u.id), u.need);
@@ -1241,6 +1267,11 @@ function render(){
   renderBackups();
   renderGrowth();
   save();
+}
+
+/* 成长档案有改动时，同步刷新学分进度/头部/统计（自动认定会直接影响学分） */
+function refreshCreditsView(){
+  try { renderHeader(); renderBlocks(); renderStats(); } catch (_) {}
 }
 
 /* 预演某个语种方向的课程清单，不改动当前方向 */
@@ -1336,15 +1367,38 @@ function unitHTML(u, open){
     </div>
     <div class="ubody">
       <div class="req">${esc(u.req)}</div>
-      ${growthBanner(u)}
-      ${u.rules ? ruleChecks(u) : ''}
-      ${u.groups.map(g => courseGroup(u, g)).join('')}
-      ${customBlock(u)}
+      ${autoIdsOf(u.id) ? autoPanel(u) : `
+        ${growthBanner(u)}
+        ${u.rules ? ruleChecks(u) : ''}
+        ${u.groups.map(g => courseGroup(u, g)).join('')}
+        ${customBlock(u)}`}
       <div class="uactions">
-        <button class="btn" data-add="${u.id}">+ 手工登记课程</button>
+        ${autoIdsOf(u.id) ? '' : `<button class="btn" data-add="${u.id}">+ 手工登记课程</button>`}
         <span class="uremain ${done ? 'ok' : ''}">${done ? '本项学分已满' : `还差 <b class="num">${fmt(remain)}</b> 学分`}</span>
       </div>
     </div>
+  </div>`;
+}
+/* 非课程项：只显示成长档案进度，达成即自动计学分 */
+function autoPanel(u){
+  const ids = autoIdsOf(u.id), done = autoDone(u);
+  const chips = ids.map(id => {
+    const it = gItemOf(id);
+    if (!it) return '';
+    const ok = gDoneOf(it);
+    const txt = it.type === 'vol' ? `${fmt(gSumOf(id))}/${it.hours} 小时 · ${gLogsOf(id).length}/${it.times} 次`
+      : it.type === 'hours' ? `${fmt(gSumOf(id))}/${gTargetOf(it)} ${it.unit}`
+      : it.type === 'count' ? `${fmt(gSumOf(id))}/${gTargetOf(it)} ${it.unit || '次'}`
+      : `${gChecksAll(it).filter(c => state.growth.checks[id + '.' + c[0]]).length}/${gChecksAll(it).length} 个环节`;
+    return `<span class="gub-k${ok ? ' ok' : ''}">${ok ? '✓ ' : ''}${esc(it.title)} ${txt}</span>`;
+  }).join('');
+  return `<div class="autobox${done ? ' ok' : ''}">
+    <div class="auto-h">非课程学分项 · 按「成长档案」自动认定</div>
+    <div class="auto-chips">${chips}</div>
+    <div class="auto-note">${done
+      ? `已自动计入 <b>${u.need}</b> 学分，不需要在课程清单里勾选。`
+      : `达成后自动计 <b>${u.need}</b> 学分；在「成长」里记够即可，学分进度会实时变化。`}</div>
+    <button class="btn" data-gub="${ids[0]}">去成长档案记录 →</button>
   </div>`;
 }
 
@@ -1710,6 +1764,7 @@ function renderPlan(){
   const noSys = [];
   let html = '', shown = 0;
   UNITS.forEach(u => {
+    if (AUTO_UNITS[u.id]) return;
     u.all.forEach(cs => { if (!cs.terms.length && !TBD(cs) && !noSys.includes(cs.name)) noSys.push(cs.name); });
     const reg = sumOf(u.id);
     if (hideFull && reg >= u.need - 1e-9) return;
@@ -1768,6 +1823,7 @@ $('#btn-plan-must').onclick = () => {
   const arr = state.plan.picks[t] || (state.plan.picks[t] = []);
   let n = 0;
   UNITS.forEach(u => {
+    if (AUTO_UNITS[u.id]) return;
     if (u.kind !== 'must') return;
     u.all.forEach(cs => {
       if (!cs.terms.includes(t) || isRegistered(u, cs.name)) return;
@@ -1943,7 +1999,7 @@ const GROWTH_GROUPS = [
   ['extra','证书与荣誉','不算学分，但以后写简历用得上']
 ];
 /* 学分项 → 成长档案的对应关系：在这些学分项里显示实践进度并可跳转 */
-const GROWTH_LINKS = {zyz: ['vol'], ld: ['lab'], zy: ['career'], sx: ['intern'], bylw: ['thesis']};
+const GROWTH_LINKS = {zyz: ['vol'], ld: ['lab'], zy: ['career'], tscp: ['lect1', 'lect2'], yjxl: ['research'], sx2: ['intern'], bylw: ['thesis']};
 function growthBanner(u){
   const ids = GROWTH_LINKS[u.id];
   if (!ids) return '';
@@ -1995,7 +2051,7 @@ function gPctOf(it){
   }
   if (it.type === 'vol'){
     const p1 = Math.min(1, gSumOf(it.id) / it.hours), p2 = Math.min(1, gLogsOf(it.id).length / it.times);
-    return Math.round((p1 + p2) / 2 * 100);
+    return Math.round(Math.min(p1, p2) * 100);
   }
   const t = gTargetOf(it);
   return t > 0 ? Math.min(100, Math.round(gSumOf(it.id) / t * 100)) : 0;
@@ -2017,7 +2073,7 @@ function gPendOf(it){
   }
   if (it.type === 'vol'){
     const h = Math.max(0, it.hours - gSumOf(it.id)), n = Math.max(0, it.times - gLogsOf(it.id).length);
-    return (h || n) ? `还差 ${fmt(h)} 小时 / ${n} 次` : '';
+    return h && n ? `还差 ${fmt(h)} 小时 / ${n} 次` : h ? `还差 ${fmt(h)} 小时` : n ? `还差 ${n} 次` : '';
   }
   if (it.type === 'honors') return state.growth.honors.length ? '' : '还没记证书';
   const t = gTargetOf(it);
@@ -2036,7 +2092,9 @@ function gCard(it){
         <div class="gname">${esc(it.title)}
           ${done ? '<span class="gtag ok">已完成</span>' : ''}
           ${it.type === 'count' && !t ? '<span class="gtag">仅计数</span>' : ''}
-          ${it.link ? `<button class="glink" data-goto="${it.link}">去登记学分</button>` : ''}
+      ${it.link ? (autoIdsOf(it.link) && gDoneOf(it)
+        ? `<span class="glink done">已自动计入学分</span>`
+        : `<button class="glink" data-goto="${it.link}">${autoIdsOf(it.link) ? '看学分进度' : '去登记学分'}</button>`) : ''}
         </div>
         <div class="gdesc">${esc(it.desc || '')}</div>
       </div>
@@ -2103,27 +2161,27 @@ function renderGrowth(){
   }).join('');
   $$('#panel-growth [data-gchk]').forEach(el => el.onchange = () => {
     state.growth.checks[el.dataset.gchk] = el.checked;
-    save(); renderGrowth();
+    save(); refreshCreditsView(); renderGrowth();
   });
   $$('#panel-growth [data-gt]').forEach(el => el.onchange = () => {
     state.growth.targets[el.dataset.gt] = Math.max(0, Number(el.value) || 0);
-    save(); renderGrowth();
+    save(); refreshCreditsView(); renderGrowth();
   });
   $$('#panel-growth [data-gadd]').forEach(el => el.onclick = () => gOpenModal(el.dataset.gadd));
   $$('#panel-growth [data-gquick]').forEach(el => el.onclick = () => {
     const it = gItemOf(el.dataset.gquick); if (!it) return;
     state.growth.logs.push({id: uid(), item: it.id, date: todayStr(), amount: 1, title: it.title, note: ''});
-    save(); renderGrowth(); toast(`已记「${it.title}」+1 ${it.unit || '次'}`);
+    save(); refreshCreditsView(); renderGrowth(); toast(`已记「${it.title}」+1 ${it.unit || '次'}`);
   });
   $$('#panel-growth [data-gdel]').forEach(el => el.onclick = () => {
     if (!confirm('删除这条记录？')) return;
     state.growth.logs = state.growth.logs.filter(x => x.id !== el.dataset.gdel);
-    save(); renderGrowth(); toast('已删除这条记录');
+    save(); refreshCreditsView(); renderGrowth(); toast('已删除这条记录');
   });
   $$('#panel-growth [data-gdel-hon]').forEach(el => el.onclick = () => {
     if (!confirm('删除这条证书 / 荣誉？')) return;
     state.growth.honors = state.growth.honors.filter(x => x.id !== el.dataset.gdelHon);
-    save(); renderGrowth(); toast('已删除');
+    save(); refreshCreditsView(); renderGrowth(); toast('已删除');
   });
   $$('#panel-growth [data-gdel-item]').forEach(el => el.onclick = () => {
     const id = el.dataset.gdelItem;
@@ -2131,7 +2189,7 @@ function renderGrowth(){
     state.growth.custom = state.growth.custom.filter(x => x.id !== id);
     state.growth.logs = state.growth.logs.filter(x => x.item !== id);
     delete state.growth.targets[id];
-    save(); renderGrowth(); toast('已删除该目标');
+    save(); refreshCreditsView(); renderGrowth(); toast('已删除该目标');
   });
   $$('#panel-growth [data-goto]').forEach(el => el.onclick = () => {
     showTab('plan');
@@ -2173,12 +2231,12 @@ $('#gm-ok').onclick = () => {
   if (!name) return toast('请填写名称');
   if (it.type === 'honors'){
     state.growth.honors.push({id: uid(), date, title: name, cat: $('#gm-cat').value, note});
-    gClose(); save(); renderGrowth(); toast('已记下「' + name + '」');
+    gClose(); save(); refreshCreditsView(); renderGrowth(); toast('已记下「' + name + '」');
   } else {
     const amt = Number($('#gm-amt').value);
     if (!(amt > 0)) return toast('数量需大于 0');
     state.growth.logs.push({id: uid(), item: it.id, date, amount: amt, title: name, note});
-    gClose(); save(); renderGrowth();
+    gClose(); save(); refreshCreditsView(); renderGrowth();
     toast(`已记「${it.title}」+${fmt(amt)} ${it.unit || ''}`);
   }
 };
@@ -2189,7 +2247,7 @@ $('#gc-add').onclick = () => {
   if (!name) return toast('请填写自定义目标名称');
   state.growth.custom.push({id: 'cg' + uid(), title: name, unit, target});
   $('#gc-name').value = ''; $('#gc-target').value = ''; $('#gc-unit').value = '';
-  save(); renderGrowth(); toast(`已添加「${name}」`);
+  save(); refreshCreditsView(); renderGrowth(); toast(`已添加「${name}」`);
 };
 function growthCsvOf(){
   const lines = [['日期','项目','内容','数量','单位','备注']];
@@ -2471,7 +2529,7 @@ if ($col) $col.onclick = () => { $$('.unit').forEach(u => u.classList.remove('op
 if (window.__jsWarn && !document.querySelector('#blocks .unit')) window.__jsWarn('课程清单未能生成');
 
 /* ================= 装到桌面（PWA） ================= */
-const APP_VER = '2.5';
+const APP_VER = '2.9';
 const $ver = $('#ver'); if ($ver) $ver.textContent = 'v' + APP_VER;
 const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
