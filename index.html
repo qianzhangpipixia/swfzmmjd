@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9d1c2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="咪咪助手">
+<meta name="application-name" content="咪咪助手">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/jpeg;base64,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">
+<meta name="description" content="2026 级涉外法治创新人才班培养方案学分登记册">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%239d1c2e'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E6%B6%89%3C/text%3E%3C/svg%3E">
+<title>涉外法治 · 学分登记册 | 2026级培养方案</title>
+<style>
+:root{
+  --paper:#f5f2ec; --card:#fffdf9; --ink:#1b1f24; --ink2:#5d646d; --ink3:#8b9199;
+  --line:#e6dfd3; --line2:#f0ebe1;
+  --red:#9d1c2e; --red-soft:#f7e9e9; --navy:#1d3a5c; --navy-soft:#eaeff5;
+  --gold:#a8802f; --gold-soft:#f8f1e0; --green:#2f6b4f; --green-soft:#e9f2ec;
+  --shadow:0 1px 2px rgba(27,31,36,.04), 0 8px 24px -12px rgba(27,31,36,.14);
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.6; padding:0 0 64px;
+  -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent;
+}
+.serif{font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.hide-m{display:inline-flex}
+
+/* ---------- header ---------- */
+header{background:linear-gradient(180deg,#fffefb 0%,#fbf8f2 100%);border-bottom:1px solid var(--line);position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--red) 0%,var(--red) 18%,var(--gold) 18%,var(--gold) 30%,transparent 30%)}
+.hd{display:flex;gap:28px;align-items:flex-start;padding:30px 22px 26px}
+.hd-main{flex:1;min-width:0}
+.school{font-size:12px;letter-spacing:.24em;color:var(--ink3);margin-bottom:10px;text-transform:uppercase}
+h1{font-size:31px;line-height:1.2;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1 .badge{font-size:11px;font-weight:500;letter-spacing:.1em;color:#fff;background:var(--red);padding:3px 9px;border-radius:4px;position:relative;top:1px}
+.sub{margin-top:12px;color:var(--ink2);font-size:13.5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--ink2)}
+.chip b{color:var(--ink);font-weight:600}
+.langrow{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.langrow .ll{font-size:12px;color:var(--ink3);letter-spacing:.04em}
+.langseg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.langseg button{border:0;background:none;font:inherit;font-size:12.5px;color:var(--ink2);padding:5px 12px;border-radius:8px;cursor:pointer;transition:.16s}
+.langseg button:hover{color:var(--ink)}
+.langseg button.on{background:var(--red);color:#fff;font-weight:600}
+.langnote{font-size:12px;color:var(--ink3)}
+.hd-stats{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 15px;min-width:104px}
+.stat .k{font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+.stat .v{font-size:21px;font-weight:600;line-height:1.35}
+.stat .v small{font-size:11.5px;color:var(--ink3);font-weight:400;margin-left:2px}
+
+/* ring */
+.ring-box{flex:0 0 auto;text-align:center;padding-top:4px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{transform:rotate(-90deg)}
+.ring .ctr{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ring .pct{font-size:27px;font-weight:600;line-height:1}
+.ring .pct span{font-size:13px;font-weight:400;color:var(--ink3)}
+.ring .lbl{font-size:11px;color:var(--ink3);letter-spacing:.08em}
+.ring-cap{margin-top:8px;font-size:12px;color:var(--ink2)}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:30;background:rgba(245,242,236,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:22px}
+.tabs .wrap{display:flex;gap:4px;align-items:center;height:52px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;font:inherit;font-size:14px;color:var(--ink2);padding:8px 16px;border-radius:8px;cursor:pointer;transition:.18s;position:relative}
+.tab:hover{color:var(--ink);background:#fff}
+.tab.on{color:var(--red);background:#fff;box-shadow:var(--shadow);font-weight:600}
+.tab-spacer{flex:1}
+.tab-tool{font-size:12px;color:var(--ink3);display:flex;gap:14px}
+.tab-tool kbd{font-family:inherit;background:#fff;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:11px}
+
+/* ---------- blocks ---------- */
+.panel{display:none;padding-top:26px}
+.panel.on{display:block}
+.block{margin-bottom:26px}
+.block-head{display:flex;align-items:flex-end;gap:14px;padding:0 4px 11px;border-bottom:2px solid var(--line);margin-bottom:16px}
+.block-head h2{font-size:18px;font-weight:600;letter-spacing:.02em}
+.block-head .hint{font-size:12.5px;color:var(--ink3);padding-bottom:3px}
+.block-head .bh-r{margin-left:auto;display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--ink2);padding-bottom:0}
+.block-head .bh-r b{font-size:19px;color:var(--ink);font-weight:600}
+.block-bar{height:3px;background:var(--line2);border-radius:2px;margin-bottom:16px;overflow:hidden}
+.block-bar i{display:block;height:100%;border-radius:2px;background:var(--red);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.block-bar.b2 i{background:var(--navy)} .block-bar.b3 i{background:var(--gold)}
+
+/* unit card */
+.unit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden;transition:.2s}
+.unit:hover{border-color:#d9d1c2;box-shadow:var(--shadow)}
+.unit.done{background:linear-gradient(180deg,#fffdf9,#fbfdfa)}
+.uhead{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.uhead .caret{width:16px;height:16px;flex:0 0 16px;color:var(--ink3);transition:transform .22s}
+.unit.open .uhead .caret{transform:rotate(90deg)}
+.uname{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.utag{font-size:10.5px;padding:1px 7px;border-radius:4px;letter-spacing:.04em;border:1px solid transparent;flex:0 0 auto}
+.utag.must{background:var(--red-soft);color:var(--red);border-color:#efd4d6}
+.utag.pick{background:var(--navy-soft);color:var(--navy);border-color:#d7e2ee}
+.utag.free{background:var(--gold-soft);color:#8a6620;border-color:#ecdfc2}
+.utag.mile{background:#eef1f3;color:#4a525c;border-color:#e2e7ec}
+.upbar{flex:1;height:6px;background:var(--line2);border-radius:3px;overflow:hidden;min-width:40px}
+.upbar i{display:block;height:100%;border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ucred{font-size:13px;color:var(--ink2);white-space:nowrap;letter-spacing:.01em}
+.ucred b{color:var(--ink);font-weight:600}
+.ucred .over{color:var(--green);font-size:11.5px}
+.ustate{font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap;flex:0 0 auto}
+.st-done{background:var(--green-soft);color:var(--green)}
+.st-doing{background:var(--gold-soft);color:#8a6620}
+.st-none{background:#f1f2f4;color:#7a828b}
+
+/* unit body */
+.ubody{display:none;padding:2px 16px 16px;border-top:1px dashed var(--line2)}
+.unit.open .ubody{display:block}
+.req{background:#faf7f1;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:9px 12px;font-size:12.5px;color:var(--ink2);line-height:1.75;margin:12px 0 14px;white-space:pre-line}
+.rules{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.rule{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink3);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.rule em{font-style:normal;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rule.ok{color:var(--green);border-color:#cfe2d7;background:var(--green-soft)}
+.rule.ok em{color:var(--green)}
+.cgroup{margin:0 0 10px}
+.cgroup-h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);letter-spacing:.05em;margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line2)}
+.cgroup-h b{color:var(--ink2);font-weight:600;font-size:12.5px;letter-spacing:0}
+.cgroup-h .n{margin-left:auto;font-size:11.5px}
+.crow{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;transition:.15s;font-size:13.5px}
+.crow:hover{background:#faf7f1}
+.crow.on{background:#fcfaf4}
+.cbox{appearance:none;width:17px;height:17px;flex:0 0 17px;border:1.5px solid #c9c1b2;border-radius:4px;cursor:pointer;position:relative;transition:.15s;background:#fff}
+.cbox:hover{border-color:var(--red)}
+.cbox:checked{background:var(--red);border-color:var(--red)}
+.cbox:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.cname{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.cname .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ttag{flex:0 0 auto;font-size:11px;line-height:1.6;color:var(--ink3);background:#f3efe6;border-radius:4px;padding:0 6px;white-space:nowrap;font-weight:400}
+.ttag.must{color:var(--red);background:var(--red-soft)}
+.ttag.done{color:var(--green);background:var(--green-soft)}
+.ttag.gold{color:#8a6620;background:var(--gold-soft)}
+.ttag.mine{color:var(--navy);background:var(--navy-soft)}
+.crow.on .cname{color:var(--ink);font-weight:500}
+.crow.offl{opacity:.55}
+.ccr{font-size:12px;color:var(--ink3);width:42px;text-align:right;flex:0 0 42px}
+.cterm{font-size:11.5px;color:var(--ink3);width:70px;flex:0 0 70px;text-align:right;margin-right:10px}
+.cgrade{width:58px;flex:0 0 58px;border:1px solid #e7dfd2;background:#fdfbf7;border-radius:6px;padding:3px 6px;font:inherit;font-size:12.5px;text-align:center;color:var(--ink)}
+.cgrade:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,58,92,.08)}
+.cgrade:disabled{opacity:0;pointer-events:none}
+.cdel{border:0;background:none;color:var(--ink3);cursor:pointer;font-size:15px;line-height:1;padding:2px 4px;border-radius:4px;opacity:0;transition:.15s}
+.crow:hover .cdel{opacity:1}
+.cdel:hover{color:var(--red);background:var(--red-soft)}
+.uactions{display:flex;gap:8px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line2);flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:12.5px;padding:6px 12px;border-radius:8px;cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:5px}
+.btn[hidden]{display:none!important}
+.btn:hover{color:var(--red);border-color:#e3c9cc;background:#fffaf9}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#8a1828;color:#fff}
+.btn.ghost{background:transparent}
+.uremain{font-size:12px;color:var(--ink3);margin-left:auto}
+.uremain b{color:var(--red);font-weight:600}
+.uremain.ok b{color:var(--green)}
+
+/* ---------- table ---------- */
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px 9px 34px;font:inherit;font-size:13px}
+.search input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,58,92,.07)}
+.search svg{position:absolute;left:11px;top:10px;color:var(--ink3)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13px}
+thead th{background:#faf7f1;text-align:left;font-weight:600;font-size:12px;color:var(--ink2);padding:11px 12px;border-bottom:1px solid var(--line);letter-spacing:.03em;white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fdfbf6}
+td.r,th.r{text-align:right}
+.tnum-in{width:52px;border:1px solid #eee7da;background:#fdfbf7;border-radius:6px;padding:2px 5px;font:inherit;font-size:13px;text-align:center;color:var(--ink)}
+.tnum-in.tterm{width:64px;text-align:left}
+.tnum-in::-webkit-inner-spin-button,.tnum-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#table-box .cdel{opacity:1}
+.tnum-in:hover{border-color:var(--line)}
+.tnum-in:focus{outline:none;border-color:var(--navy);background:#fff}
+.modtag{font-size:11px;padding:2px 7px;border-radius:4px;background:#f2f0eb;color:var(--ink2);white-space:nowrap}
+.modtag.alt{background:#f7efe2;color:#8a6a35}
+.empty{padding:44px 16px;text-align:center;color:var(--ink3);font-size:13px}
+.empty b{display:block;color:var(--ink2);font-size:14px;margin-bottom:6px}
+.mbar{display:none}
+
+/* ---------- stats ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}
+.card h3{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.card .cdesc{font-size:12px;color:var(--ink3);margin-bottom:14px}
+.big-num{font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.big-num small{font-size:13px;color:var(--ink3);font-weight:400;margin-left:3px}
+.kv{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line2);color:var(--ink2)}
+.kv:last-child{border:0}
+.kv b{color:var(--ink);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:14px;height:156px;padding-top:6px}
+.bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bar-col .bb{width:100%;max-width:48px;background:linear-gradient(180deg,#c9d6e4,#e6edf4);border-radius:5px 5px 0 0;position:relative;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.bar-col.cur .bb{background:linear-gradient(180deg,var(--navy),#446b96)}
+.bar-col .bv{font-size:11px;color:var(--ink2)}
+.bar-col .bl{font-size:11px;color:var(--ink3)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dl-btn{display:flex;flex-direction:column;gap:3px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;text-align:left;transition:.16s}
+.dl-btn:hover{border-color:#d8cfbe;box-shadow:var(--shadow);transform:translateY(-1px)}
+.dl-btn b{font-size:13px;font-weight:600;color:var(--ink)}
+.dl-btn span{font-size:11.5px;color:var(--ink3)}
+
+/* ---------- 成长档案 ---------- */
+.ghero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0 4px}
+.ghero .gn{font-size:22px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.ghero .gn small{font-size:11.5px;font-weight:400;color:var(--ink3);margin-left:3px}
+.ghero .gl{font-size:11px;color:var(--ink3);margin-top:2px}
+.gtip{grid-column:1/-1;font-size:12px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:9px;margin-top:4px;line-height:1.75}
+.gtip b{color:var(--red);font-weight:600}
+.gsec{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gsec h2{font-size:15.5px;font-weight:600;color:var(--ink)}
+.gsec span{font-size:11.5px;color:var(--ink3)}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.gcard.done{border-color:#d5e2cd;background:linear-gradient(180deg,#fbfdf8,#fff)}
+.gtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.gname{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.glink{border:0;background:var(--red-soft);color:var(--red);font:inherit;font-size:11px;padding:2px 7px;border-radius:99px;cursor:pointer}
+.gstat{text-align:right;white-space:nowrap;font-size:11.5px;color:var(--ink3);line-height:1.55}
+.gstat b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+.gdesc{font-size:11.5px;color:var(--ink3);line-height:1.72;margin-top:5px}
+.gbar{height:5px;background:#eee7db;border-radius:99px;margin-top:11px;overflow:hidden}
+.gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#c25a4a);border-radius:99px}
+.gcard.done .gbar i{background:linear-gradient(90deg,#5c8552,#8aa97c)}
+.gacts{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px;align-items:center}
+.gacts .btn{padding:5px 10px;font-size:12px}
+.gt-lab{font-size:11.5px;color:var(--ink3)}
+.gt{width:50px;border:1px solid var(--line);border-radius:6px;padding:3px 4px;font:inherit;font-size:12px;text-align:center;background:#fff}
+.gt::-webkit-inner-spin-button,.gt::-webkit-outer-spin-button,#gc-target::-webkit-inner-spin-button,#gc-target::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.gchk{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:12.5px;color:var(--ink2)}
+.gchk input{width:17px;height:17px;accent-color:var(--red);flex:none}
+.glogs{margin-top:10px;border-top:1px dashed var(--line);padding-top:4px}
+.glog{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:12px;color:var(--ink2);border-bottom:1px dashed #f3ede2}
+.glog:last-child{border-bottom:0}
+.glog .d{color:var(--ink3);font-variant-numeric:tabular-nums;flex:none;width:78px}
+.glog .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.glog .t b{font-weight:500;color:var(--ink)}
+.glog .v{font-weight:600;color:var(--red);white-space:nowrap}
+.glog .x{border:0;background:none;color:var(--ink3);cursor:pointer;font-size:15px;line-height:1;padding:0 2px}
+.gempty{font-size:12px;color:var(--ink3);padding:9px 0}
+.gadd{display:grid;grid-template-columns:1.4fr .7fr .7fr auto;gap:8px;margin:18px 0 6px}
+.gadd input{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font:inherit;font-size:12.5px;min-width:0;width:100%;box-sizing:border-box}
+.gadd .btn{padding:8px 12px}
+.gtag{font-size:10.5px;background:var(--paper2,#f2ede2);color:var(--ink3);border-radius:99px;padding:2px 7px;font-weight:400}
+.gtag.ok{background:#e7f0e2;color:#4c6c45}
+.gjump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.gjump button{border:1px solid var(--line);background:#fff;border-radius:99px;font:inherit;font-size:11.5px;color:var(--ink2);padding:5px 10px;cursor:pointer;white-space:nowrap}
+.gjump button b{color:var(--red);font-variant-numeric:tabular-nums;margin-left:3px}
+.gmas{display:flex;align-items:center;gap:10px;margin:14px 0 10px}
+.gmas-av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px rgba(90,62,42,.18);flex:none;background:#e8dccb}
+.gmas-t{display:flex;flex-direction:column;line-height:1.35}
+.gmas-t b{font-size:13px;color:var(--ink)}
+.gmas-t span{font-size:11.5px;color:var(--ink3)}
+.gsec,.gcard{scroll-margin-top:66px}
+.guban{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:12px;color:var(--ink2);background:#fbf7ee;border:1px dashed #eadfca;border-radius:10px;padding:8px 10px;margin:0 0 12px;line-height:1.6}
+.guban .gub-l{color:var(--ink3);font-size:11.5px}
+.gub-k{background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 8px;font-size:11.5px}
+.gub-k.ok{background:#e7f0e2;border-color:#cfe0c7;color:#4c6c45}
+.guban .btn{margin-left:auto;padding:4px 9px;font-size:11.5px}
+#stat-growth .sg-row{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line);color:var(--ink2)}
+#stat-growth .sg-row:last-child{border-bottom:0}
+#stat-growth .sg-row b{font-variant-numeric:tabular-nums}
+#stat-growth .sg-go{margin-top:10px}
+@media(max-width:640px){
+  .ghero{grid-template-columns:repeat(3,1fr);padding:12px}
+  .ghero .gn{font-size:19px}
+  .gadd{grid-template-columns:1fr 1fr}
+  .gadd input:first-child{grid-column:1/-1}
+  .gadd .btn{grid-column:1/-1}
+  .glog .d{width:62px;font-size:11px}
+}
+
+/* ---------- modal ---------- */
+.mask{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(27,31,36,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.mask.on{display:flex}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:430px;box-shadow:0 24px 60px -16px rgba(0,0,0,.4);animation:pop .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal h3{font-size:16px;padding:20px 22px 4px;font-weight:600}
+.modal .mh{font-size:12px;color:var(--ink3);padding:0 22px 14px}
+.form{padding:0 22px 8px;display:grid;gap:12px}
+.fld{display:grid;gap:5px}
+.fld label{font-size:12px;color:var(--ink2)}
+.fld input,.fld select{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;font:inherit;font-size:13px}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,58,92,.07)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mfoot{padding:14px 22px 20px;display:flex;gap:10px;justify-content:flex-end}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#1b1f24;color:#fff;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;transition:.28s;z-index:99;pointer-events:none;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 未渲染 / 脚本异常提示 */
+.js-warn{display:none;margin:14px 0 0;padding:12px 14px;border:1px solid #efd4d6;background:var(--red-soft);color:#7d1a28;border-radius:10px;font-size:13px;line-height:1.7}
+.js-warn.on{display:block}
+.js-warn b{font-weight:600}
+
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.9}
+footer b{color:var(--ink2);font-weight:600}
+@media(max-width:820px){
+  .hd{flex-direction:column;gap:18px}
+  .hd-stats{gap:8px}
+  .stat{min-width:calc(50% - 4px);flex:1}
+  h1{font-size:24px}
+  .grid2{grid-template-columns:1fr}
+  .tab-tool{display:none}
+  .cterm{display:none}
+}
+@media print{
+  .tabs,.uactions,.cdel,.cgrade,.btn,.langrow,.psticky,.semgrid{display:none!important}
+  body{background:#fff}
+  .unit{break-inside:avoid}
+}
+
+/* ---------- PWA / 移动端 ---------- */
+@media(display-mode:standalone){
+  body{padding-top:env(safe-area-inset-top)}
+  .tabs{top:env(safe-area-inset-top)}
+}
+@media(max-width:640px){
+  body{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 14px}
+  .hide-m{display:none!important}
+  .tabs{background:var(--paper)}
+  .crow .cgrade{display:none}
+  header .hd{padding:13px 14px 11px}
+  h1{font-size:20px;gap:6px;line-height:1.25}
+  h1 .badge{font-size:9.5px;padding:2px 6px;letter-spacing:.06em}
+  .school{font-size:9.5px;letter-spacing:.16em;margin-bottom:3px}
+  .sub{gap:5px;font-size:11.5px;margin-top:7px}
+  .chip{font-size:11px;padding:2px 8px}
+  .langrow{gap:6px;margin-top:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .langrow::-webkit-scrollbar{display:none}
+  .langrow .ll{flex:0 0 auto;font-size:11px}
+  .langseg{flex:0 0 auto;flex-wrap:nowrap;padding:2px;gap:1px}
+  .langseg button{padding:5px 9px;font-size:12px;min-height:32px}
+  .langnote{display:none}
+  .hd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:9px}
+  .stat{padding:6px 8px;min-width:0;border-radius:9px}
+  .stat .k{font-size:10px;letter-spacing:0}
+  .stat .v{font-size:15px;line-height:1.35}
+  .stat .v small{font-size:10px;margin-left:1px}
+  .ring-box{display:flex;align-items:center;gap:10px;margin:9px 0 0;padding:0}
+  .ring{width:52px;height:52px;flex:0 0 52px}
+  .ring svg{width:52px;height:52px}
+  .ring .pct{font-size:13px}
+  .ring .pct span{font-size:9px}
+  .ring .lbl{display:none}
+  .ring-cap{margin-top:0;font-size:12.5px;font-weight:500}
+  .tabs{margin-top:16px}
+  .tabs .wrap{height:48px;padding:0 10px;gap:2px}
+  .tab{padding:7px 9px;font-size:12.5px;white-space:nowrap}
+  .panel{padding-top:20px}
+  .block{margin-bottom:22px}
+  .block-head{flex-wrap:wrap;gap:6px 10px;padding:0 2px 10px;margin-bottom:13px}
+  .block-head h2{font-size:16.5px}
+  .block-head .hint{font-size:11.5px;width:100%;order:3;padding:0}
+  .block-head .bh-r{margin-left:auto;font-size:12px}
+  .block-head .bh-r b{font-size:17px}
+
+  /* 学分项卡片：两行重排 */
+  .uhead{flex-wrap:wrap;row-gap:7px;column-gap:8px;padding:13px 13px}
+  .uhead::after{content:'';order:5;flex:0 0 100%;height:0}
+  .uhead .caret{order:1}
+  .uhead .uname{order:2;flex:1 1 auto;white-space:normal;line-height:1.35;min-width:0}
+  .uhead .utag{order:3}
+  .uhead .ustate{order:4}
+  .uhead .upbar{order:6;flex:1 1 80px;height:5px}
+  .uhead .ucred{order:7;margin-left:auto;font-size:12.5px;padding:0}
+  .ubody{padding:2px 12px 14px}
+  .req{font-size:12px;line-height:1.7;margin:10px 0 12px;padding:8px 10px}
+  .rule{font-size:11px;padding:2px 9px}
+  .cgroup-h{flex-wrap:wrap;gap:4px 8px}
+  .cgroup-h .n{margin-left:0;width:100%}
+
+  /* 课程行：未勾选时单行紧凑，勾选后展开成绩与删除 */
+  .crow{display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:9px 6px;min-height:44px}
+  .cbox{grid-column:1;grid-row:1 / span 2;width:21px;height:21px;flex:none;align-self:center}
+  .cbox:checked::after{left:6.5px;top:2.5px}
+  .cname{grid-column:2;grid-row:1;display:block;white-space:normal;line-height:1.45;font-size:13.5px}
+  .cname .nm{display:inline;white-space:normal;overflow:visible}
+  .ttag{display:inline-block;vertical-align:1px;margin-left:4px;font-size:10.5px;padding:0 5px}
+  .crow.on .cname .nm{font-weight:500}
+  .ccr{grid-column:3;grid-row:1;width:auto;flex:none;font-size:12px}
+  .cterm{display:none}
+  .cgrade{grid-column:2;grid-row:2;width:78px;flex:none;padding:4px 8px;justify-self:start}
+  .cdel{grid-column:3;grid-row:2;justify-self:end;opacity:1;font-size:17px;padding:2px 8px}
+  .crow:not(.on) .cgrade,.crow:not(.on) .cdel{display:none}
+  .uactions{padding-top:11px;margin-top:11px}
+  .uremain{margin-left:0;width:100%;order:-1}
+  .uhead{min-height:52px}
+  .req{font-size:12px}
+
+  /* 记录表：手机上改为卡片列表，避免横向截断 */
+  #table-box{margin:0;padding:0}
+  #table-box table{display:block;min-width:0;border:0;background:none}
+  #table-box thead{display:none}
+  #table-box tbody{display:block}
+  #table-box tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:9px;box-shadow:none}
+  #table-box tr:hover{background:var(--card)}
+  #table-box td{display:flex;align-items:center;gap:10px;border:0;padding:3px 0;text-align:left}
+  #table-box td::before{content:attr(data-l);flex:0 0 58px;font-size:11.5px;color:var(--ink3)}
+  #table-box td:first-child{display:block;font-size:14.5px;font-weight:600;line-height:1.45;padding:0 0 8px;border-bottom:1px dashed var(--line2);margin-bottom:5px}
+  #table-box td:first-child::before{display:none}
+  #table-box td .modtag{font-size:11px}
+  #table-box td:nth-child(7){display:block;border-top:1px dashed var(--line2);margin-top:8px;padding-top:9px}
+  #table-box td:nth-child(7)::before{display:none}
+  #table-box td:nth-child(7) .cdel{width:100%;opacity:1;font-size:0;padding:8px 10px;color:var(--red);background:#fff7f6;border:1px solid #f0d9da;border-radius:8px;line-height:1.2}
+  #table-box td:nth-child(7) .cdel::after{content:"删除这门课";font-size:13px}
+  #table-box .tnum-in{width:76px;flex:0 0 auto;font-size:14px;padding:6px 8px}
+  #table-box .tterm{width:76px;text-align:center}
+  /* 学分项批量操作条 */
+  .mbar{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;color:var(--ink3)}
+  .mbar .mb{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:12px;padding:6px 11px;border-radius:999px;min-height:32px;touch-action:manipulation}
+  .mbar .mb:active{background:#faf7f1;border-color:#d9d1c2}
+  .toolbar{gap:8px}
+  .search{min-width:0;flex:1 1 100%}
+  .search input{font-size:16px;padding:10px 12px 10px 34px}
+  .search svg{top:12px}
+  .fld input,.fld select,.bk-form input{font-size:16px}
+  .btn{padding:8px 13px;font-size:13px}
+  .grid2{gap:12px}
+  .card{padding:15px 15px 13px}
+  .big-num{font-size:34px}
+  .bars{gap:8px;height:136px}
+  .bar-col .bb{max-width:40px}
+  .dl{grid-template-columns:1fr 1fr;gap:8px}
+  .dl-btn{padding:11px 12px}
+  .dl-btn b{font-size:12.5px}
+  .dl-btn span{font-size:11px}
+  .mask{padding:12px;align-items:flex-start;padding-top:8vh}
+  .modal{max-height:84vh;overflow:auto}
+  footer{margin-top:30px}
+}
+@media(max-width:380px){
+  .tab{padding:7px 7px;font-size:12.5px}
+  .dl{grid-template-columns:1fr}
+  .langseg button{padding:5px 7px;font-size:11.5px}
+  .langrow .ll{font-size:10.5px}
+}
+
+/* ---------- 保存状态 ---------- */
+.savestat{cursor:pointer;background:var(--green-soft);border-color:#cfe2d7;color:var(--green);font-variant-numeric:tabular-nums}
+.savestat:hover{border-color:var(--green)}
+.savestat.warn{background:var(--red-soft);border-color:#efd4d6;color:var(--red)}
+
+/* ---------- 预选课 ---------- */
+.panel{scroll-margin-top:64px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin-bottom:16px}
+.pcard h2{font-size:18px;font-weight:600;letter-spacing:.02em}
+.pcard .hint{font-size:12.5px;color:var(--ink3);margin-top:4px}
+.semgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:16px}
+.sem{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 4px 8px;text-align:center;cursor:pointer;font:inherit;transition:.16s;position:relative}
+.sem:hover{border-color:#d9d1c2;box-shadow:var(--shadow)}
+.sem .sn{font-size:16px;font-weight:600;color:var(--ink);line-height:1.3}
+.sem .sy{font-size:11px;color:var(--ink3);white-space:nowrap}
+.sem .sc{display:block;margin-top:6px;font-size:11px;color:var(--ink3);background:#f4f1ea;border-radius:999px;padding:0 2px;line-height:1.7;white-space:nowrap}
+.sem.has .sc{color:var(--navy);background:var(--navy-soft)}
+.sem.on{border-color:var(--red);background:#fffaf9;box-shadow:0 0 0 2px rgba(157,28,46,.1)}
+.sem.on .sn{color:var(--red)}
+.sem.on .sc{color:#fff;background:var(--red)}
+.psum{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.psum .stat{flex:1 1 150px;min-width:0}
+.psum .stat.hero{flex:2 1 250px;background:linear-gradient(135deg,#b52b3d,var(--red));border-color:var(--red)}
+.psum .stat.hero .k{color:rgba(255,255,255,.78)}
+.psum .stat.hero .v{font-size:30px;color:#fff}
+.psum .stat.hero .v small{color:rgba(255,255,255,.78)}
+.psum .stat .sub2{font-size:11.5px;color:rgba(255,255,255,.78)}
+.psum .stat .v.sm{font-size:14px;line-height:1.6}
+.psticky{position:sticky;top:52px;z-index:20;display:none;align-items:center;gap:10px;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin-bottom:12px;font-size:13px;color:var(--ink2);box-shadow:var(--shadow)}
+.psticky.on{display:flex}
+.psticky b{color:var(--red);font-size:17px;font-weight:600}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;user-select:none;white-space:nowrap}
+.chk:hover{border-color:#d9d1c2}
+.chk input{accent-color:var(--red);margin:0}
+.punit{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.punit-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#fbf9f4;border-bottom:1px solid var(--line2)}
+.punit-h .uname{font-weight:600;font-size:14px}
+.punit-h .pmeta{margin-left:auto;font-size:12px;color:var(--ink3);white-space:nowrap}
+.punit-h .pmeta b{color:var(--ink);font-weight:600}
+.punit-h .pmeta .over{color:#8a6620;font-weight:600}
+.punit-b{padding:4px 16px 12px}
+.pgroup{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);margin:12px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line2)}
+.pgroup b{color:var(--ink2);font-weight:600;font-size:12.5px}
+.pgroup .n{margin-left:auto;font-size:11.5px}
+.pgroup .mine{color:var(--red)}
+
+/* ---------- 备份 ---------- */
+.bk-form{display:flex;gap:8px;flex-wrap:wrap}
+.bk-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font:inherit;font-size:13px;background:#fff;color:var(--ink)}
+.bk-form input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,58,92,.07)}
+.bk-meta{font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.8}
+.bk-meta b{color:var(--ink2);font-weight:600}
+.bk-row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px dashed var(--line2)}
+.bk-row:last-child{border:0}
+.bk-kind{flex:0 0 auto;font-size:11px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.bk-kind.auto{background:#eef1f3;color:#4a525c}
+.bk-kind.manual{background:var(--navy-soft);color:var(--navy)}
+.bk-main{flex:1;min-width:0}
+.bk-main b{display:block;font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-main span{font-size:12px;color:var(--ink3)}
+.bk-acts{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+.bk-acts .btn{padding:5px 10px;font-size:12px}
+.bk-acts .cdel{opacity:1;font-size:17px}
+@media(max-width:640px){
+  .semgrid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .sem{padding:7px 3px 6px}
+  .sem .sn{font-size:14px}
+  .pcard{padding:15px 13px 13px}
+  .psum{gap:8px}
+  .psum .stat{flex:1 1 calc(50% - 4px)}
+  .psum .stat.hero{flex:1 1 100%}
+  .psum .stat .v.sm{font-size:13.5px}
+  .psticky{top:48px;padding:7px 12px}
+  .punit-h{padding:11px 13px;gap:6px 8px}
+  .punit-h .pmeta{margin-left:0;width:100%;white-space:normal;line-height:1.7}
+  .punit-b{padding:2px 10px 10px}
+  .punit .cbox{grid-row:1}
+  .bk-row{flex-wrap:wrap;gap:8px}
+  .bk-main{flex:1 1 calc(100% - 64px)}
+  .bk-acts{width:100%;justify-content:flex-end}
+}
+/* ---------- 装到桌面提示条 ---------- */
+.ib{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#fffdf9;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 34px -14px rgba(27,31,36,.35);padding:14px 38px 13px 16px}
+.ib-x{position:absolute;right:6px;top:4px;width:30px;height:30px;border:0;background:none;color:var(--ink3);font-size:20px;line-height:1;cursor:pointer}
+.ib-t{font-weight:600;font-size:14px;color:var(--ink)}
+.ib-d{font-size:12.5px;color:var(--ink2);line-height:1.68;margin-top:3px}
+.ib-a{display:flex;gap:8px;margin-top:10px;justify-content:flex-end}
+@media(min-width:641px){.ib{left:auto;right:24px;bottom:24px;width:420px}}
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="margin:0;padding:14px 16px;background:#9d1c2e;color:#fff;font-size:14px;line-height:1.7">
+    <b>请开启 JavaScript</b>　本页的课程清单由脚本按培养方案生成，浏览器关闭脚本后只会显示页头。请在浏览器设置中允许本页运行脚本，或换用系统自带浏览器 / Chrome / Safari 打开。
+  </div>
+</noscript>
+
+<header>
+  <div class="wrap hd">
+    <div class="hd-main">
+      <div class="school serif">RENMIN UNIVERSITY OF CHINA · 2026</div>
+      <h1>涉外法治 · 学分登记册 <span class="badge">2026 级 · 创新人才班</span></h1>
+      <div class="sub">
+        <span class="chip hide-m">培养项目　<b>「涉外法治」创新人才班</b></span>
+        <span class="chip">学院　<b>法学院</b></span>
+        <span class="chip">学制　<b>四年 · 法学、文学双学士</b></span>
+        <span class="chip">毕业学分　<b id="chip-total">168</b></span>
+        <span class="chip hide-m">依据　<b>《2026级拔尖创新人才培养方案》p.216–241</b></span>
+        <button class="chip savestat" id="save-stat" title="记录自动保存在本机 · 点击前往备份">自动保存已开启</button>
+      </div>
+      <div class="langrow">
+        <span class="ll">第一外语方向</span>
+        <div class="langseg" id="langseg"></div>
+        <span class="langnote" id="langnote"></span>
+      </div>
+      <div class="hd-stats">
+        <div class="stat"><div class="k">已修学分</div><div class="v num" id="s-earned">0<small>/168</small></div></div>
+        <div class="stat"><div class="k">登记课程</div><div class="v num" id="s-courses">0<small>门</small></div></div>
+        <div class="stat"><div class="k">加权平均分</div><div class="v num" id="s-avg">—</div></div>
+        <div class="stat"><div class="k">估算 GPA</div><div class="v num" id="s-gpa">—</div></div>
+      </div>
+    </div>
+    <div class="ring-box">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="56" fill="none" stroke="#eae3d6" stroke-width="9"/>
+          <circle id="ring-fg" cx="66" cy="66" r="56" fill="none" stroke="url(#g1)" stroke-width="9"
+                  stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86"
+                  style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b52b3d"/><stop offset="100%" stop-color="#9d1c2e"/>
+          </linearGradient></defs>
+        </svg>
+        <div class="ctr"><div class="pct num" id="ring-pct">0<span>%</span></div><div class="lbl">学分完成度</div></div>
+      </div>
+      <div class="ring-cap" id="ring-cap">距毕业还差 168 学分</div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <div class="wrap">
+    <button class="tab on" data-tab="plan">学分进度</button>
+    <button class="tab" data-tab="pick">预选课</button>
+    <button class="tab" data-tab="list">课程记录</button>
+    <button class="tab" data-tab="stat">统计</button>
+    <button class="tab" data-tab="growth">成长</button>
+    <button class="tab" data-tab="bk">备份</button>
+    <div class="tab-spacer"></div>
+    <div class="tab-tool"><span>勾选课程即完成登记</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> 搜索课程</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ 学分进度 ============ -->
+  <section class="panel on" id="panel-plan">
+    <div class="mbar" id="mbar">
+      <button class="mb" id="btn-expand">全部展开</button>
+      <button class="mb" id="btn-collapse">全部收起</button>
+      <span style="flex:1;text-align:right">点开学分项查看课程</span>
+    </div>
+    <div id="blocks"><div class="empty" style="border:1px dashed var(--line);border-radius:12px"><b>正在生成课程清单…</b>若长时间停在这里，说明浏览器没有执行页面脚本，请改用系统浏览器（Safari / Chrome）打开本文件</div></div>
+    <div class="js-warn" id="js-warn"></div>
+    <footer>
+      <b>数据说明</b>　学分要求与课程目录取自《中国人民大学 2026 级本科生培养方案 · 拔尖创新人才培养方案》之「涉外法治」创新人才班（法学院，p.216–241）。以英语为第一外语的同学总学分 168，以非通用语种（俄 / 德 / 法 / 西 / 日）为第一外语的同学总学分 172；切换顶部「第一外语方向」可查看对应课程清单。<br>
+      <b>开课学期</b>　标注在每门课程名之后，均取自培养方案原文：「第 3 学期」只在该学期开设；「第 3/5 学期」「第 1–4 学期」表示这几个学期均可修读；「秋季 / 春季学期」为隔学期滚动开设；「认定」「统筹安排」是不经选课系统的实践环节；「待定」表示方案未注明学期，以选课系统为准。<br>
+      方案原文对部分课程留有“根据实际开设调整”的余地，登记结果仅供参考，正式认定以教务处为准。
+    </footer>
+  </section>
+
+  <!-- ============ 预选课 ============ -->
+  <section class="panel" id="panel-pick">
+    <div class="pcard" id="plan-top">
+      <h2>预选课 · 模拟选课</h2>
+      <div class="hint">先选学期，再勾选要上的课，系统只列出培养方案中本学期开设的课程，并实时计算本次选课的学分。预选结果单独保存，不会改动「学分进度」里的已修记录。</div>
+      <div class="semgrid" id="sem-seg"></div>
+      <div class="psum" id="plan-sum"></div>
+    </div>
+    <div class="psticky" id="plan-sticky"></div>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="pq" placeholder="筛选本学期课程：课程名 / 学分项">
+      </div>
+      <label class="chk"><input type="checkbox" id="pq-hide-full">隐藏已修满的学分项</label>
+      <label class="chk"><input type="checkbox" id="pq-tbd">显示学期待定课程</label>
+      <button class="btn" id="btn-plan-must" title="把本学期开设、尚未登记的必修课全部加入预选">一键加入本学期必修课</button>
+      <button class="btn" id="btn-plan-add">+ 手工添加课程</button>
+      <button class="btn primary" id="btn-plan-sync" title="学期读完后，把本学期预选的课程登记到「学分进度」">登记到学分进度</button>
+      <button class="btn ghost" id="btn-plan-clear">清空本学期</button>
+    </div>
+    <div id="plan-list"></div>
+    <footer>
+      <b>使用说明</b>　① 每个学期的预选分别保存，切换学期互不影响，学期按钮上会显示该学期已预选的学分；②「已登记」表示这门课已经在「学分进度」里登记过；③ 标「必修」的课按方案“应修尽修”原则应在开设学期修读；④ 清单外的课程（素养课、美育课、其他学院课程等）用「手工添加课程」计入；⑤ 以下环节不经选课系统选课，故不出现在预选列表中：<span id="plan-nosys"></span>。<br>
+      实际开设课程与上课时间以教务选课系统为准，本页仅用于提前规划与计算学分。
+    </footer>
+  </section>
+
+  <!-- ============ 课程记录 ============ -->
+  <section class="panel" id="panel-list">
+    <div class="toolbar">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" placeholder="筛选已登记课程：课程名 / 模块 / 学期">
+      </div>
+      <button class="btn primary" id="btn-add">+ 登记课程</button>
+      <button class="btn" id="btn-export-csv">导出 CSV</button>
+    </div>
+    <div id="table-box"></div>
+    <footer>
+      <b>提示</b>　成绩可留空（在修课程）。学分与成绩都可在表格内直接修改。若某门课在清单里没有对应项，用“登记课程”手工添加，或直接选择所属模块放入对应学分项。
+    </footer>
+  </section>
+
+  <!-- ============ 统计 ============ -->
+  <section class="panel" id="panel-stat">
+    <div class="grid2" style="margin-bottom:18px">
+      <div class="card">
+        <h3>学分进度</h3>
+        <div class="cdesc">按培养方案三大模块统计</div>
+        <div id="stat-blocks"></div>
+      </div>
+      <div class="card">
+        <h3>成绩概览</h3>
+        <div class="cdesc">限已录入成绩的课程</div>
+        <div class="big-num num" id="stat-gpa">—<small>GPA</small></div>
+        <div style="margin-top:12px" id="stat-kv"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <h3>各学期学分分布</h3>
+      <div class="cdesc">按登记课程的开课学期归集</div>
+      <div class="bars" id="stat-bars"></div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <h3>实践环节（成长档案）</h3>
+      <div class="cdesc">培养方案里不计学分、但必须完成的环节</div>
+      <div id="stat-growth"></div>
+    </div>
+    <footer>
+      <b>关于 GPA</b>　绩点按中国人民大学常用换算：90–100→4.0，85–89→3.7，82–84→3.3，78–81→3.0，75–77→2.7，72–74→2.3，68–71→2.0，64–67→1.5，60–63→1.0，不及格→0。不同院系细则可能略有差异，请以教务系统为准。
+    </footer>
+  </section>
+
+  <!-- ============ 成长档案 ============ -->
+  <section class="panel" id="panel-growth">
+    <div class="gmas">
+      <img class="gmas-av" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACAAIADASIAAhEBAxEB/8QAHAAAAgMAAwEAAAAAAAAAAAAABQYDBAcBAggA/8QANxAAAgEDAgMHAgQFBQEBAAAAAQIDAAQRBSEGEjEHEyJBUWFxgZEyobHBFBUjQtEIJHLh8WLw/8QAGwEAAgMBAQEAAAAAAAAAAAAABAUBAgMABgf/xAAuEQACAgIBAwMCBgEFAAAAAAABAgADBBEhBRIxEyJBUWEUMrHB0fBxBhUjQoH/2gAMAwEAAhEDEQA/AHLHnXYD75r4VzivhhM+mT4Vzt6V981yBn1qpPMidT9q4xgV3AGcVO0JGRvgbCo3OCyocY6da4I29atyQkRAgeEAfSq5jYkjB23NV3uTojiV2xXU9PapGU+lRscKD74q+5Gp0OBXBxnrUck6d4VyMc4GfvUqLz5bOFG+POu1O1Itt8V0OPQ7+tStjJxUZ6VbUnUifHTcVGxxvUrdcfnUZ9Oprh5kajNpVu11fxQL0dsH2FN02g6CFZBPMJPUMOtLXDjOmoxlMbggn0odda88FzLHKMujkZ3x1ri4QeNyy4tmQ3sOtQnqGkPAxaAtLDnGSuCPmqq20hXJUjAqzpPFEcyf1W5GUYIBz/6KIx3mmX3hEiRSnzX8J+lDvbqW9N04cQRFbEqVdTkDKmrQiyihh5AV31BHsmVnIaInAkHQfNR99zAKMelC23HejN0Tja+JKkYK4J9q4McancA7EVDBMe8aNiM9aj1CZkAP9o2JrEWkDiaCsltRf4s4h0zSlkgmlVJe7YpvvkYP7n7Vmc3aVDLJHycoQjx4b+7z/SlX/UTcXY4sUxuwTuQuF9aTOGoGfUpUuCAY+XmUjcZr3fTOi0thrkWnZI3E+ZmMl/oovj5mv6Fxlai2iur6VQzeILnqzHz9gPLzyKfNJ1GG8jZkcNndhnfJH7bfevMnFE5tNYgjjWQQF+aMOMZAPt71oWj8T/y7QXkjmzOELNnzH/pNdn9HARXq/wC0pj5PezK3xNhe4V5By48ZwoqULzLgYI9R6jrXnjT+0DXrm8hhsxJcTsojjRF5iz5I2A89z9q9LdnmhX38qiuOIZolndQWhbYrtnBHr/mledgWYOvVI5m1OQtoJHxKVrYXV0xFtbyS/wDFc1aueG9Xgh72WwmVdz+HoK0ax1CysE5InRT7AfpXF5rwkilhZ2KspBKnGKGAqK7JlDZcW9qcRI0txHextkDxdTSvx+P4DWJHUlQzc3saa9Ht47i5VHIxmqHazo0F3p5mEhWRVwN8E4rNApbnxHGBcKsgb+YqW2oW91b5gY96BuRVrS4rqedZBIVcHYg7NSJwlf3+n6sySRrPEDyksevpina51e0j/q26CGb+7A2PzU5WMam7V53HOSyhuBHq11ExW/dO3NkYKvuKlhWJjzKAuaQrHWZJXCy+LPnnp/1TLZ32RgHlOPXakttL1n3Re2ONbXzJtRnSDUEKnBJx9K51GbmhCZ6kDPpQm8V7rUhzNyqvT0NX2tzMyx8xHPkD5HSq9vibdiqFJ+JiPaYo1nii7t44g5ijgBwOpJwRQmx4buYOINTkjQSd+6mNMbpgZG/5fFaBdcOzwcZ3d1KB3d3ABGwXYlXzg0U0q2/3zxhFxgnYfT9BXrh1P8PQK6/HaP2/cRc2EtxNjed/z/M84dpBkh4igcqE5Y1wmcgDP+c0UsLWLWobdTcSwwuSs5UZIUnYAeZ2J+1S9tulNBxZ34AaNsA4GMn49hiorQm0iRrbCzJH4U6eQyftnevYJaLMOpkPOp5laiuTYGHE2bs9sND4M4fkXQXFzq1whL3bw5l5sfhXbYAb/JqThLiSHSraSS/uJ7i7LF2e5fwpk5PX8zSPwhxVDAsa3TKGL8o8W7E7/p60T4sm/m1p39hHGlqVxHGkLSvKfYA49fL3ryduG7Xst+z3H8xj6pkqrBr8fSM+o9p3e3y2+l3EbyZw5WLmz8MSMfY0/wCnXcz8PCeY/wBe4XPKfT0rzv2dcP63d6+mYBZRFvEXwp+MetegtYt2t7eBO85Y1jAUH28/esOpYtOOwrqO5IyWsTRGpes5VjdWZnAz0Xb86K6pb2mracYZQsisMcrjINLwbG/Lk/NGdJaS4BiJAHljY0r8eJA4OxM/l0oaDcTWrQ89s5yp3JX238qF3K2jXPMpmVx08ORWq6vaQS25SdVby5SaR7nTUF+qRBlCnbO//tW/Eju58xnXYbRuUdPt15Q4xysM5YeEj2oxbDljYg4YdB6/WrKWBUKVGCfzNVpo3jnK8vLnyxsTQT2eoZukE6tqU1rcrKmc7HHr6invhtotTgjmTGQQ2D5GkTXtPeTu/wCmWHMMYGcGn/hnS5NPh7/LAyKuU8hWrIhRSBzMcqwdnB5kHFVpGjW2UBKylgQOmxpf06KKIT30gURrGMknp5k0ycWSubMSgeKNub52IFY9xJrF7f2f8ns2Mck0zRuVOPCuSamjGbIbtU6Hz9h8ymPZqvRgDjHTU4r4jEkL93EhBUKPxepJNd7vhkhZJreFFeTCyu5wFXbb2G3zRfSYVj1YW6RsSAA2BuNun/71oxrts68ochXAPJCgBI/5Hy96fnMeopUh9oHExsxK9lx5MxS+TTdP1mRI4XvJlBAeTwx7+i9SPn7U3cI61zWNyms3jCHlwqlyq49Aq429qBcUrDprTTwwCSViSzuxbBz12/SgOkatOhaRoo259iUVuf75r0rUfi6Af8c/P/n0iHvFFujNm7N2sraeXUhJ3NoDtzRCM+2w6D9c0+3t0123emQsD+HIxgftWTdnlpda3Mt9JfT2sFu+RBGgPeHHmx9PrWncvIMZLe+d68l1GsLednZ/SHo/eu/iGgCTkA/QU1cM2hEXfytyAfhUY3pSic84wCT0AFOWhRSRonejxEb5OSPagUXuaTbvtOjB3EbBJCR0B+tLMFzbC8LyDJGxpl46jnW2LQbuPLGaQ9MinudQSOZJ4GY43GVb4xQZp7naMMaxRUCY5wz2cjJyMpLDYV01WC3jRZHaMDOATjPx71R0bSLNr3urwLIQcqckEfasG/1VvrmhcZRolxcfye6gHcIrlUVwcnGDs3v6ZorpXS/9wvFIfUwzsxcNe/k6noC6utOFqGDASIM8uMEj2phtryKa0jEZ35RXgjT+MNZtb9ZtPu7q1iKqskCzu6dACwDk4JIz8n02r2x2ezyXnD9ldyFizwKzlhjxYGfrTbqXQrenKoLb7v7/AHmA42fXnIWUfl/eF9SthcwtG48JGaQYOGrLT9Wa5lQMeVsZGwJyT+taYwLYwD80ndoN1Dp2nXN1LgLDEzsSdjgUkCWD2p88Q+htnUWNAtLeOSa9uXA52IU53f0ohDYQXMUjw5cnPMxUfv8AvXmrX+07VbuSZLG6ksY1b+m0a5kcb/3E+EdNgOmd6bewbiHinibiH+StrMsqyxyNL3kIfugqjlbJ23JI+lehyv8ATeXVQ2Q7Aa519oKnXcd7/STnfz8Qvxxp2La6IiilfmOAoVvpkedZlYFJb1LUIsbSMQrIc4rbuLNButDs7sPdi7cRksSvU43z5AewrL+yvTbW/wCL2kvHcOrnkVDhAR5Zxv8AFM+lZSjEsfewsw6lRqysjy01fs+4fbRtKwLxn7whuUydNvSmWYFG3UipMtyiNAU5dgBVWV25irlsjrmvL22tc5duSYSFCLoR44c0zlQX1ygyd41P60ZS55HLE4HkBXW6lODg4AoZd3HdoXJ3HSuBCCXSo2eYXuHt7tCkgQyAdOpoJZRLDqPcrCRzHchcACgGn62W4iigM/dx82GIxjPpk9TWhX0CPaLNE24GQw3qAnd79Scir8MwQnzFPiG1a1mE8ZcAnI3GxoHxHYWfF2ntp3EGki/tugXlxIh9Qf32NGNcveqSSMwHUMBXbhK6a5vFtlh7xT5sTsKzSv03D18Gc9hZdPzMsh7EeG7eaWfSdEubiUHMK3c0nIpBGMj7/atl4O0e60zTEsbhkLgcxCDAGfIU5QJbxRiNjGmR6YzVHVXSwkRw688xwKbPbbcA17ltfWBV5CAelTWF39B5lV4wid14u9J9KzvtP0q81HSZbOGKWbvOaOVV/EUIwcfetKXWLWJT3k6bDc1VhKX0xmjZWweUn2oSwIpDqeRCMe16iS68Ty1f/wCn7TgqTRcQXUIIBMcsQyPbON6dOEbDRezaxmGkQS3V7cACa6nOCfYbdPtW3aokEcLHkRgBuPKss4uudLcOYwoH93djbPvnGK0u6lmZf/De5Zfp4/Sa4OLhqxtSsL94u6nePrtpM9wzcsmeYKDsPOqPDdvFbSC30y1aISeFOYgn3JHXFD9a1KAQiGGUs7ELb/7iNVYnYLt61ofZbwoNP01JrhWNxJ4pMvzhSd8A+lamv0adeNngQvvTIu7yPav9AjNw7Y9zEnPliR4iep96scRWMd/ZluUfxCL4G8zjyPtRB4u6A5TgDpVadwFyD1wMelDCtdTnIubfxCF0wA60mcW6ulrbvluUimLWLpYYWJboKx7iyefVLx4xIscYJ8T9KySv1HC74+YThVdq95lPh7WbS84thM18sUMUnM7OuV+PevSlvcRS2cfKQwKAjy/KvKFoy6ffRy2kU1xGjc0k7KRGuOpAHnjzP5VtXBvFFvc6bb8r/wBW4bkjhXHO3qT1x+dMsunt12DiJcq71rT3fEN8RafFKzO78vsoyaHcMXdpomqM88jxqy8qlmJxnzPpRXUruFYTzP4j5j9B/mlK+UpMk82O8diIY8bRDzY//Xv5fJGFQ2DNF9w0ZoVzrndSDNxyr15ZR4T9aR+1LWG1DSoTYTJb3VsS6uku+MfhHz70uS6jJK7wPI4Euw3/AApuB+x+1InEGk8QJI38LLFIrk8uR196NorNjjbAf5hONWlbhwORJYuPdbLtaLK8tyFwExuD/itU7N9dni4fM2qSI11PMXfnkwF8gMVgFroHEMV8145Uu2AwI2Ipv0OHVSRBM6szHCKm3zmjuoYtPYPSYfeNL7xcna66mycRcUG1tXBLSEjZUwo/7pFvoLh9KN/HZXBhO5KCN8D1IIyKOcCWKtHe2usRxzhnIWR92AxsufSmHRtJjuRLBbJ3dsw7uTlHhI6be9KEJVtLyYE9CBT3cATLezjhVNb4mbUprNjb2xyGliCjvPblODtvW6WdpHbxBVXlwMbVPp2nWum2aWtrCsUaDCqBUN3OEzjamF7lj3PF6NtfTTx+s63TKE3I+fShLeK7iAAPNIox9RVTVr5wCVfBFScGynUuIbG3GTyyh39gu5/Sgg/ewAjJaTTSbD8AyrrUdxcwusUbOTttUVrwDJfac1qYiJJh4pCMhR7inXQ9MWWZC0ZLZznNOccMcMYXbYVtRikjuJi/N6waV9KsTGrXsnfTbJ4IrtLiLGFikBC4z0JB6n1r7TYbDRrqS2vNPaxKgRxyBudcY6ZxtWoahPIZTHAjMw6+lJHGxjaykFwvdP1JYbYqbjyeYFjd9v5oB1LULb+ILR3EciRdTgcvN0Hz/wBUoNqbXV1cNK0nXli5zkjJ3+vn8mhiXpvbq4aGXESMVVV9Btn8zVuOAtlwDg75PrWRrI4aHABfEqXbqJ2ZG8eDvQttbntpY4ZV5wEOB+lXL8iJzzAMBtudqHR6Xqes3LDTbCa6IbHMq4RfljsKLorUj3eJcE/E+j1Y3cywRpGryMAuPKjOmEWepSyXT8rQS/deWi3CfZtqEVwt1qEkMbrugXxFSfem5eAdOed5ry8nl7xgZI8KA2PLOMgVW7sJKp4hdNig7uMFcExX2uOzQyFNPD5MufxH0X/NadbRw2lusUShVAwAKqWFvDaxRwWsSQwouFRFwAK4vp+RSB1rMdtQ2Jhl5DZbgAaH0/mc316EB8VLuo3/ADHZq66jcSPkg0BvZ3BIOcUvsuZjDsXEVBszm+uuct4jjzpj7Jo3i1g3rjwSK0MZPn5k/lj70iz3C88cbvy87Y98edaRw/PDFJZiEBY42XlHoKvUSjKfvJzyWoZAPIn/2Q==" alt="咪咪助手">
+      <div class="gmas-t"><b>咪咪助手</b><span>学分之外的事，我帮你盯着</span></div>
+    </div>
+    <div class="ghero" id="g-hero"></div>
+    <div class="gjump" id="g-jump"></div>
+    <div id="g-body"></div>
+    <div class="gacts" style="justify-content:flex-end;margin:10px 2px">
+      <button class="btn" id="btn-g-export">导出成长记录 CSV</button>
+    </div>
+    <div class="gadd">
+      <input id="gc-name" maxlength="20" placeholder="自定义一项，如：读书报告 / 模拟法庭">
+      <input id="gc-target" type="number" min="0" placeholder="目标数量">
+      <input id="gc-unit" maxlength="4" placeholder="单位：次 / 篇">
+      <button class="btn" id="gc-add">+ 添加自定义目标</button>
+    </div>
+    <footer>
+      <b>数据来源</b>　讲座次数、志愿服务时长、劳动与职业实践学时、体测与运动健康认证、实习与论文材料要求，均取自《2026 级拔尖创新人才培养方案》「涉外法治」创新班（p.216–241）。方案只给要求、不给登记系统，这一页帮你把四年里这些“不算课但必须做”的事记下来。<br>
+      <b>怎么记</b>　每参加一次活动点「记一条」，填日期和数量即可。志愿服务的“次数”按记录条数算（一次活动算一次），“时长”按小时累加；讲座按次数累计；实习按周数累计。<br>
+      <b>认定说明</b>　这里只是你自己的台账，最终以学院、教务处认定为准。志愿服务（2 学分）、劳动教育（1 学分）、职业生涯（1 学分）的学分，仍需在「学分进度」对应学分项里勾选登记。
+    </footer>
+  </section>
+
+  <!-- ============ 备份 ============ -->
+  <section class="panel" id="panel-bk">
+    <div class="grid2" style="margin-bottom:18px">
+      <div class="card">
+        <h3>立即备份</h3>
+        <div class="cdesc">把当前的全部内容（课程记录 + 预选课 + 外语方向）存为一个存档，随时可恢复</div>
+        <div class="bk-form">
+          <input id="bk-note" maxlength="30" placeholder="备份备注（可不填），如：大一上期中">
+          <button class="btn primary" id="btn-bk-now">立即备份</button>
+        </div>
+        <div class="bk-meta" id="bk-meta"></div>
+      </div>
+      <div class="card">
+        <h3>换设备 / 防丢失</h3>
+        <div class="cdesc">存档只保存在当前设备的浏览器里。换手机、换电脑、清理浏览器缓存或卸载前，请先做下面任意一项</div>
+        <div class="dl">
+          <button class="dl-btn" id="btn-migrate"><b>复制迁移链接</b><span>新设备打开链接即同步</span></button>
+          <button class="dl-btn" id="btn-export-json"><b>导出备份文件</b><span>JSON 文件，可再导入</span></button>
+          <button class="dl-btn" id="btn-import-json"><b>导入备份文件</b><span>合并或覆盖当前记录</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px">
+      <h3>备份存档</h3>
+      <div class="cdesc">手动备份最多保留 30 份；有改动时每 6 小时自动备份一次，保留最近 10 份；清空、覆盖导入、恢复之前也会自动留底</div>
+      <div id="bk-list"></div>
+    </div>
+    <div class="card">
+      <h3>其他</h3>
+      <div class="cdesc">导出、打印与清空</div>
+      <div class="dl">
+        <button class="dl-btn" id="btn-export-csv2"><b>导出 CSV 表格</b><span>交辅导员 / 打印用</span></button>
+        <button class="dl-btn" id="btn-export-csv-plan"><b>导出预选课表 CSV</b><span>各学期预选课程</span></button>
+        <button class="dl-btn" id="btn-print"><b>打印 / 存为 PDF</b><span>浏览器打印面板</span></button>
+        <button class="dl-btn" id="btn-reset"><b>清空全部记录</b><span>清空前自动留底</span></button>
+        <button class="dl-btn" id="btn-install"><b>添加到手机桌面</b><span>像 App 一样点开</span></button>
+        <button class="dl-btn" id="btn-update"><b>检查更新</b><span id="ver">v2.1</span></button>
+      </div>
+    </div>
+    <footer>
+      <b>关于保存</b>　每次改动都会即时写入本机浏览器存储，页面顶部会显示最近一次自动保存的时间。建议在每个学期结束后点一次「立即备份」，并在换设备前用迁移链接或备份文件带走数据。
+    </footer>
+  </section>
+</div>
+
+<!-- modal：手工登记课程 -->
+<div class="mask" id="mask">
+  <div class="modal">
+    <h3>登记一门课程</h3>
+    <div class="mh">用于清单里没有的课程、转学分、校外课程或自定义学分项</div>
+    <div class="form">
+      <div class="fld"><label>课程名称</label><input id="m-name" placeholder="例如：涉外法律文书写作"></div>
+      <div class="fld"><label>归属学分项</label><select id="m-unit"></select></div>
+      <div class="f2">
+        <div class="fld"><label>学分</label><input id="m-credits" type="number" step="0.5" min="0" value="2"></div>
+        <div class="fld"><label>学期</label><input id="m-term" placeholder="如 3 / 秋 / E"></div>
+      </div>
+      <div class="fld"><label>成绩（可留空）</label><input id="m-grade" type="number" min="0" max="100" placeholder="如 88"></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn" id="m-cancel">取消</button>
+      <button class="btn primary" id="m-ok">确认登记</button>
+    </div>
+  </div>
+</div>
+
+<!-- modal：预选课手工添加 -->
+<div class="mask" id="pmask">
+  <div class="modal">
+    <h3 id="pm-title">添加一门预选课程</h3>
+    <div class="mh">用于清单里没有的课程，计入本学期选课学分</div>
+    <div class="form">
+      <div class="fld"><label>课程名称</label><input id="p-name" placeholder="例如：西方哲学史"></div>
+      <div class="f2">
+        <div class="fld"><label>学分</label><input id="p-credits" type="number" step="0.5" min="0" value="2"></div>
+        <div class="fld"><label>归属学分项</label><select id="p-unit"></select></div>
+      </div>
+    </div>
+    <div class="mfoot">
+      <button class="btn" id="p-cancel">取消</button>
+      <button class="btn primary" id="p-ok">加入预选</button>
+    </div>
+  </div>
+</div>
+
+<!-- modal：切换第一外语方向确认 -->
+<div class="mask" id="lmask">
+  <div class="modal">
+    <h3>切换第一外语方向？</h3>
+    <div class="mh" id="l-body"></div>
+    <div class="mfoot">
+      <button class="btn" id="l-cancel">取消</button>
+      <button class="btn primary" id="l-ok">仍要切换</button>
+    </div>
+  </div>
+</div>
+
+<!-- modal：成长记录 -->
+<div class="mask" id="gmask">
+  <div class="modal">
+    <h3 id="gm-title">记一条</h3>
+    <div class="mh" id="gm-hint"></div>
+    <div class="form">
+      <div class="f2">
+        <div class="fld"><label>日期</label><input id="gm-date" type="date"></div>
+        <div class="fld" id="gm-amt-fld"><label id="gm-amt-lab">数量</label><input id="gm-amt" type="number" min="0" step="0.5" value="1"></div>
+      </div>
+      <div class="fld"><label>名称 / 内容</label><input id="gm-name" maxlength="40" placeholder="如：社区普法志愿服务"></div>
+      <div class="fld" id="gm-cat-fld" hidden><label>类别</label><select id="gm-cat">
+        <option>证书</option><option>竞赛</option><option>科研 / 论文</option><option>奖学金 / 荣誉</option><option>学生工作</option><option>其他</option>
+      </select></div>
+      <div class="fld"><label>备注（可选）</label><input id="gm-note" maxlength="60" placeholder="如：主办单位、证明人"></div>
+    </div>
+    <div class="mfoot">
+      <button class="btn" id="gm-cancel">取消</button>
+      <button class="btn primary" id="gm-ok">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 装到桌面提示条 -->
+<div class="ib" id="ib" hidden>
+  <button class="ib-x" id="ib-x" aria-label="关闭">×</button>
+  <div class="ib-t" id="ib-title">添加到主屏幕</div>
+  <div class="ib-d" id="ib-desc"></div>
+  <div class="ib-a">
+    <button class="btn primary" id="ib-go" hidden>立即安装</button>
+    <button class="btn" id="ib-ok">知道了</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* 脚本异常时给出可见提示（只在课程清单没生成出来时显示） */
+(function(){
+  function show(msg){
+    var box = document.getElementById('js-warn');
+    if (!box || document.querySelector('#blocks .unit')) return;
+    box.className = 'js-warn on';
+    box.innerHTML = '<b>页面脚本没能正常执行</b>　课程清单由 JavaScript 生成，所以这里没有内容。'
+      + (msg ? '<br>错误信息：' + String(msg).replace(/[<>&]/g, '') : '')
+      + '<br>请确认浏览器允许本页运行脚本；如果是微信 / QQ 等 App 内打开，请点右上角「在浏览器中打开」。';
+    document.querySelector('#blocks').innerHTML = '';
+  }
+  window.addEventListener('error', function(e){ show(e && e.message); });
+  window.addEventListener('unhandledrejection', function(e){ show(e && e.reason); });
+  window.__jsWarn = show;
+})();
+/* ================= 培养方案数据（「涉外法治」创新人才班 · 法学院） ================= */
+const DATA = {
+/* 思政课 · 必修模块（12 学分） */
+szbx:[["习近平新时代中国特色社会主义思想概论",3,"1"],["大学生思想文化素养",2,"2"],["中国共产党历史与理论",3,"2"],["马克思主义基本原理",2,"3"],["新时代实践教育",2,"E"]],
+/* 思政课 · 选修模块（2 学分；《习近平法治思想概论》计入专业核心课，不在本模块） */
+szxx:[["习近平党建思想概论",2,"秋"],["习近平经济思想概论",2,"春"],["习近平文化思想概论",2,"秋"],["习近平生态文明思想概论",2,"春"],["习近平强军思想概论",2,"春"],["习近平外交思想概论",2,"秋"],["习近平关于教育的重要论述导读",2,"春"],["习近平关于“三农”工作的重要论述概论",2,"秋"],["马克思主义经典著作导读",2,"春"],["中国共产党历史专题",2,"秋"],["社会主义发展史专题",2,"秋"],["中华优秀传统文化概论",2,"秋"],["形势与政策",2,"E"]],
+/* 第二外语（英语方向 · 四选一语种 · 各 8 学分：4+2+2，第 2–4 学期） */
+sefl:{
+ ru:[["大学俄语（二外）Ⅰ",4,"2"],["大学俄语（二外）Ⅱ",2,"3"],["大学俄语（二外）Ⅲ",2,"4"]],
+ fr:[["大学法语（二外）Ⅰ",4,"2"],["大学法语（二外）Ⅱ",2,"3"],["大学法语（二外）Ⅲ",2,"4"]],
+ es:[["大学西班牙语（二外）Ⅰ",4,"2"],["大学西班牙语（二外）Ⅱ",2,"3"],["大学西班牙语（二外）Ⅲ",2,"4"]],
+ ja:[["大学日语（二外）Ⅰ",4,"2"],["大学日语（二外）Ⅱ",2,"3"],["大学日语（二外）Ⅲ",2,"4"]]},
+/* 大学英语（非通用语种方向 · 6 学分） */
+dxyyJc:[["大学英语综合Ⅱ",2,"1"]],
+dxyyTg:[["高级英语写作",2,"2"],["英汉互译",2,"2"],["学术英语视听说Ⅰ",2,"2"],["学术英语视听说Ⅱ",2,"2"],["英语国家社会与文化",2,"2"],["中国文化",2,"2"],["中华文化国际沟通与传播",2,"2"],["英语小说与文明互鉴",2,"2"],["大学英语写作（二）",2,"4/6/8"]],
+dxyyFz:[["英语演讲",2,"3"]],
+/* 公共数学课（E 级别 · 3 学分） */
+sx:[["大学文科数学",3,"1"],["量化推理",3,"1"]],
+/* 人工智能与数据技术平台课 */
+ai:[["人工智能与数据技术基础",2,"1-2"],["Python程序设计",2,"1-3"],["数据管理与数据挖掘",2,"—"],["数据思维",2,"—"],["AI数据处理基础：Python数据分析",2,"—"],["人工智能与机器学习",2,"—"],["人工智能与大模型应用",2,"—"],["智能媒体生成与应用实践",2,"—"],["网页设计与编程",2,"—"],["移动App开发",2,"—"]],
+/* 公共体育课 */
+ty:[["足球",1,"1-4"],["篮球",1,"1-4"],["排球",1,"1-4"],["游泳",1,"1-4"],["太极拳",1,"1-4"],["健美操",1,"1-4"],["体育运动基础",1,"1-4"],["田径",1,"1-4"],["体质健康",1,"1-4"],["啦啦操",1,"1-4"],["瑜伽",1,"1-4"],["体育舞蹈",1,"1-4"],["健美",1,"1-4"],["中华韵",1,"1-4"],["五禽戏",1,"1-4"],["养生",1,"1-4"],["太极剑",1,"1-4"],["乒乓球",1,"1-4"],["网球",1,"1-4"],["羽毛球",1,"1-4"],["羽毛球进阶",1,"1-4"],["篮球进阶",1,"1-4"],["匹克球",1,"1-4"],["气排球",1,"1-4"],["高尔夫",1,"1-4"],["棒垒球",1,"1-4"],["散打",1,"1-4"],["跆拳道",1,"1-4"],["拓展训练",1,"1-4"],["篮球裁判",1,"1-4"],["定向运动",1,"1-4"],["轮滑",1,"1-4"],["田径理论与裁判法实践",1,"1-4"]],
+/* 专业基础课 · 法学类（16 学分） */
+jichu:[["国际法",3,"3"],["民法学总论",3,"3"],["法理学 A",3,"1"],["宪法与行政法导论",3,"2"],["刑法学总论",4,"5"]],
+/* 专业核心课 · 1 法学类限选（修满 19 学分） */
+coreFx:[["习近平法治思想概论",4,"3/5"],["债与合同法",3,"4"],["刑事诉讼法 B",2,"6"],["民事诉讼法 B",2,"6"],["国际私法",2,"6"],["外国法律史",2,"2"],["知识产权法",3,"4"],["经济法 B",3,"5"],["国际经济法",3,"5"],["涉外经济金融法",2,"5"],["涉外数字法治",2,"5"],["反制裁、反干预、反长臂管辖",3,"5/6"]],
+/* 专业核心课 · 2 国政类限选（两门 · 5 或 6 学分） */
+coreGz:[["国际关系史",3,"1"],["中国对外关系史",3,"1"],["全球政治经济概论",3,"2"],["国际组织与国际关系",2,"5"]],
+/* 专业核心课 · 外语模块（3 英语 ~ 8 日语 · 选一个模块完成所有课程） */
+langCore:{
+ en:{name:"英语类",need:40,courses:[["综合英语Ⅰ（E）",4,"1"],["英语视听说Ⅰ（E）",2,"1"],["英语口语（E）",2,"1"],["英语国家社会与文化（E）",2,"1"],["世界文明史（E）",2,"1"],["综合英语Ⅱ（E）",4,"2"],["英语视听说Ⅱ（E）",2,"2"],["英语演讲（E）",2,"2"],["英语写作（E）",2,"2"],["英语辩论（E）",2,"3"],["人文经典阅读Ⅰ（E）",2,"3"],["人文经典阅读Ⅱ（E）",2,"4"],["英汉 / 汉英笔译Ⅰ",2,"4"],["跨文化交流（E）",2,"5"],["英汉 / 汉英笔译Ⅱ",2,"5"],["英汉 / 汉英口译Ⅰ",2,"5"],["英汉 / 汉英口译Ⅱ",2,"6"],["英语学术写作（E）",2,"4"]]},
+ ru:{name:"俄语类",need:50,courses:[["基础俄语 I",6,"1"],["基础俄语 II",6,"2"],["俄语综合实践 I",6,"1"],["俄语综合实践 II",6,"2"],["基础俄语 III",4,"3"],["基础俄语 IV",4,"4"],["俄语语法 I",4,"3"],["俄语语法 II",4,"4"],["俄语综合实践 III",4,"3"],["俄语综合实践 IV",4,"4"],["俄语写作",2,"4"]]},
+ de:{name:"德语类",need:50,courses:[["基础德语 I",6,"1"],["基础德语 II",4,"2"],["基础德语 III",6,"3"],["基础德语 IV",6,"4"],["德语语法 I",2,"1"],["德语语法 II",4,"2"],["德语语法 III",2,"3"],["德语视听说 I",2,"1"],["德语基础写作 I",2,"4"],["德语基础写作 II",2,"5"],["德语基础写作 III",2,"6"],["德语分析阅读 I",2,"3"],["德语分析阅读 II",2,"4"],["高级德语 I",4,"5"],["高级德语 II",4,"6"]]},
+ fr:{name:"法语类",need:50,courses:[["基础法语 I",4,"1"],["法语综合训练 I",2,"1"],["法语基础语法 I",2,"1"],["法语视听说 I",2,"1"],["基础法语 II",4,"2"],["法语综合训练 II",2,"2"],["法语基础语法 II",2,"2"],["法语视听说 II",4,"2"],["基础法语 III",4,"3"],["法语综合训练 III",2,"3"],["法语基础语法 III",2,"3"],["基础法语 IV",4,"4"],["法语综合训练 IV",2,"4"],["法语基础语法 IV",2,"4"],["高级法语 I",6,"5"],["高级法语 II",6,"6"]]},
+ es:{name:"西班牙语类",need:50,courses:[["基础西班牙语 I",4,"1"],["西班牙语综合训练 I",2,"1"],["基础西班牙语 II",4,"2"],["西班牙语综合训练 II",2,"2"],["基础西班牙语 III",4,"3"],["西班牙语综合训练 III",2,"3"],["基础西班牙语 IV",4,"4"],["西班牙语综合训练 IV",2,"4"],["西班牙语语法 I",2,"1"],["西班牙语语法 II",2,"2"],["西班牙语语法 III",2,"3"],["西班牙语口语 I",2,"1"],["西班牙语口语 II",2,"2"],["西班牙语口语 III",2,"3"],["西班牙语口语 IV",2,"4"],["高级西班牙语",4,"5"],["西班牙语阅读 III",2,"4"],["西班牙语基础写作 I",2,"5"],["西班牙语基础写作 II",2,"6"],["西班牙语报刊选读 I",2,"6"]]},
+ ja:{name:"日语类",need:50,courses:[["基础日语 I",6,"1"],["基础日语 II",6,"2"],["日语会话 I",2,"2"],["基础日语 III",6,"3"],["日语会话 II",4,"3"],["基础日语 IV",6,"4"],["日语会话 III",4,"3"],["日语会话 IV",2,"4"],["日语阅读",2,"4"],["日语基础写作",2,"4"],["高级日语 I",4,"5"],["高级日语 II",4,"6"],["日语学术写作与研究方法",2,"6"]]}
+},
+/* 专业选修课 · 法学类（任选 10 学分，附修读规则） */
+electFx:[
+ {label:"（1）双语课",courses:[["法律日语",2,"2"],["日本法律制度",2,"3"],["法国法",2,"4/5"]]},
+ {label:"（2）全英文课",courses:[["英美法法律思维与写作（E）",2,"4"],["普通法 1（财产法）（E）",2,"4"],["普通法 2（侵权法）（E）",2,"4"],["普通法 3（公法）（E）",3,"7"],["国际商事仲裁（E）",3,"6"],["国际法经典案例选读（E）",2,"4/6 或 5/7"],["法律英语：思辨与表达（E）",3,"3"],["普通法概论（E）",2,"4"],["涉外刑事司法（E）",2,"5"],["欧盟法（E）",2,"4"],["英美法概论（E）",2,"3"],["美国法概论（E）",2,"3"],["衡平法与信托法（E）",2,"5"],["英格兰和美国合同法入门（E）",2,"4"],["诊所式法律教育（英文法律谈判与合同起草）（E）",2,"5"]]},
+ {label:"（3）通识",courses:[["法律和社会科学初阶",2,"2"],["中国法律史 A",3,"2"],["法律职业伦理",1,"6"],["立法学",2,"2"],["国家法学概论",2,"3"],["法经济学",2,"4"],["中国司法制度",2,"2"],["律师学",2,"6"],["司法文书",1,"5"],["中国法律思想史",2,"2"],["国际组织法",3,"4"],["人工智能法学导论",2,"4/5"],["中国法学自主知识体系",2,"5"]]},
+ {label:"（4）涉外法治拓展课",courses:[["国际争端解决",2,"5"],["国际商事仲裁法",2,"6"],["普通法概论",2,"4"],["国际知识产权专题研究",2,"6"],["涉外法律检索",2,"4"],["涉外法律谈判",2,"4"],["涉外模拟法庭训练课",2,"6"],["涉外民事诉讼案例分析",2,"5"],["涉外经济法案例分析",2,"6"],["涉外行政法案例分析",2,"5"],["涉外知识产权案例分析",2,"5"],["涉外民商法实务前沿",2,"4"],["涉外公司法务前沿",2,"7"],["涉外刑事法务前沿",2,"5"],["国际民事诉讼实务",2,"5"],["国际商事仲裁实务",2,"7","创研课"],["国际竞争法实务",2,"7"],["涉外证据法实务",2,"6"],["海外投资法律实务",2,"6"],["国际人权法",2,"3"],["世界贸易组织法律制度",2,"6"],["国际税法",1,"5"],["中国外交和国际法",2,"5"],["西方法律思想史",2,"4"],["比较法导论",2,"3"],["国际体育法",2,"5"],["外国宪法",2,"2"],["罗马法",2,"3"],["国际法经典案例研修",2,"6"]]},
+ {label:"（5）基础类",courses:[["法学论文写作与文献检索",2,"4"],["物权法",2,"5"],["商法",3,"4"],["刑法学分论",4,"4"],["人格权法",2,"7"],["婚姻家庭法",2,"5"],["侵权责任法",2,"6"],["担保法",2,"6"],["残疾人法",1,"4"],["人权法",2,"3"],["著作权法",2,"5"],["监察法",2,"5"],["信托与资管法",2,"—"],["商标法",2,"5"],["专利法",2,"5"],["公平交易法",2,"6"],["产业法",2,"5"],["税法",2,"4"],["保险法",2,"5"],["破产法",2,"6"],["个人破产法",2,"6"],["金融法",2,"5"],["公司法",2,"5"],["反垄断法",2,"5"],["反不正当竞争法",2,"5"],["证券法",2,"5"],["卫生健康法学导论",2,"4"]]},
+ {label:"（6）前沿研习类（涉外法治实训）",courses:[["法学前沿研习课Ⅰ",2,"7/8"],["法学前沿研习课Ⅱ",2,"7/8"],["法学前沿研习课Ⅲ",2,"7/8"],["法学前沿研习课Ⅳ",2,"7/8"],["法学前沿研习课Ⅴ",2,"7/8"]]},
+ {label:"（7）实验实践类 · 数字法学",courses:[["法科生 Python 语言入门",2,"3"],["数字经济理论与案例",2,"5"],["网络法与信息法",2,"3"],["计算机软件知识产权保护",2,"6"],["电子商务法",2,"5"],["区块链与数字货币",2,"5"],["人工智能与法律规制",2,"5"],["大数据、金融科技与法律监管",2,"4"],["数据共享与共票",2,"3"],["法律数据分析基础",2,"3"],["法律规则的计算机表达",2,"4"],["数字金融概论",2,"5"],["法律数据分析实践",2,"4"]]},
+ {label:"（8）实验实践类 · 实务前沿",courses:[["法律实务前沿 I",2,"5"],["法律实务前沿 II",2,"5"],["法律实务前沿 III",2,"5"],["法律实务前沿 IV",2,"6"],["法律实务前沿 V",2,"6"],["法律实务前沿 VI",2,"7"],["知识产权实务",2,"6"],["证据学实验",2,"5"],["证据调查学",2,"4/5"],["民商法实务前沿",2,"5"],["公司法务前沿",2,"5"],["破产法实务前沿",2,"5"],["刑事法务前沿",2,"5"],["刑事辩护实务",2,"5"],["社会发展工程创新中心课程：涉外法治工作坊（一）",2,"6"],["社会发展工程创新中心课程：涉外法治工作坊（二）",3,"6"],["备案审查原理与实务",2,"5"]]},
+ {label:"（9）实验实践类 · 案例分析",courses:[["犯罪学",2,"4"],["判例刑法学",2,"4"],["民法视角下的民事诉讼法",2,"5"],["宪法案例分析",2,"5"],["行政法案例分析",3,"4"],["刑事案例分析",2,"5"],["刑法大案解析",2,"6"],["民事案例分析",2,"4"],["经济法案例分析",2,"6"],["公司法案例分析",2,"5"],["涉外民事诉讼法案例分析",2,"5"],["知识产权法案例分析",2,"5"],["竞争法案例分析",2,"3"]]},
+ {label:"（10）实验实践类 · 诊所式法律教育",courses:[["诊所式法律教育（知识产权法）",4,"5"],["诊所式法律教育",4,"5"],["诊所式法律教育（互联网 + 金融）",2,"5"],["诊所式法律教育（环境公益诉讼）",4,"6"],["诊所式法律教育（残疾人权益保护和研究）",2,"7"],["诊所式法律教育（民商事法）",4,"6"]]}
+],
+/* 专业选修课 · 外国语言文学类（英语 14 学分 / 非通用语种 10 学分）——专业选修可跨学科选修，六个语种模块全部录入 */
+langElect:{
+ en:{name:"英语",need:14,courses:[["英文散文赏析与写作（E）（TC）",2,"1"],["英语文学导论（E）",2,"1"],["英语诗歌选读（E）",2,"2"],["现当代英美女性文学选读（E）",2,"2"],["英国文学史（E）",2,"3"],["英语创意写作（E）",2,"3"],["英语短篇小说选读（E）",2,"3"],["现当代英美戏剧选读（E）",2,"3"],["文学理论与批评（E）",2,"4"],["英语影视文学（E）",2,"4"],["美国文学史（E）",2,"4"],["经典戏剧赏析与实践（E）",2,"5"],["莎士比亚戏剧（E）",2,"5"],["西方思想史导论（E）",2,"5"],["比较文学导论（E）",2,"5"],["英语史（E）",2,"2"],["语言数据科学导论",2,"2"],["英语词汇学（E）",2,"3"],["数据驱动语言研究实战（创研课）",2,"3","创研课"],["文体学（E）",2,"4"],["英语语言学导论（E）",2,"4"],["英汉语言对比与 AI 辅助翻译实践",2,"6"],["句法学（E）",2,"5"],["应用语言学导论（E）",2,"5"],["社会语言学导论（E）",2,"6"],["语用学导论（E）",2,"6"],["心理语言学导论（E）",2,"6"],["认知语言学导论（E）",2,"7"],["中国文化概要（E）",2,"1"],["中西文化比较",2,"2"],["希腊罗马神话与西方文化（E）",2,"2"],["中国文学英译与传播",2,"2"],["希伯来传统与西方文化（E）",2,"3"],["犹太文学与文化（E）",2,"4"],["种族、移民与文化（E）",2,"4"],["中国思想经典（E）",2,"4"],["中国文化译介传播",2,"5"],["翻译理论与实践",2,"5"],["人工智能辅助口译入门",2,"6"],["英汉 / 汉英新闻编译",2,"6"],["性别、文学与文化（E）",2,"7"],["国际会议口译",2,"7"],["英语语音",2,"1"],["欧洲区域研究专题（E）",2,"2"],["英国研究专题（E）",2,"3"],["美国研究专题（E）",2,"4"]]},
+ ru:{name:"俄语",need:10,courses:[["俄语语音",2,"1"],["俄语言语训练Ⅰ",2,"2"],["俄语言语训练Ⅱ",2,"3"],["俄语言语训练Ⅲ",2,"4"],["俄语外贸会话",2,"6"],["俄语高级阅读",2,"5"],["俄语报刊阅读",2,"6"],["现代俄语（词法）",2,"5"],["现代俄语（句法）",2,"6"],["俄语功能修辞",2,"5"],["俄语概论",2,"7"],["俄语翻译理论与实践Ⅱ",2,"6"],["俄罗斯文学选读Ⅰ",2,"6"],["俄罗斯文学选读Ⅱ",2,"7"],["俄罗斯戏剧经典赏析",2,"6"],["俄罗斯文化（俄语）",2,"4"],["中国文化（俄语）",2,"7"],["当代俄罗斯社会",2,"4"],["俄罗斯外交与国际关系",2,"7"],["俄语视听说Ⅰ",2,"2"],["俄语视听说Ⅱ",2,"3"],["俄语视听说Ⅲ",2,"4"],["俄语视听说Ⅳ",2,"5"],["俄语视听说 V",2,"6"],["俄语阅读Ⅰ",2,"3"],["俄语阅读Ⅱ",2,"4"],["俄语语法Ⅰ",4,"3"],["俄罗斯概况",2,"2"],["俄罗斯文学史Ⅰ",2,"4"],["俄罗斯文学史Ⅱ",2,"5"],["俄语翻译理论与实践Ⅰ",2,"5"],["高级俄语 I",6,"5"],["高级俄语 II",6,"6"],["高级俄语Ⅲ",4,"7"],["俄语口译",2,"7"],["俄语学术写作与研究方法",2,"7"]]},
+ de:{name:"德语",need:10,courses:[["德语高级听力",2,"3/5/7"],["德语高级阅读",2,"3/5/7"],["德语词汇学",2,"4/5/6/7"],["德语国家概况",2,"4/5/6/7"],["德语国家历史",2,"5/6/7"],["德语报刊选读",2,"5/6/7"],["德语国家文学史Ⅰ",2,"3/5"],["德语国家文学史Ⅱ",2,"4/6"],["德语文学专题",2,"4/5/6/7"],["德语文学作品中译品评",2,"4/5/6/7"],["德语文学与德语电影",2,"4/5/6/7"],["德语马克思主义经典原著选读",2,"4/5/6/7"],["德语文学理论著作选读",2,"4/5/6/7"],["德语戏剧选读与实践",2,"5/6/7"],["德语视听说Ⅱ",2,"2"],["德语口语Ⅰ",2,"3"],["德语口语Ⅱ",2,"4"],["高级德语Ⅲ",2,"7"],["德语语言通论",2,"5"],["德语文学概论Ⅰ",2,"5"],["德语文学概论Ⅱ",2,"6"],["德语笔译理论与实践",2,"6"],["德语国家文化",2,"6"],["德语口译理论与实践Ⅰ",2,"6"],["德语口译理论与实践Ⅱ",2,"7"],["德语学术论文写作及研究方法",2,"7"]]},
+ fr:{name:"法语",need:10,courses:[["法语词汇学",2,"6"],["法语高级演讲",2,"4"],["经贸法语",2,"7"],["法语计算机处理",2,"5"],["新闻法语",2,"7"],["法国历史",2,"4"],["法国艺术欣赏",2,"4"],["法语国家概况",2,"5"],["法语电影欣赏",2,"5"],["法语语言文化简史",2,"6"],["法国诗歌戏剧选读",2,"6"],["法语欧盟概况",2,"7"],["法语小说选读",2,"7"],["西方文明史导论",2,"7"],["法语语音",2,"1"],["法语视听说Ⅲ",4,"3"],["法语视听说Ⅳ",4,"4"],["法语基础语法Ⅲ",2,"3"],["法语基础语法Ⅳ",2,"4"],["法语阅读Ⅰ",2,"3"],["法语阅读Ⅱ",2,"4"],["高级法语Ⅲ",2,"7"],["法国概况",2,"3"],["法国社会与文化",2,"4"],["法语写作",2,"4"],["法语笔译理论与实践Ⅰ",2,"5"],["法语笔译理论与实践Ⅱ",2,"6"],["法国文学概论Ⅰ",2,"5"],["法国文学概论Ⅱ",2,"6"],["法语学术写作与研究方法",2,"6"],["法语口译理论与实践Ⅰ",2,"6"],["法语口译理论与实践Ⅱ",2,"7"],["法语语言学概论",2,"7"]]},
+ es:{name:"西班牙语",need:10,courses:[["西方文明史导论",2,"7"],["西班牙语语音",2,"1"],["西班牙语语法 IV",2,"4"],["西班牙语语言学导论",2,"7"],["西班牙语演讲与辩论",2,"7"],["学术写作与研究方法",2,"7"],["商务西班牙语",2,"5"],["西班牙语文学选读",2,"6"],["西班牙语熟语和成语",2,"5"],["西班牙语国家经济",2,"6"],["西班牙语国家历史",2,"6"],["西班牙语国家政治",2,"7"],["西班牙语影视欣赏",2,"5"],["西班牙语听力Ⅰ",2,"2"],["西班牙语听力Ⅱ",2,"3"],["西班牙语听力Ⅲ",2,"4"],["西班牙语听力Ⅳ",2,"5"],["西班牙语阅读Ⅰ",2,"2"],["西班牙语阅读Ⅱ",2,"3"],["西班牙国家概况",2,"4"],["西班牙文学史",2,"5"],["拉丁美洲国家概况",2,"5"],["拉美文学",2,"6"],["西班牙语笔译理论与实践Ⅰ",2,"5"],["西班牙语笔译理论与实践Ⅱ",2,"6"],["西班牙语口译理论与实践Ⅰ",2,"6"],["西班牙语口译理论与实践Ⅱ",2,"7"],["西班牙语报刊选读Ⅱ",2,"7"],["西班牙语视听说Ⅰ",2,"6"],["西班牙语视听说Ⅱ",2,"7"]]},
+ ja:{name:"日语",need:10,courses:[["日语综合练习Ⅰ",4,"1"],["日语综合练习Ⅱ",4,"2"],["日语综合练习Ⅲ",4,"3"],["日语综合练习Ⅳ",2,"4"],["日本历史",2,"4"],["日本影视欣赏",2,"6"],["日本漫画学入门",2,"6"],["日本的世界文化遗产",2,"5"],["日本古文献解读入门",2,"6"],["跨文化沟通",2,"5"],["当代日本社会",2,"5"],["日语视听说Ⅰ",2,"6"],["日语视听说Ⅱ",2,"2"],["日语视听说Ⅲ",2,"3"],["日语视听说Ⅳ",2,"4"],["日语视听说 V",2,"5"],["日语语法",2,"5"],["日语演讲与辩论",2,"6"],["高级日语Ⅲ",4,"7"],["日本概况",2,"3"],["日本文学概论",2,"5"],["日本文化概论",2,"5"],["中日笔译理论与实践",2,"5"],["中日口译理论与实践",2,"6"],["日语语言学概论",2,"6"],["古典日语",2,"6"],["日语文学原典阅读",2,"6"],["日语高级阅读",2,"7"]]}
+}
+};
+
+const LANGS = [['en','英语'],['ru','俄语'],['de','德语'],['fr','法语'],['es','西班牙语'],['ja','日语']];
+const c = (name, credits, term, tag) => ({name, credits, term: String(term), tag: tag || ''});
+const creditSum = arr => arr.reduce((a, b) => a + b.credits, 0);
+
+/* 开课学期解析：返回该课可在哪些学期（1–8）修读。
+   方案记法：1 · 3,5 · 4/5 · 1-4 · 秋 / 春（隔学期滚动）· E（认定）· P（统筹安排）· — / 空（未注明，以选课系统为准） */
+function termsOf(term){
+  const s = String(term == null ? '' : term).trim();
+  if (s === '秋') return [1, 3, 5, 7];
+  if (s === '春') return [2, 4, 6, 8];
+  if (!/^[\d\s/,，或-]+$/.test(s)) return [];
+  const out = new Set();
+  s.split(/[/,，或\s]+/).filter(Boolean).forEach(tok => {
+    const m = tok.match(/^(\d)(?:\s*-\s*(\d))?$/);
+    if (!m) return;
+    const a = +m[1], b = m[2] ? +m[2] : a;
+    for (let i = Math.min(a, b); i <= Math.max(a, b); i++) if (i >= 1 && i <= 8) out.add(i);
+  });
+  return [...out].sort();
+}
+function termLabel(term){
+  const s = String(term == null ? '' : term).trim();
+  if (!s || s === '—') return '待定';
+  if (s === 'E') return '认定';
+  if (s === 'P') return '统筹安排';
+  if (s === '秋') return '秋季学期';
+  if (s === '春') return '春季学期';
+  if (/^[1-8]$/.test(s)) return '第' + s + '学期';
+  const m = s.match(/^(\d)\s*-\s*(\d)$/);
+  if (m) return '第' + m[1] + '–' + m[2] + '学期';
+  const nums = termsOf(s);
+  return nums.length ? '第' + nums.join('/') + '学期' : s;
+}
+
+/* 专业选修 · 外国语言文学类：六个语种模块全部录入（同学分项内重名的课程只保留首次出现的一个模块） */
+function langElectGroups(lang){
+  const seen = new Set();
+  return LANGS.map(([k], i) => {
+    const courses = DATA.langElect[k].courses.filter(x => !seen.has(x[0])).map(x => { seen.add(x[0]); return c(...x); });
+    return {label: '（' + (11 + i) + '）' + DATA.langElect[k].name + (k === lang ? ' · 本方向' : ''), courses};
+  });
+}
+
+/* 按第一外语方向装配学分项 */
+function buildUnits(lang){
+  const isEn = lang === 'en';
+  const lc = DATA.langCore[lang], le = DATA.langElect[lang];
+  return [
+  /* ---------- 立本模块 ---------- */
+  {id:'szbx', block:0, name:'思政课 · 必修模块', need:12, kind:'must',
+   req:'完成必修模块全部课程，共 12 学分（详见《中国人民大学思政课培养方案》）。',
+   courses: DATA.szbx.map(x => c(...x))},
+  {id:'szxx', block:0, name:'思政课 · 选修模块', need:2, kind:'pick',
+   req:'在思政课选修模块中选修 1 门课程，共 2 学分。\n注意：本班《习近平法治思想概论》（4 学分）已计入专业核心课，不再在此选修。',
+   courses: DATA.szxx.map(x => c(...x))},
+  isEn
+   ? {id:'wy', block:0, name:'公共外语课 · 第二外语', need:8, kind:'pick', rules:'wyl',
+      req:'以英语为第一外语：在大学俄语 / 法语 / 西班牙语 / 日语中任选一个语种完整修读，共 8 学分（各语种均为 4+2+2 学分，第 2–4 学期开设）。\n获得免修资格者按免修规则修读 4 学分或 2 学分（可在「课程记录」里直接改学分，或用手工登记补记）。',
+      groups: [['ru','大学俄语（二外）'],['fr','大学法语（二外）'],['es','大学西班牙语（二外）'],['ja','大学日语（二外）']]
+        .map(([k, label]) => ({label, courses: DATA.sefl[k].map(x => c(...x))}))}
+   : {id:'wy', block:0, name:'公共外语课 · 大学英语', need:6, kind:'pick', rules:'dxyy',
+      req:'以非通用语种为第一外语：基础模块修读《大学英语综合Ⅱ》；提高模块任选 1 门；发展模块修读《英语演讲》，共 6 学分。获得免修资格者按免修规则修读 4 学分或 2 学分。',
+      groups:[
+        {label:'基础模块', courses: DATA.dxyyJc.map(x => c(...x))},
+        {label:'提高模块（任选 1 门）', courses: DATA.dxyyTg.map(x => c(...x))},
+        {label:'发展模块', courses: DATA.dxyyFz.map(x => c(...x))}
+      ]},
+  {id:'sx', block:0, name:'公共数学课', need:3, kind:'pick',
+   req:'完成 E 级别课程 3 学分（培养方案修读要求为《大学文科数学》；修读《量化推理》以教务认定为准）。',
+   courses: DATA.sx.map(x => c(...x))},
+  {id:'ai', block:0, name:'人工智能与数据技术平台课', need:2, kind:'pick', rules:'ai',
+   req:'在平台课目录课程中任选 1 门修读，计 2 学分。\n另需修读 1 门计算机类专业课程（《法科生 Python 语言入门》《法律数据分析基础》《法律数据分析实践》《法律规则的计算机表达》），计入专业选修课学分。',
+   groups:[
+     {label:'基础类', courses: DATA.ai.slice(0, 1).map(x => c(...x))},
+     {label:'进阶类', courses: DATA.ai.slice(1).map(x => c(...x))}
+   ]},
+  {id:'xsyd', block:0, name:'新生引导课', need:1, kind:'must',
+   req:'完成新生引导课修读，计 1 学分。',
+   courses: [c('新生引导课', 1, '1/2')]},
+  {id:'kxrw', block:0, name:'科学与人文素养课', need:4, kind:'free',
+   req:'在科学与人文素养课中共选修 4 学分；自主选听“科学与人文素养讲座”，按相关要求计次（不计学分）。\n社会科学类：哲学与伦理、历史与文化、思辨与表达、审美与诠释、世界与中国；自然科学类：科学与技术、实证与推理、生命与环境。',
+   free:true},
+  {id:'ty', block:0, name:'公共体育课', need:4, kind:'pick', rules:'ty',
+   req:'第一、二学年：在核心基础课中选 2 门不重复项目（2 学分），再在专项基础课或未修读的核心基础课中选修 2 学分；\n第三、四学年：完成必选培养环节“运动与健康”（不计学分）；每学年完成体质健康测试。',
+   groups:[
+     {label:'核心基础课（选 2 门不重复）', courses: DATA.ty.slice(0, 7).map(x => c(...x))},
+     {label:'专项基础课 / 其他项目', courses: DATA.ty.slice(7).map(x => c(...x))}
+   ]},
+  {id:'my', block:0, name:'美育课程', need:2, kind:'free',
+   req:'完成美育课程修读，计 2 学分。含艺术鉴赏和评论、美学和艺术史论、美育讲座、艺术体验和实践等。',
+   free:true},
+  {id:'ld', block:0, name:'劳动教育', need:1, kind:'must',
+   req:'完成劳动教育理论与实践两部分，计 1 学分（理论 8 学时 + 实践 24 学时；根据实际安排，原则上前 7 个学期完成）。',
+   courses: [c('劳动教育', 1, 'P')]},
+  {id:'xl', block:0, name:'心理健康教育', need:2, kind:'must',
+   req:'完成心理健康教育课程修读，计 2 学分。',
+   courses: [c('大学生心理健康', 2, '1/2')]},
+  {id:'zy', block:0, name:'职业生涯教育', need:1, kind:'must',
+   req:'完成职业生涯教育理论与实践两部分，计 1 学分（理论 8 学时 + 实践 30 学时）。',
+   courses: [c('职业生涯教育', 1, 'P')]},
+  {id:'js', block:0, name:'军事课', need:4, kind:'must',
+   req:'完成军事理论与军事技能，共 4 学分。',
+   courses: [c('军事理论', 2, '1/2'), c('军事技能', 2, '1')]},
+  {id:'zyz', block:0, name:'志愿服务', need:2, kind:'must',
+   req:'参与学校认可的志愿服务项目，总时长不少于 24 小时且总次数不少于 8 次，计 2 学分。',
+   courses: [c('志愿服务', 2, 'E')]},
+
+  /* ---------- 专业模块 ---------- */
+  {id:'jichu', block:1, name:'专业基础课 · 法学类', need:16, kind:'must',
+   req:'完成专业基础课【法学类】中所有课程，共 16 学分。',
+   courses: DATA.jichu.map(x => c(...x))},
+  {id:'core-fx', block:1, name:'专业核心课 · 法学类限选', need:19, kind:'pick',
+   req:'在专业核心课【1 法学类限选】中修满 19 学分（清单内共 31 学分，可按兴趣取舍）。',
+   courses: DATA.coreFx.map(x => c(...x))},
+  {id:'core-gz', block:1, name:'专业核心课 · 国政类限选', need:5, kind:'pick', rules:'gz',
+   req:'在专业核心课【2 国政类限选】中选修两门课程，计 5 或 6 学分（若选 3+3 学分组合，专业核心课相应多 1 学分）。',
+   courses: DATA.coreGz.map(x => c(...x))},
+  {id:'lang-core', block:1, name:'专业核心课 · 外语模块（' + lc.name + '）', need:lc.need, kind:'must',
+   req:'根据专业方向，在专业核心课【' + lc.name + '】中完成所有课程，共 ' + lc.need + ' 学分。',
+   courses: lc.courses.map(x => c(...x))},
+  {id:'elect-fx', block:1, name:'专业选修课 · 法学类', need:10, kind:'pick', rules:'fx',
+   req:'在法学类专业选修模块中任选 10 学分，其中：\n① 在【涉外法治拓展课】【前沿研习类（涉外法治实训）】及各【实验实践类】（数字法学 / 实务前沿 / 案例分析 / 诊所式法律教育）模块内至少共选修 2 门；\n② 计算机类专业课程（《法科生 Python 语言入门》等四门）至少修读 1 门，计入本项学分。',
+   groups: DATA.electFx.map(g => ({label: g.label, courses: g.courses.map(x => c(...x))}))},
+  {id:'lang-elect', block:1, name:'专业选修课 · 外国语言文学类', need:le.need, kind:'pick',
+   req: (isEn
+     ? '选择英语的同学：在专业选修【英语】模块中选择 14 学分课程。'
+     : '选择非通用语种的同学：在本人第一外语语种【' + le.name + '】模块中任选 10 学分课程。')
+     + '\n专业选修课可跨学科选修：方案所列六个语种模块（英语 / 俄语 / 德语 / 法语 / 西班牙语 / 日语）的课程已全部录入，勾选任一模块的课程均计入本项学分（按方案，本方向应只选本人语种模块，此处为方便登记放宽）；标「创研课」的是方案所列创研课程。',
+   groups: langElectGroups(lang)},
+
+  /* ---------- 卓越模块 ---------- */
+  {id:'yjxl', block:2, name:'研究训练', need:2, kind:'mile',
+   req:'参加“求是学术”品牌研究项目等相关项目，或完成调研报告等，计 2 学分。',
+   courses: [c('研究训练', 2, 'E')]},
+  {id:'tscp', block:2, name:'专业特色创新训练', need:2, kind:'mile',
+   req:'完成涉外法治讲座 8 次（认定范围：法学院“全球法律与战略”系列活动或涉外法治研究院所举办讲座）；并完成国际传播工作坊 8 次讲座（认定范围：外国语学院“词与世界 · Word & World”外国语言文学文化系列讲座及全球流行语研究中心所举办讲座），计 2 学分。',
+   courses: [c('专业特色创新训练', 2, 'E')]},
+  {id:'sx2', block:2, name:'专业实习', need:4, kind:'mile',
+   req:'专业实习计 4 学分，第三或第四学年实施，时长 4 周；按要求撰写实习日记、实习总结及实习报告（3000 字左右）。',
+   courses: [c('专业实习', 4, '6/7')]},
+  {id:'bylw', block:2, name:'毕业论文（设计）', need:4, kind:'mile',
+   req:'第四学年撰写。法学院同学撰写一篇毕业论文，不少于 12000 字；外国语学院各语种专业同学用所学语种撰写（英语 / 法语 / 西班牙语正文 8000 词以上，日语 12000 字，俄语 6000 词以上等，详见培养方案）。',
+   courses: [c('毕业论文（设计）', 4, '7/8')]},
+  {id:'gjx', block:2, name:'国际性学习课程', need:2, kind:'free',
+   req:'选修 2 学分：全球大师系列讲座、模块化课程（中国式现代化 / 国际事务与全球治理 / 文明互鉴与文明新形态 / 学科前沿与研究方法 / 语言训练）、专业学科营等。方案未注明开课学期，以选课系统为准。',
+   courses: [c('国际性学习课程', 2, '—')], free:true},
+  {id:'cxy', block:2, name:'创新引导课', need:2, kind:'free',
+   req:'选修 2 学分：课程分人类文明、强国建设、战略科技、全球未来四大模块，以选课系统实际开设为准。方案未注明开课学期。',
+   courses: [c('创新引导课', 2, '—')], free:true}
+  ];
+}
+</script>
+<script>
+/* ================= 状态 ================= */
+const KEY = 'ruc2026-swfz-credit-v1';
+const KEY_LANG = 'ruc2026-swfz-lang';
+const KEY_BK = 'ruc2026-swfz-backups-v1';
+const KEY_AUTO = 'ruc2026-swfz-autobk';
+const uid = () => Math.random().toString(36).slice(2, 9);
+const clone = o => JSON.parse(JSON.stringify(o));
+const lsGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const lsSet = (k, v) => { try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } };
+
+/* 兼容旧数据：补齐预选课结构 */
+function normState(o){
+  o = (o && typeof o === 'object' && Array.isArray(o.records)) ? o : {records: []};
+  const src = (o.plan && typeof o.plan === 'object') ? o.plan : {};
+  const cur = Number(src.cur);
+  const picks = {};
+  Object.keys(src.picks || {}).forEach(k => {
+    const arr = Array.isArray(src.picks[k]) ? src.picks[k].filter(p => p && p.unit && p.name && Number(p.credits) >= 0) : [];
+    if (arr.length) picks[k] = arr.map(p => ({id: p.id || uid(), unit: String(p.unit), name: String(p.name), credits: Number(p.credits), custom: !!p.custom}));
+  });
+  o.plan = {cur: cur >= 1 && cur <= 8 ? cur : 1, picks};
+  /* 兼容旧数据：补齐「成长档案」结构 */
+  const g = (o.growth && typeof o.growth === 'object') ? o.growth : {};
+  o.growth = {
+    logs: Array.isArray(g.logs) ? g.logs.filter(l => l && l.item && l.date).map(l => ({
+      id: l.id || uid(), item: String(l.item), date: String(l.date), amount: Number(l.amount) || 0,
+      title: String(l.title || ''), note: String(l.note || '')
+    })) : [],
+    checks: (g.checks && typeof g.checks === 'object') ? g.checks : {},
+    targets: (g.targets && typeof g.targets === 'object') ? g.targets : {},
+    custom: Array.isArray(g.custom) ? g.custom.filter(c => c && c.id && c.title).map(c => ({
+      id: String(c.id), title: String(c.title), unit: String(c.unit || '次'), target: Number(c.target) || 0
+    })) : [],
+    honors: Array.isArray(g.honors) ? g.honors.filter(h => h && h.title).map(h => ({
+      id: h.id || uid(), date: String(h.date || ''), title: String(h.title),
+      cat: String(h.cat || '证书'), note: String(h.note || '')
+    })) : []
+  };
+  /* v2.2 把「美育讲座 / 艺术实践」拆成两项：旧记录与目标归到「美育讲座」 */
+  o.growth.logs.forEach(l => { if (l.item === 'art') l.item = 'art1'; });
+  if (o.growth.targets.art != null && o.growth.targets.art1 == null) o.growth.targets.art1 = o.growth.targets.art;
+  return o;
+}
+function load(){
+  try{
+    const raw = lsGet(KEY);
+    if (raw) return normState(JSON.parse(raw));
+  }catch(e){}
+  return normState(null);
+}
+let state = load();
+
+let LANG = (() => {
+  const v = lsGet(KEY_LANG);
+  if (v && LANGS.some(l => l[0] === v)) return v;
+  return 'en';
+})();
+const validLang = v => v && LANGS.some(l => l[0] === v);
+const saveLang = () => lsSet(KEY_LANG, LANG);
+
+/* 重建学分项 / 模块与总学分（随第一外语方向变化） */
+let UNITS, blockUnits, BLOCKS, totalNeed;
+function rebuild(){
+  UNITS = buildUnits(LANG);
+  UNITS.forEach(u => {
+    if (!u.groups) u.groups = u.courses ? [{label:'', courses:u.courses}] : [];
+    u.all = u.groups.reduce((acc, g) => acc.concat(g.courses), []);
+    u.all.forEach(cs => cs.terms = termsOf(cs.term));
+  });
+  blockUnits = [0, 1, 2].map(i => UNITS.filter(u => u.block === i));
+  BLOCKS = [
+    {name:'立本模块', hint:'全校共同课 · 思政、外语、数学、AI、体育与素养', art:'b1'},
+    {name:'专业模块', hint:'专业基础 + 法学核心 + 国政类 + 外语模块 + 专业选修', art:'b2'},
+    {name:'卓越模块', hint:'研究训练、特色创新训练、实习、毕业论文与拓展', art:'b3'}
+  ];
+  BLOCKS.forEach((b, i) => b.need = blockUnits[i].reduce((a, u) => a + u.need, 0));
+  totalNeed = BLOCKS.reduce((a, b) => a + b.need, 0);
+}
+rebuild();
+
+const unitOf = id => UNITS.find(u => u.id === id) || {id, name:'未分类', block:1, kind:'pick', need:0, all:[], groups:[]};
+
+/* 仅统计「与当前课程清单匹配」的登记 + 手工登记项；外语类学分项按当前第一外语方向的清单严格匹配 */
+const LANG_UNITS = ['lang-core', 'lang-elect', 'wy'];
+const inListOf = (u, name) => u.all.some(cs => cs.name === name);
+const recMatch = (u, r) => LANG_UNITS.includes(u.id) ? inListOf(u, r.name) : (r.custom || inListOf(u, r.name));
+const recUnitName = r => r.unitName || unitOf(r.unit).name;
+const recInScope = r => recMatch(unitOf(r.unit), r);
+const recsOf = id => state.records.filter(r => r.unit === id);
+const matchedRecs = u => recsOf(u.id).filter(r => recMatch(u, r));
+const sumOf = id => creditSum(matchedRecs(unitOf(id)));
+const totalEarned = () => creditSum(state.records);
+const outScopeCredits = () => creditSum(state.records.filter(r => !recInScope(r)));
+const cappedOf = u => Math.min(sumOf(u.id), u.need);
+const cappedTotal = () => UNITS.reduce((a, u) => a + cappedOf(u), 0);
+
+/* ================= 保存与自动备份 ================= */
+let lastSaved = null, saveFailed = false;
+function save(){
+  saveFailed = !lsSet(KEY, JSON.stringify(state));
+  if (!saveFailed) lastSaved = new Date();
+  paintSaved();
+  autoBackup();
+}
+function paintSaved(){
+  const el = $('#save-stat');
+  if (!el) return;
+  const d = lastSaved;
+  el.classList.toggle('warn', saveFailed);
+  el.textContent = saveFailed ? '⚠ 保存失败，请先导出备份'
+    : d ? '✓ 已自动保存 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')
+    : '自动保存已开启';
+}
+
+const BK = {manualMax: 30, autoMax: 10, gap: 6 * 3600 * 1000};
+let bkList = (() => {
+  try{ const a = JSON.parse(lsGet(KEY_BK) || '[]'); return Array.isArray(a) ? a.filter(b => b && b.t && b.data) : []; }catch(e){ return []; }
+})();
+let lastAutoAt = Number(lsGet(KEY_AUTO)) || 0;
+const planCount = () => Object.values(state.plan.picks).reduce((a, x) => a + x.length, 0);
+const snapshot = () => clone({records: state.records, plan: state.plan, lang: LANG, growth: state.growth});
+function persistBK(){
+  for (let i = 0; i < 4; i++) {
+    if (lsSet(KEY_BK, JSON.stringify(bkList))) return true;
+    const idx = bkList.map(b => b.kind).lastIndexOf('auto');
+    if (idx < 0) break;
+    bkList.splice(idx, 1);
+  }
+  return false;
+}
+function makeBackup(kind, note){
+  bkList.unshift({id: uid() + Date.now().toString(36), t: Date.now(), kind, note: note || '', data: snapshot()});
+  let auto = 0, man = 0;
+  bkList = bkList.filter(b => b.kind === 'auto' ? ++auto <= BK.autoMax : ++man <= BK.manualMax);
+  return persistBK();
+}
+function autoBackup(){
+  const now = Date.now();
+  if (!state.records.length && !planCount() && !growthCount()) return;
+  if (now - lastAutoAt < BK.gap) return;
+  lastAutoAt = now;
+  lsSet(KEY_AUTO, String(now));
+  makeBackup('auto', '');
+}
+
+/* ================= 渲染 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+function render(){
+  renderLangSeg();
+  renderHeader();
+  renderBlocks();
+  renderTable();
+  renderStats();
+  renderPlan();
+  renderBackups();
+  renderGrowth();
+  save();
+}
+
+/* 预演某个语种方向的课程清单，不改动当前方向 */
+function langSnapshot(id){
+  const old = LANG;
+  LANG = id; rebuild();
+  const snap = {units: UNITS, need: totalNeed};
+  LANG = old; rebuild();
+  return snap;
+}
+function allPicks(){
+  const out = [];
+  Object.keys(state.plan.picks || {}).forEach(k => (state.plan.picks[k] || []).forEach(p => out.push(p)));
+  return out;
+}
+function dropPicks(list){
+  const ids = new Set(list.map(p => p.id));
+  Object.keys(state.plan.picks || {}).forEach(k => {
+    const left = (state.plan.picks[k] || []).filter(p => !ids.has(p.id));
+    if (left.length) state.plan.picks[k] = left; else delete state.plan.picks[k];
+  });
+}
+function switchLang(id){
+  LANG = id; saveLang(); rebuild(); render();
+  toast(`已切换至「${LANGS.find(l => l[0] === LANG)[1]}」方向 · 总学分 ${totalNeed}`);
+}
+function renderLangSeg(){
+  const box = $('#langseg');
+  box.innerHTML = LANGS.map(([k, n]) => `<button data-lang="${k}" class="${k === LANG ? 'on' : ''}">${n}</button>`).join('');
+  [...box.querySelectorAll('button')].forEach(b => b.onclick = () => {
+    const id = b.dataset.lang;
+    if (id === LANG) return;
+    const snap = langSnapshot(id);
+    const pickSnap = u => snap.units.find(x => x.id === u);
+    const badRecs = state.records.filter(r => LANG_UNITS.includes(r.unit) && !(((pickSnap(r.unit) || {all: []}).all || []).some(cs => cs.name === r.name)));
+    const badPicks = allPicks().filter(p => LANG_UNITS.includes(p.unit) && !(((pickSnap(p.unit) || {all: []}).all || []).some(cs => cs.name === p.name)));
+    if (!badRecs.length && !badPicks.length) return switchLang(id);
+    const nm = LANGS.find(l => l[0] === id)[1], oldNm = LANGS.find(l => l[0] === LANG)[1];
+    $('#l-body').innerHTML =
+      `<p>「${esc(oldNm)}」方向下已登记 <b>${badRecs.length}</b> 门课程（合计 ${fmt(creditSum(badRecs))} 学分）不在「${esc(nm)}」的课程清单里。</p>` +
+      `<p>切换后这些记录会保留在「课程记录」，标注为「其他方向」，但不再计入新方向的学分进度；切回原方向即可恢复。</p>` +
+      (badPicks.length ? `<p>另有 <b>${badPicks.length}</b> 门预选课不在新方向清单里，切换时会一并移除。</p>` : '') +
+      `<p>「${esc(nm)}」方向总学分为 ${snap.need} 学分。</p>`;
+    $('#lmask').classList.add('on');
+    const close = () => $('#lmask').classList.remove('on');
+    $('#l-cancel').onclick = close;
+    $('#lmask').onclick = e => { if (e.target === $('#lmask')) close(); };
+    $('#l-ok').onclick = () => { close(); dropPicks(badPicks); switchLang(id); };
+  });
+}
+
+function renderBlocks(){
+  const box = $('#blocks');
+  const firstPaint = !box.querySelector('.unit');
+  const openSet = new Set($$('.unit.open').map(e => e.dataset.id));
+  if (firstPaint && !state.records.length) openSet.add('szbx');
+  box.innerHTML = blockUnits.map((units, bi) => {
+    const b = BLOCKS[bi];
+    const got = units.reduce((a, u) => a + cappedOf(u), 0);
+    const pct = Math.min(100, got / b.need * 100);
+    return `<div class="block">
+      <div class="block-head">
+        <h2>${b.name}</h2><span class="hint">${b.hint}</span>
+        <div class="bh-r"><b class="num">${fmt(got)}</b><span>/ ${b.need} 学分</span></div>
+      </div>
+      <div class="block-bar ${b.art}"><i style="width:${pct}%"></i></div>
+      ${units.map(u => unitHTML(u, openSet.has(u.id))).join('')}
+    </div>`;
+  }).join('');
+  bindUnits();
+}
+
+const fmt = n => (Math.round(n * 10) / 10).toString();
+const KIND_TAG = {must:['必修','must'], pick:['限选 / 可选','pick'], free:['自选登记','free'], mile:['培养环节','mile']};
+
+function unitHTML(u, open){
+  const got = sumOf(u.id);
+  const pct = Math.min(100, got / u.need * 100);
+  const done = got >= u.need - 1e-9;
+  const cls = done ? 'st-done' : got > 0 ? 'st-doing' : 'st-none';
+  const label = done ? '已完成' : got > 0 ? '进行中' : '未开始';
+  const barCol = done ? 'var(--green)' : got > 0 ? 'var(--gold)' : '#d8d2c6';
+  const [tag, tagCls] = KIND_TAG[u.kind];
+  const remain = u.need - got;
+  return `<div class="unit ${open ? 'open' : ''} ${done ? 'done' : ''}" data-id="${u.id}">
+    <div class="uhead">
+      <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg>
+      <div class="uname">${esc(u.name)}</div>
+      <span class="utag ${tagCls}">${tag}</span>
+      <div class="upbar"><i style="width:${pct}%;background:${barCol}"></i></div>
+      <div class="ucred"><b class="num">${fmt(got)}</b> / ${u.need}</div>
+      <span class="ustate ${cls}">${label}</span>
+    </div>
+    <div class="ubody">
+      <div class="req">${esc(u.req)}</div>
+      ${growthBanner(u)}
+      ${u.rules ? ruleChecks(u) : ''}
+      ${u.groups.map(g => courseGroup(u, g)).join('')}
+      ${customBlock(u)}
+      <div class="uactions">
+        <button class="btn" data-add="${u.id}">+ 手工登记课程</button>
+        <span class="uremain ${done ? 'ok' : ''}">${done ? '本项学分已满' : `还差 <b class="num">${fmt(remain)}</b> 学分`}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function courseGroup(u, g){
+  const rows = g.courses.map(cs => {
+    const rec = recsOf(u.id).find(r => r.name === cs.name && !r.custom);
+    return courseRow(u, cs, rec);
+  }).join('');
+  const picked = matchedRecs(u).filter(r => !r.custom && g.courses.some(cs => cs.name === r.name)).length;
+  return `<div class="cgroup">
+    <div class="cgroup-h"><b>${esc(g.label || '课程清单')}</b><span class="n">${picked ? `已选 ${picked} 门 / ` : ''}清单 ${g.courses.length} 门 · 合计 ${fmt(creditSum(g.courses))} 学分</span></div>
+    ${rows}
+  </div>`;
+}
+
+function customBlock(u){
+  const list = recsOf(u.id).filter(r => r.custom);
+  if (!list.length) {
+    if (u.groups.length) return '';
+    return `<div class="cgroup">
+      <div class="cgroup-h"><b>自选课程</b><span class="n">该项无固定课程清单</span></div>
+      <div style="font-size:12.5px;color:var(--ink3);padding:6px 8px">用下方“手工登记课程”添加已修课程或学分认定项。</div>
+    </div>`;
+  }
+  return `<div class="cgroup">
+    <div class="cgroup-h"><b>手工登记</b><span class="n">${list.length} 项 · ${fmt(creditSum(list))} 学分</span></div>
+    ${list.map(r => `<div class="crow on">
+      <span class="cbox" style="visibility:hidden"></span>
+      <span class="cname"><span class="nm">${esc(r.name)}</span><span class="ttag gold">手工登记</span><span class="ttag">${esc(r.term ? r.term : '学期未填')}</span></span>
+      <span class="ccr num">${fmt(r.credits)}</span>
+      <input class="cgrade num" data-grade="${r.id}" value="${r.grade == null ? '' : r.grade}" placeholder="成绩">
+      <button class="cdel" data-del="${r.id}" title="删除">×</button></div>`).join('')}
+  </div>`;
+}
+
+/* 专业选修课（法学类）附加规则校验 */
+const FX_SETS = (() => {
+  const practical = new Set(), code = new Set();
+  DATA.electFx.forEach(g => {
+    if (/涉外法治拓展|前沿研习|实验实践类/.test(g.label)) g.courses.forEach(x => practical.add(x[0]));
+  });
+  ['法科生 Python 语言入门','法律数据分析基础','法律数据分析实践','法律规则的计算机表达'].forEach(n => code.add(n));
+  return {practical, code};
+})();
+const TY_CORE = new Set(DATA.ty.slice(0, 7).map(x => x[0]));
+function ruleChecks(u){
+  const recs = matchedRecs(u);
+  const cnt = set => recs.filter(r => set.has(r.name)).length;
+  let list;
+  if (u.rules === 'gz') {
+    list = [{t:'国政类限选修满 2 门（计 5 或 6 学分）', ok: recs.length >= 2, v:`${recs.length} 门 / ${fmt(creditSum(recs))} 学分`}];
+  } else if (u.rules === 'ty') {
+    const core = recs.filter(r => TY_CORE.has(r.name)).length;
+    list = [
+      {t:'核心基础课 2 门不重复', ok: core >= 2, v:`${core} 门`},
+      {t:'合计 4 学分（核心 + 专项）', ok: creditSum(recs) >= 4, v:`${fmt(creditSum(recs))} 学分`}
+    ];
+  } else if (u.rules === 'ai') {
+    const comp = state.records.filter(r => r.unit === 'elect-fx' && FX_SETS.code.has(r.name)).length;
+    list = [
+      {t:'平台课至少 1 门（2 学分）', ok: recs.length >= 1, v:`${recs.length} 门 / ${fmt(creditSum(recs))} 学分`},
+      {t:'计算机类课程 ≥ 1 门（在「专业选修·法学类」勾选）', ok: comp >= 1, v:`${comp} 门`}
+    ];
+  } else if (u.rules === 'wyl') {
+    const map = {};
+    recs.forEach(r => { const m = /^大学(俄语|法语|西班牙语|日语)/.exec(r.name); if (m) map[m[1]] = (map[m[1]] || 0) + 1; });
+    const ks = Object.keys(map);
+    list = [{t:'只选 1 个语种并修完（4+2+2 学分）', ok: ks.length === 1 && creditSum(recs) >= 8,
+      v: ks.length ? ks.map(k => '大学' + k + ' ' + map[k] + ' 门').join(' / ') : '未选择语种'}];
+  } else if (u.rules === 'dxyy') {
+    const inG = label => {
+      const g = u.groups.find(x => x.label === label);
+      return g ? recs.filter(r => g.courses.some(cs => cs.name === r.name)).length : 0;
+    };
+    const jc = inG('基础模块'), tg = inG('提高模块（任选 1 门）'), fz = inG('发展模块');
+    list = [
+      {t:'基础模块《大学英语综合Ⅱ》', ok: jc >= 1, v: jc ? '已选' : '未选'},
+      {t:'提高模块任选 1 门', ok: tg >= 1, v: `${tg} 门`},
+      {t:'发展模块《英语演讲》', ok: fz >= 1, v: fz ? '已选' : '未选'}
+    ];
+  } else {
+    list = [
+      {t:'涉外拓展 / 实训 / 实验实践类 ≥ 2 门', ok: cnt(FX_SETS.practical) >= 2, v:`${cnt(FX_SETS.practical)} 门`},
+      {t:'计算机类四选一 ≥ 1 门', ok: cnt(FX_SETS.code) >= 1, v:`${cnt(FX_SETS.code)} 门`}
+    ];
+  }
+  return `<div class="rules">${list.map(x => `<span class="rule ${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${x.t}<em>${x.v}</em></span>`).join('')}</div>`;
+}
+
+/* 课程名后紧跟的标签：开课学期（必有）+ 创研课 / 本方向等 */
+function courseTags(cs, extra){
+  return `<span class="ttag">${esc(termLabel(cs.term))}</span>`
+    + (cs.tag ? `<span class="ttag gold">${esc(cs.tag)}</span>` : '')
+    + (extra || '');
+}
+
+function courseRow(u, cs, rec){
+  const on = !!rec;
+  return `<div class="crow ${on ? 'on' : ''}">
+    <input class="cbox" type="checkbox" ${on ? 'checked' : ''} data-ck="${u.id}" data-name="${esc(cs.name)}">
+    <span class="cname"><span class="nm">${esc(cs.name)}</span>${courseTags(cs)}</span>
+    <span class="ccr num">${fmt(cs.credits)}</span>
+    <input class="cgrade num" data-grade="${on ? rec.id : ''}" value="${on && rec.grade != null ? rec.grade : ''}" placeholder="成绩" ${on ? '' : 'disabled'}>
+  </div>`;
+}
+
+function bindUnits(){
+  $$('.uhead').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+  $$('[data-add]').forEach(b => b.onclick = e => { e.stopPropagation(); openModal(b.dataset.add); });
+  $$('[data-gub]').forEach(b => b.onclick = e => { e.stopPropagation(); goGrowth(b.dataset.gub); });
+  $$('input.cbox[data-ck]').forEach(cb => cb.onchange = () => {
+    const u = UNITS.find(x => x.id === cb.dataset.ck);
+    const cs = u.all.find(x => x.name === cb.dataset.name);
+    if (cb.checked) {
+      state.records.push({id:uid(), unit:u.id, unitName:u.name, name:cs.name, credits:cs.credits, term:cs.term, grade:null, custom:false});
+      toast(`已登记「${cs.name}」 ${cs.credits} 学分`);
+    } else {
+      state.records = state.records.filter(r => !(r.unit === u.id && r.name === cs.name && !r.custom));
+    }
+    render();
+  });
+  $$('[data-grade]').forEach(inp => {
+    if (!inp.dataset.grade) return;
+    inp.onchange = () => {
+      const r = state.records.find(x => x.id === inp.dataset.grade);
+      if (!r) return;
+      const v = inp.value.trim();
+      r.grade = v === '' ? null : Math.max(0, Math.min(100, Number(v)));
+      save(); renderStats(); renderHeader();
+    };
+  });
+  $$('[data-del]').forEach(b => b.onclick = () => {
+    state.records = state.records.filter(r => r.id !== b.dataset.del);
+    render();
+  });
+}
+
+/* ---------- 课程记录 ---------- */
+function renderTable(){
+  const q = ($('#q').value || '').trim().toLowerCase();
+  const rows = state.records
+    .filter(r => !q || r.name.toLowerCase().includes(q) || recUnitName(r).toLowerCase().includes(q) || String(r.term).includes(q))
+    .sort((a, b) => String(a.term).localeCompare(String(b.term)) || a.name.localeCompare(b.name, 'zh'));
+  const box = $('#table-box');
+  if (!state.records.length) {
+    box.innerHTML = `<div class="empty"><b>还没有登记任何课程</b>回到「学分进度」，在课程清单里勾选已修课程即可开始</div>`;
+    return;
+  }
+  if (!rows.length) { box.innerHTML = `<div class="empty">没有匹配「${esc(q)}」的记录</div>`; return; }
+  box.innerHTML = `<table>
+    <thead><tr>
+      <th>课程名称</th><th>所属学分项</th><th class="r">学分</th><th class="r">成绩</th><th class="r">绩点</th><th>学期</th><th></th>
+    </tr></thead>
+    <tbody>${rows.map(r => {
+      const gp = gradePoint(r.grade);
+      return `<tr>
+        <td data-l="课程名称">${esc(r.name)}${r.custom ? ' <span class="modtag">自定义</span>' : ''}</td>
+        <td data-l="学分项"><span class="modtag">${esc(recUnitName(r))}</span>${recInScope(r) ? '' : ' <span class="modtag alt">其他方向</span>'}</td>
+        <td class="r" data-l="学分"><input class="tnum-in" type="number" step="0.5" min="0" value="${fmt(r.credits)}" data-edit-cr="${r.id}"></td>
+        <td class="r" data-l="成绩"><input class="tnum-in" type="number" min="0" max="100" placeholder="—" value="${r.grade == null ? '' : r.grade}" data-edit-gr="${r.id}"></td>
+        <td class="r num" data-l="绩点" style="color:${gp == null ? 'var(--ink3)' : gp >= 3.7 ? 'var(--green)' : gp < 2 ? 'var(--red)' : 'var(--ink2)'}">${gp == null ? '—' : gp.toFixed(1)}</td>
+        <td data-l="学期"><input class="tnum-in tterm" value="${esc(r.term || '')}" data-edit-tm="${r.id}"></td>
+        <td class="r td-del"><button class="cdel" data-del2="${r.id}">×</button></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+  $$('[data-edit-cr]').forEach(i => i.onchange = () => {
+    const r = state.records.find(x => x.id === i.dataset.editCr);
+    if (!r) return;
+    r.credits = Math.max(0, Number(i.value) || 0); render();
+  });
+  $$('[data-edit-gr]').forEach(i => i.onchange = () => {
+    const r = state.records.find(x => x.id === i.dataset.editGr);
+    if (!r) return;
+    const v = i.value.trim(); r.grade = v === '' ? null : Math.max(0, Math.min(100, Number(v)));
+    render();
+  });
+  $$('[data-edit-tm]').forEach(i => i.onchange = () => {
+    const r = state.records.find(x => x.id === i.dataset.editTm);
+    if (!r) return;
+    r.term = i.value.trim(); save(); renderStats();
+  });
+  $$('[data-del2]').forEach(b => b.onclick = () => {
+    state.records = state.records.filter(r => r.id !== b.dataset.del2); render();
+  });
+}
+
+/* ---------- 统计 ---------- */
+function gradePoint(g){
+  if (g == null || g === '' || isNaN(g)) return null;
+  const n = Number(g);
+  if (n >= 90) return 4.0; if (n >= 85) return 3.7; if (n >= 82) return 3.3;
+  if (n >= 78) return 3.0; if (n >= 75) return 2.7; if (n >= 72) return 2.3;
+  if (n >= 68) return 2.0; if (n >= 64) return 1.5; if (n >= 60) return 1.0; return 0;
+}
+function gpaStat(){
+  const g = state.records.filter(r => r.grade != null && r.grade !== '');
+  if (!g.length) return null;
+  const cr = creditSum(g);
+  const gpa = g.reduce((a, r) => a + gradePoint(r.grade) * r.credits, 0) / cr;
+  const avg = g.reduce((a, r) => a + Number(r.grade) * r.credits, 0) / cr;
+  const passed = g.filter(r => Number(r.grade) >= 60);
+  return {gpa, avg, cr, n:g.length, pass:creditSum(passed)};
+}
+function renderStats(){
+  const box = $('#stat-blocks');
+  box.innerHTML = blockUnits.map((units, bi) => {
+    const b = BLOCKS[bi];
+    const got = units.reduce((a, u) => a + cappedOf(u), 0);
+    const pct = Math.min(100, got / b.need * 100);
+    const doneUnits = units.filter(u => sumOf(u.id) >= u.need - 1e-9).length;
+    return `<div style="margin-bottom:14px">
+      <div class="kv" style="border:0;padding:0 0 6px"><span>${b.name}</span><span><b class="num">${fmt(got)}</b> / ${b.need} 学分 · ${doneUnits}/${units.length} 项完成</span></div>
+      <div class="upbar" style="height:8px"><i style="width:${pct}%;background:${bi === 0 ? 'var(--red)' : bi === 1 ? 'var(--navy)' : 'var(--gold)'}"></i></div>
+    </div>`;
+  }).join('') + (() => {
+    const cap = cappedTotal(), raw = totalEarned(), outS = outScopeCredits();
+    return `<div class="kv" style="margin-top:6px"><span>合计（计入毕业学分）</span><span><b class="num">${fmt(cap)}</b> / ${totalNeed} 学分（${Math.round(cap / totalNeed * 100)}%）</span></div>`
+      + (raw - outS - cap > 0.01 ? `<div class="kv"><span>已登记但超出模块要求的学分</span><b class="num">${fmt(raw - outS - cap)}</b></div>` : '')
+      + (outS > 0.01 ? `<div class="kv"><span>不在本方向的课程记录（不计入）</span><b class="num">${fmt(outS)}</b></div>` : '');
+  })();
+
+  const s = gpaStat();
+  $('#stat-gpa').innerHTML = s ? `${s.gpa.toFixed(2)}<small>GPA</small>` : `—<small>GPA</small>`;
+  $('#stat-kv').innerHTML = s ? `
+    <div class="kv"><span>加权平均分</span><b class="num">${s.avg.toFixed(1)}</b></div>
+    <div class="kv"><span>计入统计课程</span><b class="num">${s.n} 门 / ${fmt(s.cr)} 学分</b></div>
+    <div class="kv"><span>已通过学分</span><b class="num">${fmt(s.pass)}</b></div>` : `<div class="kv"><span>还没有录入成绩</span><b>—</b></div>`;
+
+  // 学期分布
+  const map = new Map();
+  state.records.forEach(r => {
+    const k = /^[1-8]$/.test(String(r.term).trim()) ? '第' + String(r.term).trim() + '学期' : '其他 / 认定';
+    map.set(k, (map.get(k) || 0) + r.credits);
+  });
+  const keys = [...map.keys()].sort((a, b) => {
+    const ia = a.match(/第(\d)/), ib = b.match(/第(\d)/);
+    return (ia ? +ia[1] : 99) - (ib ? +ib[1] : 99);
+  });
+  const max = Math.max(1, ...map.values());
+  $('#stat-bars').style.height = keys.length ? '' : 'auto';
+  $('#stat-bars').innerHTML = keys.length ? keys.map(k => {
+    const v = map.get(k);
+    return `<div class="bar-col ${/^第/.test(k) ? '' : 'cur'}">
+      <div class="bv num">${fmt(v)}</div>
+      <div class="bb" style="height:${Math.max(5, Math.round(v / max * 112))}px"></div>
+      <div class="bl">${k.replace('学期', '')}</div>
+    </div>`;
+  }).join('') : `<div class="empty" style="width:100%">还没有登记课程</div>`;
+
+  // 实践环节（成长档案）
+  const sg = $('#stat-growth');
+  if (sg){
+    const items = gItems().filter(i => i.type !== 'honors');
+    const dn = items.filter(gDoneOf).length;
+    const rows = items.filter(i => !gDoneOf(i)).slice(0, 3)
+      .map(i => `<div class="sg-row"><span>${esc(i.title)}</span><span>${esc(gPendOf(i))}</span></div>`).join('');
+    sg.innerHTML = `<div class="sg-row"><span>已完成的实践环节</span><b>${dn} / ${items.length}</b></div>` +
+      (rows || `<div class="sg-row"><span>全部完成</span><b>✓</b></div>`) +
+      `<div class="sg-go"><button class="btn" data-gtab>打开成长档案 →</button></div>`;
+    const b = sg.querySelector('[data-gtab]');
+    if (b) b.onclick = () => showTab('growth');
+  }
+}
+
+/* ---------- header ---------- */
+function renderHeader(){
+  const got = cappedTotal();
+  const raw = totalEarned();
+  $('#chip-total').textContent = totalNeed;
+  $('#langnote').textContent = LANG === 'en'
+    ? '英语方向 · 总学分 168 · 授予法学、文学双学士'
+    : '非通用语种方向 · 总学分 172 · 授予法学、文学双学士';
+  $('#s-earned').innerHTML = `${fmt(got)}<small>/${totalNeed}</small>`;
+  $('#s-courses').innerHTML = `${state.records.length}<small>门</small>`;
+  const s = gpaStat();
+  $('#s-avg').textContent = s ? s.avg.toFixed(1) : '—';
+  $('#s-gpa').textContent = s ? s.gpa.toFixed(2) : '—';
+  const pct = Math.min(100, got / totalNeed * 100);
+  $('#ring-pct').innerHTML = `${Math.round(pct)}<span>%</span>`;
+  $('#ring-fg').style.strokeDashoffset = 351.86 * (1 - pct / 100);
+  const remain = totalNeed - got;
+  $('#ring-cap').textContent = remain > 0
+    ? `距毕业还差 ${fmt(remain)} 学分`
+    : (raw - got > 0.01 ? `已达毕业要求 · 另有 ${fmt(raw - got)} 学分超额选修` : '已达毕业学分要求 🎉');
+}
+
+/* ================= 预选课 ================= */
+const YEAR_CN = ['', '大一上', '大一下', '大二上', '大二下', '大三上', '大三下', '大四上', '大四下'];
+const planPicks = t => state.plan.picks[t] || [];
+const regKeys = () => new Set(state.records.map(r => r.unit + '|' + r.name));
+const isRegistered = (u, name) => state.records.some(r => r.unit === u.id && r.name === name);
+const TBD = cs => !cs.terms.length && cs.term !== 'E' && cs.term !== 'P';
+const pickTotal = t => creditSum(planPicks(t));
+
+/* 某学分项在 8 个学期里预选、且尚未登记的学分合计 */
+function plannedNew(u, keys){
+  let s = 0;
+  for (let n = 1; n <= 8; n++) planPicks(n).forEach(p => { if (p.unit === u.id && !keys.has(p.unit + '|' + p.name)) s += p.credits; });
+  return s;
+}
+
+function planRow(u, cs, here){
+  const picked = here.some(p => p.unit === u.id && p.name === cs.name && !p.custom);
+  const extra = (isRegistered(u, cs.name) ? '<span class="ttag done">已登记</span>' : '')
+    + (TBD(cs) ? '<span class="ttag gold">学期待定</span>' : '')
+    + (u.kind === 'must' ? '<span class="ttag must">必修</span>' : '');
+  return `<div class="crow ${picked ? 'on' : ''}">
+    <input class="cbox" type="checkbox" ${picked ? 'checked' : ''} data-pk="${u.id}" data-pname="${esc(cs.name)}">
+    <span class="cname"><span class="nm">${esc(cs.name)}</span>${courseTags(cs, extra)}</span>
+    <span class="ccr num">${fmt(cs.credits)}</span>
+  </div>`;
+}
+function planRowPick(u, p){
+  const extra = (isRegistered(u, p.name) ? '<span class="ttag done">已登记</span>' : '');
+  return `<div class="crow on">
+    <input class="cbox" type="checkbox" checked data-pid="${p.id}">
+    <span class="cname"><span class="nm">${esc(p.name)}</span><span class="ttag gold">${p.custom ? '手工添加' : '已预选'}</span>${extra}</span>
+    <span class="ccr num">${fmt(p.credits)}</span>
+  </div>`;
+}
+
+function renderPlan(){
+  const t = state.plan.cur;
+  const here = planPicks(t);
+  const total = creditSum(here);
+  const keys = regKeys();
+
+  /* 学期切换 */
+  $('#sem-seg').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(n => {
+    const cr = pickTotal(n);
+    return `<button class="sem ${n === t ? 'on' : ''} ${cr ? 'has' : ''}" data-sem="${n}" title="第 ${n} 学期（${YEAR_CN[n]}）">
+      <div class="sn num">${n}</div><div class="sy">${YEAR_CN[n]}</div><span class="sc num">${cr ? cr + ' 学分' : '未预选'}</span></button>`;
+  }).join('');
+  $$('[data-sem]').forEach(b => b.onclick = () => {
+    state.plan.cur = +b.dataset.sem;
+    renderPlan(); save();
+    const top = $('#plan-top');
+    if (top.scrollIntoView) top.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  /* 汇总 */
+  const bb = [0, 0, 0]; let req = 0, ele = 0;
+  here.forEach(p => {
+    const u = unitOf(p.unit);
+    bb[u.block] = (bb[u.block] || 0) + p.credits;
+    if (u.kind === 'must' || u.kind === 'mile') req += p.credits; else ele += p.credits;
+  });
+  let allNew = 0;
+  for (let n = 1; n <= 8; n++) planPicks(n).forEach(p => { if (!keys.has(p.unit + '|' + p.name)) allNew += p.credits; });
+  const left = totalNeed - cappedTotal() - allNew;
+  $('#plan-sum').innerHTML = `
+    <div class="stat hero"><div class="k">第 ${t} 学期（${YEAR_CN[t]}）· 本次选课学分</div><div class="v num">${fmt(total)}<small>学分</small></div><div class="sub2">已选 ${here.length} 门课程</div></div>
+    <div class="stat"><div class="k">按模块</div><div class="v sm num">立本 ${fmt(bb[0] || 0)} · 专业 ${fmt(bb[1] || 0)}<br>卓越 ${fmt(bb[2] || 0)}</div></div>
+    <div class="stat"><div class="k">按性质</div><div class="v sm num">必修 / 环节 ${fmt(req)}<br>选修 ${fmt(ele)}</div></div>
+    <div class="stat"><div class="k">毕业要求 ${totalNeed} 学分</div><div class="v sm num">8 学期预选共 ${fmt(allNew)} 学分<br>${left > 0.01 ? '尚有 ' + fmt(left) + ' 学分未安排' : '预选已覆盖毕业要求'}</div></div>`;
+  $('#plan-sticky').innerHTML = `第 ${t} 学期 · 已选 <b class="num">${here.length}</b> 门 · <b class="num">${fmt(total)}</b> 学分`;
+
+  /* 课程清单：只列本学期开设的课 */
+  const q = ($('#pq').value || '').trim().toLowerCase();
+  const hideFull = $('#pq-hide-full').checked;
+  const showTbd = $('#pq-tbd').checked;
+  const match = (...xs) => !q || xs.some(x => String(x || '').toLowerCase().includes(q));
+  const noSys = [];
+  let html = '', shown = 0;
+  UNITS.forEach(u => {
+    u.all.forEach(cs => { if (!cs.terms.length && !TBD(cs) && !noSys.includes(cs.name)) noSys.push(cs.name); });
+    const reg = sumOf(u.id);
+    if (hideFull && reg >= u.need - 1e-9) return;
+    const mine = here.filter(p => p.unit === u.id);
+    const known = new Set();
+    let rows = '';
+    u.groups.forEach(g => {
+      const list = g.courses.filter(cs => cs.terms.includes(t) || (showTbd && TBD(cs)));
+      if (!list.length) return;
+      const body = list.map(cs => { known.add(cs.name); return match(cs.name, u.name, g.label) ? planRow(u, cs, here) : ''; }).join('');
+      if (!body) return;
+      rows += (g.label ? `<div class="pgroup"><b>${esc(g.label)}</b><span class="n">本学期可选 ${list.length} 门</span></div>` : '') + body;
+    });
+    mine.forEach(p => {
+      if (!p.custom && known.has(p.name)) return;
+      if (match(p.name, u.name)) rows += planRowPick(u, p);
+    });
+    if (!rows) return;
+    shown++;
+    const over = reg + plannedNew(u, keys) - u.need;
+    const [tag, tagCls] = KIND_TAG[u.kind];
+    html += `<div class="punit">
+      <div class="punit-h"><span class="uname">${esc(u.name)}</span><span class="utag ${tagCls}">${tag}</span>
+        <span class="pmeta">要求 ${u.need} · 已登记 <b class="num">${fmt(reg)}</b> · 本学期预选 <b class="num">${fmt(creditSum(mine))}</b>${over > 0.01 ? ` <span class="over">预计超选 ${fmt(over)} 学分</span>` : ''}</span></div>
+      <div class="punit-b">${rows}</div>
+    </div>`;
+  });
+  $('#plan-nosys').textContent = noSys.length ? noSys.join('、') : '无';
+  $('#plan-list').innerHTML = shown ? html : `<div class="empty" style="background:var(--card);border:1px solid var(--line);border-radius:var(--r)"><b>第 ${t} 学期暂时没有可预选的课程</b>${q ? '没有匹配「' + esc(q) + '」的课程，试试换个关键词' : '可以勾选上方「显示学期待定课程」，或用「手工添加课程」加入清单外的课程'}</div>`;
+
+  /* 勾选 */
+  $$('[data-pk]').forEach(cb => cb.onchange = () => {
+    const u = UNITS.find(x => x.id === cb.dataset.pk);
+    const cs = u.all.find(x => x.name === cb.dataset.pname);
+    const arr = state.plan.picks[t] || (state.plan.picks[t] = []);
+    const i = arr.findIndex(p => p.unit === u.id && p.name === cs.name && !p.custom);
+    if (cb.checked && i < 0) arr.push({id: uid(), unit: u.id, unitName: u.name, name: cs.name, credits: cs.credits, custom: false});
+    if (!cb.checked && i >= 0) arr.splice(i, 1);
+    if (!arr.length) delete state.plan.picks[t];
+    render();
+    toast(cb.checked ? `已加入「${cs.name}」· 本学期合计 ${fmt(pickTotal(t))} 学分` : `已移除「${cs.name}」· 本学期合计 ${fmt(pickTotal(t))} 学分`);
+  });
+  $$('[data-pid]').forEach(cb => cb.onchange = () => {
+    const arr = state.plan.picks[t] || [];
+    const p = arr.find(x => x.id === cb.dataset.pid);
+    state.plan.picks[t] = arr.filter(x => x.id !== cb.dataset.pid);
+    if (!state.plan.picks[t].length) delete state.plan.picks[t];
+    render();
+    toast(p ? `已移除「${p.name}」· 本学期合计 ${fmt(pickTotal(t))} 学分` : '已移除');
+  });
+}
+
+/* 一键加入本学期必修课 */
+$('#btn-plan-must').onclick = () => {
+  const t = state.plan.cur;
+  const arr = state.plan.picks[t] || (state.plan.picks[t] = []);
+  let n = 0;
+  UNITS.forEach(u => {
+    if (u.kind !== 'must') return;
+    u.all.forEach(cs => {
+      if (!cs.terms.includes(t) || isRegistered(u, cs.name)) return;
+      if (arr.some(p => p.unit === u.id && p.name === cs.name)) return;
+      arr.push({id: uid(), unit: u.id, unitName: u.name, name: cs.name, credits: cs.credits, custom: false});
+      n++;
+    });
+  });
+  if (!arr.length) delete state.plan.picks[t];
+  render();
+  toast(n ? `已加入 ${n} 门本学期必修课 · 合计 ${fmt(pickTotal(t))} 学分` : '本学期必修课都已加入或已登记');
+};
+
+/* 学期读完后：把预选课程登记到学分进度 */
+$('#btn-plan-sync').onclick = () => {
+  const t = state.plan.cur;
+  let n = 0;
+  planPicks(t).forEach(p => {
+    if (state.records.some(r => r.unit === p.unit && r.name === p.name)) return;
+    state.records.push({id: uid(), unit: p.unit, unitName: p.unitName || unitOf(p.unit).name, name: p.name, credits: p.credits, term: String(t), grade: null, custom: !!p.custom});
+    n++;
+  });
+  render();
+  toast(n ? `已把 ${n} 门课登记到「学分进度」` : '本学期预选的课程都已登记过');
+};
+
+$('#btn-plan-clear').onclick = () => {
+  const t = state.plan.cur;
+  if (!planPicks(t).length) return toast(`第 ${t} 学期还没有预选课程`);
+  if (!confirm(`确定清空第 ${t} 学期（${YEAR_CN[t]}）的 ${planPicks(t).length} 门预选课程？`)) return;
+  delete state.plan.picks[t];
+  render(); toast(`已清空第 ${t} 学期预选`);
+};
+
+/* 预选课手工添加 */
+function openPlanModal(){
+  const sel = $('#p-unit');
+  sel.innerHTML = blockUnits.map((units, bi) =>
+    `<optgroup label="${BLOCKS[bi].name}">` +
+    units.map(u => `<option value="${u.id}">${u.name}</option>`).join('') +
+    `</optgroup>`).join('');
+  /* 清单外的课多为素养 / 美育类，默认归到第一个「自选登记」学分项 */
+  sel.value = (UNITS.find(u => u.kind === 'free') || UNITS[0]).id;
+  $('#pm-title').textContent = `添加预选课程 · 第 ${state.plan.cur} 学期`;
+  $('#p-name').value = '';
+  $('#p-credits').value = 2;
+  $('#pmask').classList.add('on');
+  setTimeout(() => $('#p-name').focus(), 80);
+}
+$('#btn-plan-add').onclick = openPlanModal;
+$('#p-cancel').onclick = () => $('#pmask').classList.remove('on');
+$('#pmask').onclick = e => { if (e.target === $('#pmask')) $('#pmask').classList.remove('on'); };
+$('#p-ok').onclick = () => {
+  const name = $('#p-name').value.trim();
+  const cr = Number($('#p-credits').value);
+  if (!name) return toast('请填写课程名称');
+  if (!(cr > 0)) return toast('学分需大于 0');
+  const t = state.plan.cur;
+  const arr = state.plan.picks[t] || (state.plan.picks[t] = []);
+      arr.push({id: uid(), unit: $('#p-unit').value, unitName: unitOf($('#p-unit').value).name, name, credits: cr, custom: true});
+  $('#pmask').classList.remove('on');
+  render();
+  toast(`已加入「${name}」· 本学期合计 ${fmt(pickTotal(t))} 学分`);
+};
+$('#pq').oninput = renderPlan;
+$('#pq-hide-full').onchange = renderPlan;
+$('#pq-tbd').onchange = renderPlan;
+
+/* ================= 备份中心 ================= */
+const pad2 = n => String(n).padStart(2, '0');
+const fmtTime = t => { const d = new Date(t); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const fmtFileTime = t => { const d = new Date(t); return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}`; };
+const backupDoc = (data, when) => ({v: 3, app: 'swfz-credit-tracker', lang: data.lang || LANG, exported: new Date(when || Date.now()).toISOString(), records: data.records || [], plan: data.plan || {cur: 1, picks: {}}, growth: data.growth || null});
+function bkDesc(data){
+  const s = normState(clone(data || {}));
+  let pc = 0;
+  Object.values(s.plan.picks).forEach(a => pc += a.length);
+  const ln = LANGS.find(l => l[0] === data.lang);
+  const gn = s.growth.logs.length + s.growth.honors.length;
+  return `${s.records.length} 门课 · ${fmt(creditSum(s.records))} 学分 · 预选 ${pc} 门` +
+    (gn ? ` · 成长 ${gn} 条` : '') + (ln ? ` · ${ln[1]}方向` : '');
+}
+function renderBackups(){
+  const meta = $('#bk-meta');
+  if (!meta) return;
+  meta.innerHTML = `当前内容：<b>${state.records.length}</b> 门课 · <b class="num">${fmt(totalEarned())}</b> 学分 · 预选 <b>${planCount()}</b> 门 · 成长 <b>${growthCount()}</b> 条　｜　本机存档 <b>${bkList.length}</b> 份`;
+  const box = $('#bk-list');
+  if (!bkList.length) {
+    box.innerHTML = `<div class="empty"><b>还没有备份存档</b>在上方填写备注后点「立即备份」，或保持使用——有改动时每 6 小时会自动备份一次</div>`;
+    return;
+  }
+  box.innerHTML = bkList.map(b => `<div class="bk-row">
+      <span class="bk-kind ${b.kind}">${b.kind === 'auto' ? '自动' : '手动'}</span>
+      <div class="bk-main"><b>${esc(b.note || (b.kind === 'auto' ? '自动备份' : '手动备份'))}</b><span class="num">${fmtTime(b.t)} · ${esc(bkDesc(b.data))}</span></div>
+      <div class="bk-acts">
+        <button class="btn" data-bk-restore="${b.id}">恢复</button>
+        <button class="btn" data-bk-down="${b.id}">导出</button>
+        <button class="cdel" data-bk-del="${b.id}" title="删除这份备份">×</button>
+      </div>
+    </div>`).join('');
+  $$('[data-bk-restore]').forEach(b => b.onclick = () => {
+    const bk = bkList.find(x => x.id === b.dataset.bkRestore);
+    if (!bk) return;
+    if (!confirm(`用这份备份覆盖当前的全部记录？\n\n备份时间：${fmtTime(bk.t)}\n内容：${bkDesc(bk.data)}\n\n当前内容会先自动留底。`)) return;
+    makeBackup('auto', '恢复前');
+    state = normState(clone(bk.data));
+    if (validLang(bk.data.lang) && bk.data.lang !== LANG) { LANG = bk.data.lang; saveLang(); rebuild(); }
+    render();
+    toast('已恢复到 ' + fmtTime(bk.t));
+  });
+  $$('[data-bk-down]').forEach(b => b.onclick = () => {
+    const bk = bkList.find(x => x.id === b.dataset.bkDown);
+    if (!bk) return;
+    download(`涉外法治学分登记-备份-${fmtFileTime(bk.t)}.json`, JSON.stringify(backupDoc(bk.data, bk.t), null, 1), 'application/json');
+    toast('已导出这份备份');
+  });
+  $$('[data-bk-del]').forEach(b => b.onclick = () => {
+    const bk = bkList.find(x => x.id === b.dataset.bkDel);
+    if (!bk) return;
+    if (!confirm(`删除这份备份（${fmtTime(bk.t)}）？不影响当前记录。`)) return;
+    bkList = bkList.filter(x => x.id !== bk.id);
+    persistBK(); renderBackups(); toast('已删除这份备份');
+  });
+}
+$('#btn-bk-now').onclick = () => {
+  if (!state.records.length && !planCount()) return toast('还没有可备份的内容');
+  if (!makeBackup('manual', $('#bk-note').value.trim())) return toast('备份失败：本机存储空间不足');
+  $('#bk-note').value = '';
+  renderBackups(); toast('备份成功');
+};
+$('#save-stat').onclick = () => showTab('bk');
+
+/* ================= 成长档案（方案里的非课程要求） ================= */
+const GROWTH = [
+  {id:'vol', group:'school', title:'志愿服务', type:'vol', hours:24, times:8, unit:'小时', link:'zyz',
+   desc:'学校认可的志愿服务项目；总时长 ≥ 24 小时且总次数 ≥ 8 次，认定 2 学分（见《志愿服务学分认定办法》）。'},
+  {id:'lab', group:'school', title:'劳动实践', type:'hours', target:24, unit:'学时', link:'ld',
+   desc:'劳动教育 = 理论 8 学时 + 劳动实践 24 学时，共 1 学分；原则上前 7 个学期完成。'},
+  {id:'career', group:'school', title:'职业生涯实践', type:'hours', target:30, unit:'学时', link:'zy',
+   desc:'职业生涯教育 = 理论 8 学时 + 实践教育 30 学时，共 1 学分；原则上前 7 个学期完成。'},
+  {id:'human', group:'school', title:'科学与人文素养讲座', type:'count', target:4, unit:'次', editable:true,
+   desc:'自主选听，学校按相关要求计算次数（方案未写具体次数，可自己设目标，如每学期 4 次）。'},
+  {id:'art1', group:'school', title:'美育讲座', type:'count', target:2, unit:'次', editable:true,
+   desc:'“人大美育大讲堂”和美育中心举办的其他讲座；方案未规定次数，可自行设目标。'},
+  {id:'art2', group:'school', title:'艺术体验与实践', type:'count', target:2, unit:'次', editable:true,
+   desc:'美育工作坊、美育中心举办的演出、参观、体验等活动；方案未规定次数，可自行设目标。'},
+  {id:'sport', group:'school', title:'运动与健康（必选环节）', type:'checks',
+   desc:'第三、四学年每学年完成所选模块的全部体育任务；不计学分、以认证考核为准。',
+   checks:[['y3','第三学年认证'],['y4','第四学年认证']]},
+  {id:'fit', group:'school', title:'体质健康测试', type:'checks',
+   desc:'每学年完成一次体质健康测试，共 4 次。',
+   checks:[['y1','第一学年'],['y2','第二学年'],['y3','第三学年'],['y4','第四学年']]},
+
+  {id:'lect1', group:'excel', title:'涉外法治讲座', type:'count', target:8, unit:'次',
+   desc:'法学院“全球法律与战略”系列活动、涉外法治研究院讲座，共 8 次（计入专业特色创新训练 2 学分）。'},
+  {id:'lect2', group:'excel', title:'国际传播工作坊讲座', type:'count', target:8, unit:'次',
+   desc:'外国语学院“词与世界 · Word & World”系列讲座、全球流行语研究中心讲座，共 8 次。'},
+  {id:'research', group:'excel', title:'研究训练', type:'count', target:1, unit:'项',
+   desc:'参加“求是学术”等研究项目，或完成调研报告等，认定 2 学分；按“项”记录，完成 1 项即可。'},
+  {id:'intern', group:'excel', title:'专业实习', type:'hours', target:4, unit:'周', link:'sx',
+   desc:'第三或四学年，4 周；需实习日记、实习总结、3000 字左右报告，学院认定后计 4 学分。',
+   extraChecks:[['diary','实习日记'],['sum','实习总结'],['rep','3000 字报告']]},
+  {id:'thesis', group:'excel', title:'毕业论文（设计）', type:'checks', link:'bylw',
+   desc:'第四学年完成：法学院 ≥ 12000 字；英语/法语/西班牙语专业用所学语种撰写，正文 8000 词以上；日语 12000 字；俄语用俄语撰写 6000 词以上（用汉语撰写则 12000 字以上并附 500 词以上俄语摘要）；德语按学院要求撰写一篇。',
+   checks:[['topic','选题 / 开题'],['draft','初稿'],['dup','查重'],['final','定稿'],['def','答辩']]},
+  {id:'honors', group:'extra', title:'证书与荣誉', type:'honors',
+   desc:'四六级、计算机等级、普通话、竞赛、科研、奖学金、学生工作……随手记，毕业时就是完整履历。'}
+];
+const GROWTH_GROUPS = [
+  ['school','学校统一要求','志愿 · 劳动 · 职业 · 讲座 · 美育 · 体测'],
+  ['excel','卓越模块认证','本领班特色：讲座 8+8、研究、实习、论文'],
+  ['custom','自定义目标','你想长期盯住的任何事'],
+  ['extra','证书与荣誉','不算学分，但以后写简历用得上']
+];
+/* 学分项 → 成长档案的对应关系：在这些学分项里显示实践进度并可跳转 */
+const GROWTH_LINKS = {zyz: ['vol'], ld: ['lab'], zy: ['career'], sx: ['intern'], bylw: ['thesis']};
+function growthBanner(u){
+  const ids = GROWTH_LINKS[u.id];
+  if (!ids) return '';
+  const parts = ids.map(id => {
+    const it = gItemOf(id);
+    if (!it) return '';
+    const done = gDoneOf(it);
+    const txt = it.type === 'vol' ? `${fmt(gSumOf(id))}/${it.hours} 小时 · ${gLogsOf(id).length}/${it.times} 次`
+      : it.type === 'hours' ? `${fmt(gSumOf(id))}/${gTargetOf(it)} ${it.unit}`
+      : `${gChecksAll(it).filter(c => state.growth.checks[id + '.' + c[0]]).length}/${gChecksAll(it).length} 个环节`;
+    return `<span class="gub-k${done ? ' ok' : ''}">${done ? '✓ ' : ''}${esc(it.title)} ${txt}</span>`;
+  }).filter(Boolean);
+  return `<div class="guban"><span class="gub-l">实践进度（在「成长」里记）</span>${parts.join('')}
+    <button class="btn" data-gub="${ids[0]}">去记录 →</button></div>`;
+}
+function goGrowth(id){
+  showTab('growth');
+  setTimeout(() => {
+    const el = document.getElementById('gcard-' + id);
+    if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }, 120);
+}
+const gItemOf = id => gItems().find(i => i.id === id);
+function gItems(){
+  const custom = state.growth.custom.map(c => ({id: c.id, group: 'custom', title: c.title, type: 'count',
+    target: Number(c.target) || 0, unit: c.unit || '次', custom: true, editable: true, desc: '你自己加的目标，可随时改目标值或删除。'}));
+  return GROWTH.concat(custom);
+}
+const gLogsOf = id => state.growth.logs.filter(l => l.item === id).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+const gSumOf = id => state.growth.logs.filter(l => l.item === id).reduce((a, l) => a + (Number(l.amount) || 0), 0);
+const gTargetOf = it => {
+  const t = state.growth.targets[it.id];
+  return t == null ? (Number(it.target) || 0) : Math.max(0, Number(t) || 0);
+};
+const gChecksAll = it => (it.checks || []).concat(it.extraChecks || []);
+const gChecksOk = it => gChecksAll(it).every(c => state.growth.checks[it.id + '.' + c[0]]);
+function gDoneOf(it){
+  if (it.type === 'checks') return gChecksAll(it).length > 0 && gChecksOk(it);
+  if (it.type === 'honors') return false;
+  const t = gTargetOf(it);
+  if (it.type === 'vol') return gSumOf(it.id) >= it.hours && gLogsOf(it.id).length >= it.times;
+  if (it.type === 'hours') return t > 0 && gSumOf(it.id) >= t && gChecksOk(it);
+  return t > 0 && gSumOf(it.id) >= t;
+}
+function gPctOf(it){
+  if (it.type === 'checks'){
+    const all = gChecksAll(it);
+    return all.length ? Math.round(all.filter(c => state.growth.checks[it.id + '.' + c[0]]).length / all.length * 100) : 0;
+  }
+  if (it.type === 'vol'){
+    const p1 = Math.min(1, gSumOf(it.id) / it.hours), p2 = Math.min(1, gLogsOf(it.id).length / it.times);
+    return Math.round((p1 + p2) / 2 * 100);
+  }
+  const t = gTargetOf(it);
+  return t > 0 ? Math.min(100, Math.round(gSumOf(it.id) / t * 100)) : 0;
+}
+function gStatOf(it){
+  if (it.type === 'checks'){
+    const all = gChecksAll(it);
+    return `<b>${all.filter(c => state.growth.checks[it.id + '.' + c[0]]).length}</b>/${all.length} 项`;
+  }
+  if (it.type === 'vol') return `<b>${fmt(gSumOf(it.id))}</b>/${it.hours} 小时 · ${gLogsOf(it.id).length}/${it.times} 次`;
+  if (it.type === 'honors') return `<b>${state.growth.honors.length}</b> 条`;
+  const t = gTargetOf(it);
+  return `<b>${fmt(gSumOf(it.id))}</b>${t ? ' / ' + t : ''} ${esc(it.unit || '')}`;
+}
+function gPendOf(it){
+  if (it.type === 'checks'){
+    const n = gChecksAll(it).filter(c => !state.growth.checks[it.id + '.' + c[0]]).length;
+    return n ? `还差 ${n} 项` : '';
+  }
+  if (it.type === 'vol'){
+    const h = Math.max(0, it.hours - gSumOf(it.id)), n = Math.max(0, it.times - gLogsOf(it.id).length);
+    return (h || n) ? `还差 ${fmt(h)} 小时 / ${n} 次` : '';
+  }
+  if (it.type === 'honors') return state.growth.honors.length ? '' : '还没记证书';
+  const t = gTargetOf(it);
+  if (!t) return `已记 ${fmt(gSumOf(it.id))} ${it.unit || ''}`;
+  const left = t - gSumOf(it.id);
+  return left > 0 ? `还差 ${fmt(left)} ${it.unit || ''}` : '';
+}
+function gCard(it){
+  const done = gDoneOf(it), pct = gPctOf(it), t = gTargetOf(it);
+  const logs = it.type === 'honors' ? [] : gLogsOf(it.id);
+  const extras = gChecksAll(it).filter(c => !(it.checks || []).some(x => x[0] === c[0]));
+  const showBar = it.type !== 'honors' && (it.type === 'vol' || it.type === 'checks' || t > 0);
+  let h = `<div class="gcard${done ? ' done' : ''}" id="gcard-${esc(it.id)}">
+    <div class="gtop">
+      <div>
+        <div class="gname">${esc(it.title)}
+          ${done ? '<span class="gtag ok">已完成</span>' : ''}
+          ${it.type === 'count' && !t ? '<span class="gtag">仅计数</span>' : ''}
+          ${it.link ? `<button class="glink" data-goto="${it.link}">去登记学分</button>` : ''}
+        </div>
+        <div class="gdesc">${esc(it.desc || '')}</div>
+      </div>
+      <div class="gstat">${gStatOf(it)}</div>
+    </div>`;
+  if (showBar) h += `<div class="gbar"><i style="width:${pct}%"></i></div>`;
+  if (it.type === 'honors'){
+    h += `<div class="gacts"><button class="btn" data-gadd="${it.id}">+ 记一条</button></div>`;
+    const list = state.growth.honors.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    h += list.length
+      ? `<div class="glogs">` + list.map(x => `<div class="glog"><span class="d">${x.date ? esc(x.date) : '—'}</span>
+          <span class="t"><b>${esc(x.title)}</b> <span class="gtag">${esc(x.cat)}</span>${x.note ? ' · ' + esc(x.note) : ''}</span>
+          <button class="x" data-gdel-hon="${esc(x.id)}" title="删除">×</button></div>`).join('') + `</div>`
+      : `<div class="gempty">还没有记录。四六级、竞赛、奖学金都可以先记下。</div>`;
+    return h + `</div>`;
+  }
+  if (it.type === 'checks'){
+    h += `<div>${gChecksAll(it).map(c => `<label class="gchk"><input type="checkbox" data-gchk="${it.id}.${c[0]}"${state.growth.checks[it.id + '.' + c[0]] ? ' checked' : ''}><span>${esc(c[1])}</span></label>`).join('')}</div>`;
+  } else {
+    if (extras.length) h += `<div>${extras.map(c => `<label class="gchk"><input type="checkbox" data-gchk="${it.id}.${c[0]}"${state.growth.checks[it.id + '.' + c[0]] ? ' checked' : ''}><span>${esc(c[1])}</span></label>`).join('')}</div>`;
+    h += `<div class="gacts"><button class="btn" data-gadd="${it.id}">+ 记一条</button>
+      ${it.type === 'count' ? `<button class="btn ghost" data-gquick="${it.id}" title="快速记一次（今天）">+1</button>` : ''}
+      ${it.editable ? `<span class="gt-lab">目标</span><input class="gt" type="number" min="0" data-gt="${it.id}" value="${t}"><span class="gt-lab">${esc(it.unit || '次')}</span>` : ''}
+      ${it.custom ? `<button class="btn ghost" data-gdel-item="${esc(it.id)}">删除这项</button>` : ''}
+    </div>`;
+    h += logs.length
+      ? `<div class="glogs">` + logs.slice(0, 6).map(l => `<div class="glog"><span class="d">${esc(String(l.date))}</span>
+          <span class="t"><b>${esc(l.title || it.title)}</b>${l.note ? ' · ' + esc(l.note) : ''}</span>
+          <span class="v">${fmt(l.amount)} ${it.unit === '小时' ? 'h' : esc(it.unit || '')}</span>
+          <button class="x" data-gdel="${esc(l.id)}" title="删除">×</button></div>`).join('') +
+        (logs.length > 6 ? `<div class="gempty">只显示最近 6 条，共 ${logs.length} 条</div>` : '') + `</div>`
+      : `<div class="gempty">还没有记录，点「+ 记一条」开始。</div>`;
+  }
+  return h + `</div>`;
+}
+function renderGrowth(){
+  const hero = $('#g-hero'); if (!hero) return;
+  const items = gItems().filter(i => i.type !== 'honors');
+  const done = items.filter(gDoneOf).length;
+  const logs = state.growth.logs.length;
+  const pendAll = items.filter(i => !gDoneOf(i)).map(i => gPendOf(i) ? `${i.title}：${gPendOf(i)}` : '').filter(Boolean);
+  const pend = pendAll.slice(0, 2);
+  hero.innerHTML = `<div><div class="gn">${logs}<small>条</small></div><div class="gl">实践记录</div></div>
+    <div><div class="gn">${done}<small>/${items.length}</small></div><div class="gl">项已完成</div></div>
+    <div><div class="gn">${state.growth.honors.length}<small>条</small></div><div class="gl">证书荣誉</div></div>
+    <div class="gtip">${pendAll.length ? '<b>下一步</b>　' + esc(pend.join('；')) + (pendAll.length > 2 ? `；还有 ${pendAll.length - 2} 项` : '') : '培养方案里的实践要求都记全了，别忘了每学期顺便更新一次。'}</div>`;
+  const jump = $('#g-jump');
+  if (jump) {
+    jump.innerHTML = GROWTH_GROUPS.map(g => {
+      const list = gItems().filter(i => i.group === g[0]);
+      const dn = list.filter(i => i.type === 'honors' ? false : gDoneOf(i)).length;
+      return `<button data-gjump="${g[0]}">${g[1]} <b>${dn}/${list.length}</b></button>`;
+    }).join('');
+    $$('#panel-growth [data-gjump]').forEach(b => b.onclick = () => {
+      const el = document.getElementById('gsec-' + b.dataset.gjump);
+      if (el) el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
+  }
+  const body = $('#g-body');
+  body.innerHTML = GROWTH_GROUPS.map(g => {
+    const list = gItems().filter(i => i.group === g[0]);
+    if (!list.length) return '';
+    return `<div class="gsec" id="gsec-${g[0]}"><h2>${g[1]}</h2><span>${g[2]}</span></div>` + list.map(gCard).join('');
+  }).join('');
+  $$('#panel-growth [data-gchk]').forEach(el => el.onchange = () => {
+    state.growth.checks[el.dataset.gchk] = el.checked;
+    save(); renderGrowth();
+  });
+  $$('#panel-growth [data-gt]').forEach(el => el.onchange = () => {
+    state.growth.targets[el.dataset.gt] = Math.max(0, Number(el.value) || 0);
+    save(); renderGrowth();
+  });
+  $$('#panel-growth [data-gadd]').forEach(el => el.onclick = () => gOpenModal(el.dataset.gadd));
+  $$('#panel-growth [data-gquick]').forEach(el => el.onclick = () => {
+    const it = gItemOf(el.dataset.gquick); if (!it) return;
+    state.growth.logs.push({id: uid(), item: it.id, date: todayStr(), amount: 1, title: it.title, note: ''});
+    save(); renderGrowth(); toast(`已记「${it.title}」+1 ${it.unit || '次'}`);
+  });
+  $$('#panel-growth [data-gdel]').forEach(el => el.onclick = () => {
+    if (!confirm('删除这条记录？')) return;
+    state.growth.logs = state.growth.logs.filter(x => x.id !== el.dataset.gdel);
+    save(); renderGrowth(); toast('已删除这条记录');
+  });
+  $$('#panel-growth [data-gdel-hon]').forEach(el => el.onclick = () => {
+    if (!confirm('删除这条证书 / 荣誉？')) return;
+    state.growth.honors = state.growth.honors.filter(x => x.id !== el.dataset.gdelHon);
+    save(); renderGrowth(); toast('已删除');
+  });
+  $$('#panel-growth [data-gdel-item]').forEach(el => el.onclick = () => {
+    const id = el.dataset.gdelItem;
+    if (!confirm('删除这个自定义目标？它下面的记录也会一起删除。')) return;
+    state.growth.custom = state.growth.custom.filter(x => x.id !== id);
+    state.growth.logs = state.growth.logs.filter(x => x.item !== id);
+    delete state.growth.targets[id];
+    save(); renderGrowth(); toast('已删除该目标');
+  });
+  $$('#panel-growth [data-goto]').forEach(el => el.onclick = () => {
+    showTab('plan');
+    const u = document.querySelector(`.unit[data-id="${el.dataset.goto}"]`);
+    if (u) { u.classList.add('open'); try { u.scrollIntoView({behavior:'smooth', block:'start'}); } catch (_) {} }
+    toast('在对应学分项里勾选登记，就会计入学分进度');
+  });
+}
+function todayStr(){
+  const d = new Date();
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+let gModalItem = null;
+function gOpenModal(itemId){
+  const it = gItemOf(itemId); if (!it) return;
+  gModalItem = it;
+  const honor = it.type === 'honors';
+  $('#gm-title').textContent = honor ? '记一条证书 / 荣誉' : '记一条 · ' + it.title;
+  $('#gm-hint').textContent = honor ? '不算学分，但毕业、保研、求职时都用得上。'
+    : (it.type === 'hours' ? `单位：${it.unit}，按实际数量填写` : '一次活动记一条，系统按条数累计');
+  $('#gm-date').value = todayStr();
+  $('#gm-amt').value = it.type === 'hours' ? 2 : 1;
+  $('#gm-amt-fld').hidden = honor;
+  $('#gm-cat-fld').hidden = !honor;
+  $('#gm-amt-lab').textContent = `数量（${it.unit || '次'}）`;
+  $('#gm-name').value = '';
+  $('#gm-note').value = '';
+  $('#gmask').classList.add('on');
+  setTimeout(() => { try { $('#gm-name').focus(); } catch (_) {} }, 80);
+}
+const gClose = () => $('#gmask').classList.remove('on');
+$('#gm-cancel').onclick = gClose;
+$('#gmask').onclick = e => { if (e.target === $('#gmask')) gClose(); };
+$('#gm-ok').onclick = () => {
+  const it = gModalItem; if (!it) return;
+  const date = $('#gm-date').value || todayStr();
+  const name = $('#gm-name').value.trim() || (it.type === 'honors' ? '' : it.title);
+  const note = $('#gm-note').value.trim();
+  if (!name) return toast('请填写名称');
+  if (it.type === 'honors'){
+    state.growth.honors.push({id: uid(), date, title: name, cat: $('#gm-cat').value, note});
+    gClose(); save(); renderGrowth(); toast('已记下「' + name + '」');
+  } else {
+    const amt = Number($('#gm-amt').value);
+    if (!(amt > 0)) return toast('数量需大于 0');
+    state.growth.logs.push({id: uid(), item: it.id, date, amount: amt, title: name, note});
+    gClose(); save(); renderGrowth();
+    toast(`已记「${it.title}」+${fmt(amt)} ${it.unit || ''}`);
+  }
+};
+$('#gc-add').onclick = () => {
+  const name = $('#gc-name').value.trim();
+  const target = Number($('#gc-target').value) || 0;
+  const unit = ($('#gc-unit').value.trim() || '次');
+  if (!name) return toast('请填写自定义目标名称');
+  state.growth.custom.push({id: 'cg' + uid(), title: name, unit, target});
+  $('#gc-name').value = ''; $('#gc-target').value = ''; $('#gc-unit').value = '';
+  save(); renderGrowth(); toast(`已添加「${name}」`);
+};
+function growthCsvOf(){
+  const lines = [['日期','项目','内容','数量','单位','备注']];
+  const items = gItems();
+  state.growth.logs.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).forEach(l => {
+    const it = items.find(i => i.id === l.item) || {title: l.item, unit: ''};
+    lines.push([l.date, it.title, l.title, fmt(l.amount), it.unit || '', l.note]);
+  });
+  state.growth.honors.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).forEach(x => {
+    lines.push([x.date, '证书与荣誉', x.title, '', x.cat, x.note]);
+  });
+  return csvDoc(lines);
+}
+const growthCount = () => state.growth.logs.length + state.growth.honors.length + state.growth.custom.length;
+const gLogKey = l => [l.item, l.date, l.amount, l.title, l.note].join('|');
+function mergeGrowth(inc){
+  if (!inc) return;
+  const seen = new Set(state.growth.logs.map(gLogKey));
+  (inc.logs || []).forEach(l => { const k = gLogKey(l); if (!seen.has(k)) { seen.add(k); state.growth.logs.push({id: uid(), item: l.item, date: l.date, amount: Number(l.amount) || 0, title: l.title || '', note: l.note || ''}); } });
+  const seenH = new Set(state.growth.honors.map(x => [x.date, x.title, x.cat].join('|')));
+  (inc.honors || []).forEach(x => { const k = [x.date, x.title, x.cat].join('|'); if (!seenH.has(k)) { seenH.add(k); state.growth.honors.push({id: uid(), date: x.date || '', title: x.title, cat: x.cat || '证书', note: x.note || ''}); } });
+  Object.assign(state.growth.checks, inc.checks || {});
+  Object.assign(state.growth.targets, inc.targets || {});
+  const seenC = new Set(state.growth.custom.map(c => c.id));
+  (inc.custom || []).forEach(c => { if (!seenC.has(c.id)) state.growth.custom.push({id: c.id, title: c.title, unit: c.unit || '次', target: Number(c.target) || 0}); });
+}
+$('#btn-g-export').onclick = () => {
+  if (!state.growth.logs.length && !state.growth.honors.length) return toast('还没有成长记录');
+  download('涉外法治学分登记-成长记录.csv', growthCsvOf(), 'text/csv;charset=utf-8');
+  toast('已导出成长记录 CSV');
+};
+
+/* ================= 交互 ================= */
+function showTab(name){
+  $$('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === name));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + name));
+  if (name === 'list') renderTable();
+  if (name === 'stat') renderStats();
+  if (name === 'pick') renderPlan();
+  if (name === 'bk') renderBackups();
+  if (name === 'growth') renderGrowth();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+$$('.tab').forEach(t => t.onclick = () => showTab(t.dataset.tab));
+
+/* 汇总卡滚出视口后，顶部显示固定的学分合计条 */
+if ('IntersectionObserver' in window) {
+  const top = $('#plan-top');
+  new IntersectionObserver(es => es.forEach(e => $('#plan-sticky').classList.toggle('on', !e.isIntersecting)),
+    {rootMargin: '-60px 0px 0px 0px'}).observe(top);
+}
+
+// modal（手工登记）
+let modalUnit = null;
+function openModal(unitId, pre){
+  modalUnit = unitId || UNITS[0].id;
+  const sel = $('#m-unit');
+  sel.innerHTML = blockUnits.map((units, bi) =>
+    `<optgroup label="${BLOCKS[bi].name}">` +
+    units.map(u => `<option value="${u.id}" ${u.id === modalUnit ? 'selected' : ''}>${u.name}</option>`).join('') +
+    `</optgroup>`).join('');
+  $('#m-name').value = (pre && pre.name) || '';
+  $('#m-credits').value = pre && pre.credits != null ? pre.credits : 2;
+  $('#m-term').value = (pre && pre.term) || '';
+  $('#m-grade').value = '';
+  $('#mask').classList.add('on');
+  setTimeout(() => $('#m-name').focus(), 80);
+}
+$('#m-cancel').onclick = () => $('#mask').classList.remove('on');
+$('#mask').onclick = e => { if (e.target === $('#mask')) $('#mask').classList.remove('on'); };
+$('#m-ok').onclick = () => {
+  const name = $('#m-name').value.trim();
+  const cr = Number($('#m-credits').value);
+  if (!name) { toast('请填写课程名称'); return; }
+  if (!(cr > 0)) { toast('学分需大于 0'); return; }
+  const gv = $('#m-grade').value.trim();
+    state.records.push({id:uid(), unit:$('#m-unit').value, unitName: unitOf($('#m-unit').value).name, name, credits:cr,
+    term: $('#m-term').value.trim(), grade: gv === '' ? null : Math.max(0, Math.min(100, Number(gv))), custom:true});
+  $('#mask').classList.remove('on');
+  toast(`已登记「${name}」 ${cr} 学分`);
+  render();
+};
+$('#btn-add').onclick = () => openModal();
+$('#q').oninput = renderTable;
+
+// export / import
+function download(name, text, type){
+  const blob = new Blob([text], {type: type || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const csvCell = v => `"${String(v).replace(/"/g, '""')}"`;
+const csvDoc = lines => '\ufeff' + lines.map(line => line.map(csvCell).join(',')).join('\r\n');
+function csvOf(){
+  return csvDoc([['课程名称', '所属学分项', '学分', '成绩', '绩点', '学期', '备注']].concat(
+    state.records.map(r => {
+      const gp = gradePoint(r.grade);
+      return [r.name, recUnitName(r), fmt(r.credits), r.grade == null ? '' : r.grade, gp == null ? '' : gp.toFixed(1), r.term || '', [r.custom ? '自定义' : '', recInScope(r) ? '' : '其他方向'].filter(Boolean).join(' ')];
+    })));
+}
+function planCsvOf(){
+  const lines = [['学期', '课程名称', '归属学分项', '学分', '备注']];
+  for (let n = 1; n <= 8; n++) planPicks(n).forEach(p => lines.push([`第${n}学期（${YEAR_CN[n]}）`, p.name, p.unitName || unitOf(p.unit).name, fmt(p.credits), p.custom ? '手工添加' : '']));
+  return csvDoc(lines);
+}
+const doExportCsv = () => { download('涉外法治学分登记-课程清单.csv', csvOf(), 'text/csv;charset=utf-8'); toast('已导出 CSV'); };
+$('#btn-export-csv').onclick = doExportCsv;
+$('#btn-export-csv2').onclick = doExportCsv;
+$('#btn-export-csv-plan').onclick = () => {
+  if (!planCount()) return toast('还没有预选课程');
+  download('涉外法治学分登记-预选课表.csv', planCsvOf(), 'text/csv;charset=utf-8'); toast('已导出预选课表');
+};
+$('#btn-export-json').onclick = () => {
+  download(`涉外法治学分登记-备份-${fmtFileTime(Date.now())}.json`, JSON.stringify(backupDoc({records: state.records, plan: state.plan, lang: LANG}), null, 1), 'application/json');
+  toast('已导出备份文件');
+};
+function applyLang(v){
+  if (validLang(v) && v !== LANG) { LANG = v; saveLang(); rebuild(); }
+}
+function mergePlan(cur, inc){
+  const picks = Object.assign({}, cur);
+  Object.keys(inc).forEach(k => {
+    const arr = (picks[k] || []).slice();
+    inc[k].forEach(p => { if (!arr.some(x => x.unit === p.unit && x.name === p.name && !!x.custom === !!p.custom)) arr.push(p); });
+    picks[k] = arr;
+  });
+  return picks;
+}
+$('#btn-import-json').onclick = () => {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try{
+        const o = JSON.parse(rd.result);
+        if (!Array.isArray(o.records)) throw 0;
+        const inc = normState(o);
+        const mode = confirm(`备份里有 ${o.records.length} 条课程记录（${bkDesc({records: o.records, plan: inc.plan, lang: o.lang, growth: inc.growth})}）。\n\n确定 = 合并到现有内容\n取消 = 用备份覆盖现有内容`);
+        if (!mode) makeBackup('auto', '覆盖导入前');
+        applyLang(o.lang);
+        if (mode) {
+          state.records = mergeRecords(state.records, inc.records);
+          state.plan = {cur: state.plan.cur, picks: mergePlan(state.plan.picks, inc.plan.picks)};
+          mergeGrowth(inc.growth);
+        } else {
+          state.records = inc.records;
+          state.plan = inc.plan;
+          state.growth = inc.growth;
+        }
+        render(); toast(`已导入 ${o.records.length} 条记录`);
+      }catch(e){ toast('文件格式不正确'); }
+    };
+    rd.readAsText(f, 'utf-8');
+  };
+  inp.click();
+};
+function mergeRecords(a, b){
+  const key = r => r.unit + '|' + r.name + '|' + (r.custom ? 'c' : '');
+  const map = new Map(a.map(r => [key(r), r]));
+  b.forEach(r => { if (!map.has(key(r))) map.set(key(r), r); });
+  return [...map.values()];
+}
+$('#btn-print').onclick = () => window.print();
+$('#btn-reset').onclick = () => {
+  if (!confirm('将清空本机保存的全部课程记录、8 个学期的预选课和成长档案。\n\n清空前会自动留一份备份，可在「备份」里找回。确定继续？')) return;
+  makeBackup('auto', '清空前');
+  state = normState(null);
+  render(); toast('已清空（清空前的备份已保留）');
+};
+
+// toast
+let tmr;
+function toast(msg){
+  const el = $('#toast'); el.textContent = msg; el.classList.add('on');
+  clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove('on'), 1900);
+}
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+// shortcuts
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    showTab('list');
+    $('#q').focus();
+  }
+  if (e.key === 'Escape') { $('#mask').classList.remove('on'); $('#pmask').classList.remove('on'); }
+});
+
+renderHeader();
+render();
+
+/* ================= 跨设备迁移（URL 携带记录） ================= */
+const b64e = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64d = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
+function packState(){
+  const k = {};
+  Object.keys(state.plan.picks).forEach(t => { k[t] = state.plan.picks[t].map(p => [p.unit, p.name, p.credits, p.custom ? 1 : 0]); });
+  const g = state.growth;
+  const gg = {
+    l: g.logs.map(x => [x.item, x.date, x.amount, x.title, x.note]),
+    c: Object.keys(g.checks).filter(c => g.checks[c]),
+    t: g.targets,
+    u: g.custom.map(c => [c.id, c.title, c.unit, c.target]),
+    h: g.honors.map(h => [h.date, h.title, h.cat, h.note])
+  };
+  return {v: 3, l: LANG, r: state.records.map(r => [r.unit, r.name, r.credits, r.term == null ? '' : r.term, r.grade == null ? '' : r.grade, r.custom ? 1 : 0]),
+          p: {c: state.plan.cur, k}, g: gg};
+}
+function unpackState(o){
+  if (!o || !Array.isArray(o.r)) throw new Error('bad');
+  const recs = o.r.map(a => ({id: uid(), unit: a[0], name: a[1], credits: Number(a[2]) || 0,
+                        term: a[3] || '', grade: a[4] === '' ? null : a[4], custom: !!a[5]}));
+  let plan = null;
+  if (o.p && o.p.k && typeof o.p.k === 'object') {
+    const picks = {};
+    Object.keys(o.p.k).forEach(t => {
+      if (!/^[1-8]$/.test(t) || !Array.isArray(o.p.k[t])) return;
+      picks[t] = o.p.k[t].map(a => ({id: uid(), unit: a[0], name: a[1], credits: Number(a[2]) || 0, custom: !!a[3]}));
+    });
+    plan = normState({records: [], plan: {cur: Number(o.p.c) || 1, picks}}).plan;
+  }
+  let growth = null;
+  if (o.g && typeof o.g === 'object'){
+    const checks = {};
+    (Array.isArray(o.g.c) ? o.g.c : []).forEach(k => { checks[k] = true; });
+    const targets = {};
+    Object.keys(o.g.t || {}).forEach(k => { targets[k] = Number(o.g.t[k]) || 0; });
+    growth = normState({records: [], growth: {
+      logs: (o.g.l || []).map(a => ({id: uid(), item: a[0], date: a[1], amount: Number(a[2]) || 0, title: a[3] || '', note: a[4] || ''})),
+      checks, targets,
+      custom: (o.g.u || []).map(a => ({id: a[0], title: a[1], unit: a[2] || '次', target: Number(a[3]) || 0})),
+      honors: (o.g.h || []).map(a => ({id: uid(), date: a[0] || '', title: a[1], cat: a[2] || '证书', note: a[3] || ''}))
+    }}).growth;
+  }
+  return {recs, lang: validLang(o.l) ? o.l : null, plan, growth};
+}
+const $mig = $('#btn-migrate');
+if ($mig) $mig.onclick = async () => {
+  if (!state.records.length && !planCount()) return toast('还没有可迁移的内容');
+  const url = location.origin + location.pathname + '#d=' + b64e(JSON.stringify(packState()));
+  try {
+    await navigator.clipboard.writeText(url);
+    toast('迁移链接已复制，在另一台设备打开即可同步');
+  } catch (e) {
+    try { prompt('复制下面的链接，在另一台设备浏览器打开：', url); }
+    catch (_) { toast('复制失败，请用导出备份文件'); }
+  }
+};
+
+(function readHash(){
+  const m = location.hash.match(/^#d=(.+)$/);
+  if (!m) return;
+  try {
+    const data = unpackState(JSON.parse(b64d(m[1])));
+    const n = data.recs.length + (data.plan ? Object.values(data.plan.picks).reduce((a, x) => a + x.length, 0) : 0);
+    const gn = data.growth ? data.growth.logs.length + data.growth.honors.length : 0;
+    if (n && confirm(`收到 ${data.recs.length} 条课程记录和 ${n - data.recs.length} 条预选课程${gn ? '，以及 ' + gn + ' 条成长记录' : ''}。\n\n确定 = 合并到本机内容\n取消 = 忽略本次同步`)) {
+      applyLang(data.lang);
+      state.records = mergeRecords(state.records, data.recs);
+      if (data.plan) state.plan = {cur: state.plan.cur, picks: mergePlan(state.plan.picks, data.plan.picks)};
+      if (data.growth) mergeGrowth(data.growth);
+      render();
+      toast('已同步 ' + n + ' 条记录');
+    }
+  } catch (e) {
+    toast('链接数据无法识别');
+  }
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+})();
+
+/* ================= 学分项批量展开 / 收起（手机端工具栏） ================= */
+const $exp = $('#btn-expand'), $col = $('#btn-collapse');
+if ($exp) $exp.onclick = () => { $$('.unit').forEach(u => u.classList.add('open')); toast('已展开全部学分项'); };
+if ($col) $col.onclick = () => { $$('.unit').forEach(u => u.classList.remove('open')); toast('已收起全部学分项'); };
+
+/* 首屏兜底：若清单没渲染出来，显示原因提示 */
+if (window.__jsWarn && !document.querySelector('#blocks .unit')) window.__jsWarn('课程清单未能生成');
+
+/* ================= 装到桌面（PWA） ================= */
+const APP_VER = '2.3';
+const $ver = $('#ver'); if ($ver) $ver.textContent = 'v' + APP_VER;
+const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const inWeChat = /MicroMessenger/i.test(navigator.userAgent);
+const isHttp = /^https?:$/.test(location.protocol);
+const $ib = $('#ib');
+let installEvt = null;
+
+function ibCopy(){
+  if (!isHttp) return ['先把这个页面放到网上', '现在是用“本地文件”打开的，浏览器不允许把本地文件装到桌面。把「咪咪助手-装App版」这个文件夹整体上传到一个网址后，用手机打开那个网址，就能装到桌面了。'];
+  if (inWeChat) return ['请先在浏览器里打开', '微信里不能直接装到桌面：点右上角「…」→「在浏览器打开」，再按浏览器里的提示把「咪咪助手」添加到主屏幕。'];
+  if (isStandalone) return ['已经装到桌面了', '现在就是从桌面图标打开的，数据和浏览器里是同一份。'];
+  if (isIOS) return ['把「咪咪助手」加到桌面', '点底部的「分享」按钮（方框 + 向上箭头），往下找到「添加到主屏幕」，点右上角「添加」即可。'];
+  if (installEvt) return ['一键把咪咪助手装到桌面', '点下面的「立即安装」，桌面就会出现猫猫图标；以后点图标直接打开，不经过浏览器地址栏。'];
+  return ['把「咪咪助手」加到桌面', '点浏览器右上角菜单（⋮ 或 ⋯），选「安装应用」或「添加到主屏幕」，确认即可。'];
+}
+function showInstallBar(force){
+  if (!isHttp && !force) return;
+  if (isStandalone) return;
+  const c = ibCopy();
+  $('#ib-title').textContent = c[0];
+  $('#ib-desc').textContent = c[1];
+  $('#ib-go').hidden = !(installEvt && isHttp && !inWeChat && !isIOS);
+  $('#ib').hidden = false;
+}
+function hideInstallBar(remember){
+  $('#ib').hidden = true;
+  if (remember) { try { localStorage.setItem('ruc2026-swfz-install-off', String(Date.now())); } catch (e) {} }
+}
+if ($ib) {
+  $('#ib-x').onclick = () => hideInstallBar(true);
+  $('#ib-ok').onclick = () => hideInstallBar(true);
+  $('#ib-go').onclick = async () => {
+    if (!installEvt) return;
+    installEvt.prompt();
+    const r = await installEvt.userChoice;
+    if (r && r.outcome === 'accepted') toast('已装到桌面，以后点图标即可打开');
+    installEvt = null;
+    hideInstallBar(true);
+  };
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; showInstallBar(); });
+window.addEventListener('appinstalled', () => { installEvt = null; hideInstallBar(true); toast('已装到桌面，以后点图标直接打开'); });
+if (isHttp && !isStandalone) {
+  setTimeout(() => {
+    let off = 0;
+    try { off = Number(localStorage.getItem('ruc2026-swfz-install-off') || 0); } catch (e) {}
+    if (!off || Date.now() - off > 14 * 864e5) showInstallBar(false);
+  }, 2200);
+}
+const $btnInstall = $('#btn-install');
+if ($btnInstall) $btnInstall.onclick = () => {
+  if (isStandalone) return toast('现在已经是桌面图标方式打开的');
+  showInstallBar(true);
+};
+const $btnUpdate = $('#btn-update');
+if ($btnUpdate) $btnUpdate.onclick = async () => {
+  toast('正在检查更新…');
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+  } catch (e) {}
+  location.reload();
+};
+if ('serviceWorker' in navigator && isHttp) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      reg.addEventListener('updatefound', () => {
+        const w = reg.installing;
+        if (!w) return;
+        w.addEventListener('statechange', () => {
+          if (w.state === 'installed' && navigator.serviceWorker.controller) toast('发现新版本，可在「备份 → 检查更新」立即升级');
+        });
+      });
+      setInterval(() => { reg.update().catch(() => {}); }, 30 * 60 * 1000);
+    }).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
