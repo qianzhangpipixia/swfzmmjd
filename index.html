@@ -669,7 +669,7 @@ footer b{color:var(--ink2);font-weight:600}
     </div>
     <div id="table-box"></div>
     <footer>
-      <b>提示</b>　点「成绩」填 0–100 的数字，这一行的绩点、顶部的加权平均分和估算 GPA 会立刻自动算出来；成绩留空＝还在修，只算学分、不算 GPA。学分也能在这里直接改。若某门课在清单里没有对应项，用“登记课程”手工添加，或直接选择所属模块放入对应学分项。
+      <b>提示</b>　点「成绩」填 0–100 的数字，或 A、A-、B+、B、B-、C+、C、C-、D+、D、F（等级制），或“合格/不合格”；这一行的绩点、顶部的加权平均分和估算 GPA 会立刻算出来。合格制（P）计学分但不进 GPA；成绩留空＝还在修，只算学分、不算 GPA。学分也能在这里直接改。
     </footer>
   </section>
 
@@ -699,7 +699,7 @@ footer b{color:var(--ink2);font-weight:600}
       <div id="stat-growth"></div>
     </div>
     <footer>
-      <b>关于 GPA</b>　绩点按中国人民大学常用换算：90–100→4.0，85–89→3.7，82–84→3.3，78–81→3.0，75–77→2.7，72–74→2.3，68–71→2.0，64–67→1.5，60–63→1.0，不及格→0。不同院系细则可能略有差异，请以教务系统为准。
+      <b>关于 GPA</b>　按《中国人民大学本科课程成绩管理办法》（校政字〔2024〕56 号）：90–100→4.0，86–89→3.7，83–85→3.3，80–82→3.0，76–79→2.7，73–75→2.3，70–72→2.0，66–69→1.7，63–65→1.3，60–62→1.0，60 分以下→0；等级制 A 至 F 同理；合格制 P 计学分、不参与 GPA。GPA=Σ(绩点×学分)/Σ学分；补考、重修、缓考等以成绩单为准。
     </footer>
   </section>
 
@@ -1559,7 +1559,7 @@ function renderTable(){
         <td data-l="学分项"><span class="modtag">${esc(recUnitName(r))}</span>${recInScope(r) ? '' : ' <span class="modtag alt">其他方向</span>'}</td>
         <td class="r" data-l="学分"><input class="tnum-in" type="number" step="0.5" min="0" value="${fmt(r.credits)}" data-edit-cr="${r.id}"></td>
         <td class="r" data-l="成绩"><input class="tnum-in" type="number" min="0" max="100" placeholder="填成绩" value="${r.grade == null ? '' : r.grade}" data-edit-gr="${r.id}" aria-label="成绩"></td>
-        <td class="r num" data-l="绩点" style="color:${gp == null ? 'var(--ink3)' : gp >= 3.7 ? 'var(--green)' : gp < 2 ? 'var(--red)' : 'var(--ink2)'}">${gp == null ? '—' : gp.toFixed(1)}</td>
+        <td class="r num" data-l="绩点" style="color:${gp == null ? 'var(--ink3)' : gp === 'P' ? 'var(--ink2)' : gp >= 3.7 ? 'var(--green)' : gp < 2 ? 'var(--red)' : 'var(--ink2)'}">${gp == null ? '—' : gp === 'P' ? 'P' : gp.toFixed(1)}</td>
         <td data-l="学期"><input class="tnum-in tterm" value="${esc(r.term || '')}" data-edit-tm="${r.id}"></td>
         <td class="r td-del"><button class="cdel" data-del2="${r.id}">×</button></td>
       </tr>`;
@@ -1586,21 +1586,40 @@ function renderTable(){
 }
 
 /* ---------- 统计 ---------- */
+// 《中国人民大学本科课程成绩管理办法》（校政字〔2024〕56 号）
+// 90–100 A 4.0 / 86–89 A- 3.7 / 83–85 B+ 3.3 / 80–82 B 3.0 / 76–79 B- 2.7
+// 73–75 C+ 2.3 / 70–72 C 2.0 / 66–69 C- 1.7 / 63–65 D+ 1.3 / 60–62 D 1.0 / <60 F 0
+// 合格制：P=1.0 计学分但不进 GPA，F=0
 function gradePoint(g){
-  if (g == null || g === '' || isNaN(g)) return null;
-  const n = Number(g);
-  if (n >= 90) return 4.0; if (n >= 85) return 3.7; if (n >= 82) return 3.3;
-  if (n >= 78) return 3.0; if (n >= 75) return 2.7; if (n >= 72) return 2.3;
-  if (n >= 68) return 2.0; if (n >= 64) return 1.5; if (n >= 60) return 1.0; return 0;
+  if (g == null || g === '') return null;
+  const raw = String(g).trim();
+  if (!raw) return null;
+  if (/^(p|合格|通过|pass)$/i.test(raw)) return 'P';
+  if (/^(不合格|未通过|fail)$/i.test(raw)) return 0;
+  const letter = raw.toUpperCase().replace(/[＋]/g, '+').replace(/[－—]/g, '-').replace(/\s+/g, '');
+  const GP = {'A':4.0,'A-':3.7,'B+':3.3,'B':3.0,'B-':2.7,'C+':2.3,'C':2.0,'C-':1.7,'D+':1.3,'D':1.0,'F':0};
+  if (letter in GP) return GP[letter];
+  const n = Number(raw);
+  if (!isFinite(n)) return null;
+  if (n >= 90) return 4.0; if (n >= 86) return 3.7; if (n >= 83) return 3.3;
+  if (n >= 80) return 3.0; if (n >= 76) return 2.7; if (n >= 73) return 2.3;
+  if (n >= 70) return 2.0; if (n >= 66) return 1.7; if (n >= 63) return 1.3;
+  if (n >= 60) return 1.0; return 0;
 }
+function isPassPoint(p){ return p === 'P' || (typeof p === 'number' && p > 0); }
 function gpaStat(){
   const g = state.records.filter(r => r.grade != null && r.grade !== '');
   if (!g.length) return null;
-  const cr = creditSum(g);
-  const gpa = g.reduce((a, r) => a + gradePoint(r.grade) * r.credits, 0) / cr;
-  const avg = g.reduce((a, r) => a + Number(r.grade) * r.credits, 0) / cr;
-  const passed = g.filter(r => Number(r.grade) >= 60);
-  return {gpa, avg, cr, n:g.length, pass:creditSum(passed)};
+  const gp = g.map(r => ({r, p: gradePoint(r.grade)}));
+  const counted = gp.filter(x => typeof x.p === 'number');
+  const numeric = counted.filter(x => !isNaN(Number(x.r.grade)));
+  const pOnly = gp.filter(x => x.p === 'P');
+  const cr = creditSum(counted.map(x => x.r));
+  const gpa = cr ? counted.reduce((a, x) => a + x.p * x.r.credits, 0) / cr : null;
+  const ncr = creditSum(numeric.map(x => x.r));
+  const avg = ncr ? numeric.reduce((a, x) => a + Number(x.r.grade) * x.r.credits, 0) / ncr : null;
+  const passed = gp.filter(x => isPassPoint(x.p)).map(x => x.r);
+  return {gpa, avg, cr, n: counted.length, pass: creditSum(passed), pn: pOnly.length, pc: creditSum(pOnly.map(x => x.r))};
 }
 function renderStats(){
   const box = $('#stat-blocks');
@@ -1621,11 +1640,13 @@ function renderStats(){
   })();
 
   const s = gpaStat();
-  $('#stat-gpa').innerHTML = s ? `${s.gpa.toFixed(2)}<small>GPA</small>` : `—<small>GPA</small>`;
-  $('#stat-kv').innerHTML = s ? `
-    <div class="kv"><span>加权平均分</span><b class="num">${s.avg.toFixed(1)}</b></div>
-    <div class="kv"><span>计入统计课程</span><b class="num">${s.n} 门 / ${fmt(s.cr)} 学分</b></div>
-    <div class="kv"><span>已通过学分</span><b class="num">${fmt(s.pass)}</b></div>` : `<div class="kv"><span>还没有录入成绩</span><b>—</b></div>`;
+  $('#stat-gpa').innerHTML = s && s.gpa != null ? `${s.gpa.toFixed(2)}<small>GPA</small>` : `—<small>GPA</small>`;
+  $('#stat-kv').innerHTML = s ? [
+    s.avg == null ? '' : `<div class="kv"><span>加权平均分</span><b class="num">${s.avg.toFixed(1)}</b></div>`,
+    `<div class="kv"><span>计入 GPA 课程</span><b class="num">${s.n} 门 / ${fmt(s.cr)} 学分</b></div>`,
+    s.pn ? `<div class="kv"><span>合格制（计学分、不计 GPA）</span><b class="num">${s.pn} 门 / ${fmt(s.pc)} 学分</b></div>` : '',
+    `<div class="kv"><span>已通过学分</span><b class="num">${fmt(s.pass)}</b></div>`
+  ].join('') : `<div class="kv"><span>还没有录入成绩</span><b>—</b></div>`;
 
   // 学期分布
   const map = new Map();
@@ -1674,8 +1695,8 @@ function renderHeader(){
   $('#s-earned').innerHTML = `${fmt(got)}<small>/${totalNeed}</small>`;
   $('#s-courses').innerHTML = `${state.records.length}<small>门</small>`;
   const s = gpaStat();
-  $('#s-avg').textContent = s ? s.avg.toFixed(1) : '—';
-  $('#s-gpa').textContent = s ? s.gpa.toFixed(2) : '—';
+  $('#s-avg').textContent = s && s.avg != null ? s.avg.toFixed(1) : '—';
+  $('#s-gpa').textContent = s && s.gpa != null ? s.gpa.toFixed(2) : '—';
   const pct = Math.min(100, got / totalNeed * 100);
   $('#ring-pct').innerHTML = `${Math.round(pct)}<span>%</span>`;
   $('#ring-fg').style.strokeDashoffset = 351.86 * (1 - pct / 100);
@@ -2346,7 +2367,7 @@ function csvOf(){
   return csvDoc([['课程名称', '所属学分项', '学分', '成绩', '绩点', '学期', '备注']].concat(
     state.records.map(r => {
       const gp = gradePoint(r.grade);
-      return [r.name, recUnitName(r), fmt(r.credits), r.grade == null ? '' : r.grade, gp == null ? '' : gp.toFixed(1), r.term || '', [r.custom ? '自定义' : '', recInScope(r) ? '' : '其他方向'].filter(Boolean).join(' ')];
+    return [r.name, recUnitName(r), fmt(r.credits), r.grade == null ? '' : r.grade, gp == null ? '' : gp === 'P' ? 'P' : gp.toFixed(1), r.term || '', [r.custom ? '自定义' : '', recInScope(r) ? '' : '其他方向'].filter(Boolean).join(' ')];
     })));
 }
 function planCsvOf(){
@@ -2529,7 +2550,7 @@ if ($col) $col.onclick = () => { $$('.unit').forEach(u => u.classList.remove('op
 if (window.__jsWarn && !document.querySelector('#blocks .unit')) window.__jsWarn('课程清单未能生成');
 
 /* ================= 装到桌面（PWA） ================= */
-const APP_VER = '2.9';
+const APP_VER = '2.10';
 const $ver = $('#ver'); if ($ver) $ver.textContent = 'v' + APP_VER;
 const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
