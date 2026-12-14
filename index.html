@@ -137,6 +137,10 @@ h1 .badge{font-size:11px;font-weight:500;letter-spacing:.1em;color:#fff;backgrou
 .cbox{appearance:none;width:17px;height:17px;flex:0 0 17px;border:1.5px solid #c9c1b2;border-radius:4px;cursor:pointer;position:relative;transition:.15s;background:#fff}
 .cbox:hover{border-color:var(--red)}
 .cbox:checked{background:var(--red);border-color:var(--red)}
+.cbox:disabled{opacity:.55;cursor:not-allowed}
+.cbox:disabled:checked{opacity:.85}
+.crow .ttag[data-jump]{cursor:pointer}
+.crow .ttag[data-jump]:hover{text-decoration:underline}
 .cbox:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
 .cname{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
 .cname .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -652,7 +656,7 @@ footer b{color:var(--ink2);font-weight:600}
     </div>
     <div id="plan-list"></div>
     <footer>
-      <b>使用说明</b>　① 每个学期的预选分别保存，切换学期互不影响，学期按钮上会显示该学期已预选的学分；②「已登记」表示这门课已经在「学分进度」里登记过；③ 标「必修」的课按方案“应修尽修”原则应在开设学期修读；④ 清单外的课程（素养课、美育课、其他学院课程等）用「手工添加课程」计入；⑤ 以下环节不经选课系统选课，故不出现在预选列表中：<span id="plan-nosys"></span>。<br>
+      <b>使用说明</b>　① 每个学期的预选分别保存，切换学期互不影响，学期按钮上会显示该学期已预选的学分；②「已登记」表示这门课已经在「学分进度」里登记过；③ 标「必修」的课按方案“应修尽修”原则应在开设学期修读；④ 清单外的课程（素养课、美育课、其他学院课程等）用「手工添加课程」计入；⑤ 以下环节不经选课系统选课，故不出现在预选列表中：<span id="plan-nosys"></span>；⑥ <b>同一门课只预选一次</b>：在任一学期预选后，其他开课学期会显示「第X学期已选」并锁定；想换学期，先到原学期取消，再在新学期勾选。<br>
       实际开设课程与上课时间以教务选课系统为准，本页仅用于提前规划与计算学分。
     </footer>
   </section>
@@ -1107,6 +1111,21 @@ const AUTO_NAMES = {zyz:['志愿服务'], ld:['劳动教育'], zy:['职业生涯
 const autoIdsOf = id => AUTO_UNITS[id] ? (Array.isArray(AUTO_UNITS[id]) ? AUTO_UNITS[id] : [AUTO_UNITS[id]]) : null;
 
 /* 兼容旧数据：补齐预选课结构 */
+/* 同一门清单内课程只能预选一次：跨学期去重，保留最早学期（手工添加的不受限制） */
+function dedupePicks(picks){
+  const seen = new Set();
+  Object.keys(picks).sort((a, b) => Number(a) - Number(b)).forEach(t => {
+    const arr = (picks[t] || []).filter(p => {
+      if (p.custom) return true;
+      const k = p.unit + '|' + p.name;
+      if (seen.has(k)) return false;
+      seen.add(k); return true;
+    });
+    if (arr.length) picks[t] = arr; else delete picks[t];
+  });
+  return picks;
+}
+
 function normState(o){
   o = (o && typeof o === 'object' && Array.isArray(o.records)) ? o : {records: []};
   const src = (o.plan && typeof o.plan === 'object') ? o.plan : {};
@@ -1116,7 +1135,7 @@ function normState(o){
     const arr = Array.isArray(src.picks[k]) ? src.picks[k].filter(p => p && p.unit && p.name && Number(p.credits) >= 0) : [];
     if (arr.length) picks[k] = arr.map(p => ({id: p.id || uid(), unit: String(p.unit), name: String(p.name), credits: Number(p.credits), custom: !!p.custom}));
   });
-  o.plan = {cur: cur >= 1 && cur <= 8 ? cur : 1, picks};
+  o.plan = {cur: cur >= 1 && cur <= 8 ? cur : 1, picks: dedupePicks(picks)};
   /* 兼容旧数据：补齐「成长档案」结构 */
   const g = (o.growth && typeof o.growth === 'object') ? o.growth : {};
   o.growth = {
@@ -1711,23 +1730,42 @@ const YEAR_CN = ['', '大一上', '大一下', '大二上', '大二下', '大三
 const planPicks = t => state.plan.picks[t] || [];
 const regKeys = () => new Set(state.records.map(r => r.unit + '|' + r.name));
 const isRegistered = (u, name) => state.records.some(r => r.unit === u.id && r.name === name);
+/* 这门课是否已经预选在别的学期（只算清单内课程，手工添加的不管） */
+function pickTermOf(unit, name, except){
+  for (let n = 1; n <= 8; n++){
+    if (n === except) continue;
+    if ((state.plan.picks[n] || []).some(p => !p.custom && p.unit === unit && p.name === name)) return n;
+  }
+  return 0;
+}
 const TBD = cs => !cs.terms.length && cs.term !== 'E' && cs.term !== 'P';
 const pickTotal = t => creditSum(planPicks(t));
 
 /* 某学分项在 8 个学期里预选、且尚未登记的学分合计 */
 function plannedNew(u, keys){
   let s = 0;
-  for (let n = 1; n <= 8; n++) planPicks(n).forEach(p => { if (p.unit === u.id && !keys.has(p.unit + '|' + p.name)) s += p.credits; });
+  const seen = new Set();
+  for (let n = 1; n <= 8; n++) planPicks(n).forEach(p => {
+    if (p.unit !== u.id) return;
+    const k = p.unit + '|' + p.name;
+    if (keys.has(k)) return;
+    if (!p.custom){ if (seen.has(k)) return; seen.add(k); }
+    s += p.credits;
+  });
   return s;
 }
 
 function planRow(u, cs, here){
-  const picked = here.some(p => p.unit === u.id && p.name === cs.name && !p.custom);
+  const t = state.plan.cur;
+  const herePicked = here.some(p => p.unit === u.id && p.name === cs.name && !p.custom);
+  const other = pickTermOf(u.id, cs.name, t);
+  const picked = herePicked || !!other;
   const extra = (isRegistered(u, cs.name) ? '<span class="ttag done">已登记</span>' : '')
     + (TBD(cs) ? '<span class="ttag gold">学期待定</span>' : '')
-    + (u.kind === 'must' ? '<span class="ttag must">必修</span>' : '');
+    + (u.kind === 'must' ? '<span class="ttag must">必修</span>' : '')
+    + (other ? `<span class="ttag gold" data-jump="${other}" title="点这里切到第 ${other} 学期查看">第${other}学期已选</span>` : '');
   return `<div class="crow ${picked ? 'on' : ''}">
-    <input class="cbox" type="checkbox" ${picked ? 'checked' : ''} data-pk="${u.id}" data-pname="${esc(cs.name)}">
+    <input class="cbox" type="checkbox" ${picked ? 'checked' : ''} ${other ? `disabled title="同一门课只能预选一次；已在第 ${other} 学期预选"` : ''} data-pk="${u.id}" data-pname="${esc(cs.name)}">
     <span class="cname"><span class="nm">${esc(cs.name)}</span>${courseTags(cs, extra)}</span>
     <span class="ccr num">${fmt(cs.credits)}</span>
   </div>`;
@@ -1768,7 +1806,13 @@ function renderPlan(){
     if (u.kind === 'must' || u.kind === 'mile') req += p.credits; else ele += p.credits;
   });
   let allNew = 0;
-  for (let n = 1; n <= 8; n++) planPicks(n).forEach(p => { if (!keys.has(p.unit + '|' + p.name)) allNew += p.credits; });
+  const seenPick = new Set();
+  for (let n = 1; n <= 8; n++) planPicks(n).forEach(p => {
+    const k = p.unit + '|' + p.name;
+    if (keys.has(k)) return;
+    if (!p.custom){ if (seenPick.has(k)) return; seenPick.add(k); }
+    allNew += p.credits;
+  });
   const left = totalNeed - cappedTotal() - allNew;
   $('#plan-sum').innerHTML = `
     <div class="stat hero"><div class="k">第 ${t} 学期（${YEAR_CN[t]}）· 本次选课学分</div><div class="v num">${fmt(total)}<small>学分</small></div><div class="sub2">已选 ${here.length} 门课程</div></div>
@@ -1805,11 +1849,13 @@ function renderPlan(){
     });
     if (!rows) return;
     shown++;
+    const otherNames = new Set();
+    u.all.forEach(cs => { if (cs.terms.includes(t) && pickTermOf(u.id, cs.name, t)) otherNames.add(cs.name); });
     const over = reg + plannedNew(u, keys) - u.need;
     const [tag, tagCls] = KIND_TAG[u.kind];
     html += `<div class="punit">
       <div class="punit-h"><span class="uname">${esc(u.name)}</span><span class="utag ${tagCls}">${tag}</span>
-        <span class="pmeta">要求 ${u.need} · 已登记 <b class="num">${fmt(reg)}</b> · 本学期预选 <b class="num">${fmt(creditSum(mine))}</b>${over > 0.01 ? ` <span class="over">预计超选 ${fmt(over)} 学分</span>` : ''}</span></div>
+        <span class="pmeta">要求 ${u.need} · 已登记 <b class="num">${fmt(reg)}</b> · 本学期预选 <b class="num">${fmt(creditSum(mine))}</b>${otherNames.size ? ` · 其他学期已选 <b class="num">${otherNames.size}</b>` : ''}${over > 0.01 ? ` <span class="over">预计超选 ${fmt(over)} 学分</span>` : ''}</span></div>
       <div class="punit-b">${rows}</div>
     </div>`;
   });
@@ -1822,6 +1868,14 @@ function renderPlan(){
     const cs = u.all.find(x => x.name === cb.dataset.pname);
     const arr = state.plan.picks[t] || (state.plan.picks[t] = []);
     const i = arr.findIndex(p => p.unit === u.id && p.name === cs.name && !p.custom);
+    if (cb.checked) {
+      const other = pickTermOf(u.id, cs.name, t);
+      if (other) {
+        cb.checked = false;
+        toast(`「${cs.name}」已在第 ${other} 学期预选，同一门课只预选一次；要换学期请先去第 ${other} 学期取消`);
+        return;
+      }
+    }
     if (cb.checked && i < 0) arr.push({id: uid(), unit: u.id, unitName: u.name, name: cs.name, credits: cs.credits, custom: false});
     if (!cb.checked && i >= 0) arr.splice(i, 1);
     if (!arr.length) delete state.plan.picks[t];
@@ -1836,26 +1890,38 @@ function renderPlan(){
     render();
     toast(p ? `已移除「${p.name}」· 本学期合计 ${fmt(pickTotal(t))} 学分` : '已移除');
   });
+  $$('[data-jump]').forEach(el => el.onclick = ev => {
+    ev.stopPropagation();
+    const n = +el.dataset.jump;
+    if (!(n >= 1 && n <= 8)) return;
+    state.plan.cur = n;
+    renderPlan(); save();
+    const top = $('#plan-top');
+    if (top && top.scrollIntoView) top.scrollIntoView({behavior:'smooth', block:'start'});
+  });
 }
 
 /* 一键加入本学期必修课 */
 $('#btn-plan-must').onclick = () => {
   const t = state.plan.cur;
   const arr = state.plan.picks[t] || (state.plan.picks[t] = []);
-  let n = 0;
+  let n = 0, skipped = 0;
   UNITS.forEach(u => {
     if (AUTO_UNITS[u.id]) return;
     if (u.kind !== 'must') return;
     u.all.forEach(cs => {
       if (!cs.terms.includes(t) || isRegistered(u, cs.name)) return;
       if (arr.some(p => p.unit === u.id && p.name === cs.name)) return;
+      if (pickTermOf(u.id, cs.name, t)) { skipped++; return; }
       arr.push({id: uid(), unit: u.id, unitName: u.name, name: cs.name, credits: cs.credits, custom: false});
       n++;
     });
   });
   if (!arr.length) delete state.plan.picks[t];
   render();
-  toast(n ? `已加入 ${n} 门本学期必修课 · 合计 ${fmt(pickTotal(t))} 学分` : '本学期必修课都已加入或已登记');
+  toast(n
+    ? `已加入 ${n} 门本学期必修课${skipped ? `（跳过 ${skipped} 门已在其他学期预选）` : ''} · 合计 ${fmt(pickTotal(t))} 学分`
+    : (skipped ? `没有新课程：${skipped} 门必修课已在其他学期预选，同一门课只预选一次` : '本学期必修课都已加入或已登记'));
 };
 
 /* 学期读完后：把预选课程登记到学分进度 */
@@ -2550,7 +2616,7 @@ if ($col) $col.onclick = () => { $$('.unit').forEach(u => u.classList.remove('op
 if (window.__jsWarn && !document.querySelector('#blocks .unit')) window.__jsWarn('课程清单未能生成');
 
 /* ================= 装到桌面（PWA） ================= */
-const APP_VER = '2.10';
+const APP_VER = '2.11';
 const $ver = $('#ver'); if ($ver) $ver.textContent = 'v' + APP_VER;
 const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
