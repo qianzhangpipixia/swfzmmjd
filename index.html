@@ -131,6 +131,23 @@ h1 .badge{font-size:11px;font-weight:500;letter-spacing:.1em;color:#fff;backgrou
 .cgroup-h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink3);letter-spacing:.05em;margin:10px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line2)}
 .cgroup-h b{color:var(--ink2);font-weight:600;font-size:12.5px;letter-spacing:0}
 .cgroup-h .n{margin-left:auto;font-size:11.5px}
+/* 专业核心课 / 专业选修课：模块 → 学期 折叠分组（v2.14） */
+.mgroup{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fffdf9;overflow:hidden}
+.mghead{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:38px;padding:9px 10px;cursor:pointer;user-select:none;background:#fbf9f4}
+.mgroup.open>.mghead{border-bottom:1px solid var(--line2)}
+.mcaret,.tcaret{width:12px;height:12px;flex:0 0 12px;color:var(--ink3);transition:transform .2s}
+.mgroup.open>.mghead .mcaret,.tgroup.open>.tgroup-h .tcaret{transform:rotate(90deg)}
+.mghead b{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.mghead .mn{margin-left:auto;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.mbody{display:none;padding:0 10px 6px}
+.mgroup.open>.mbody{display:block}
+.tgroup{border-bottom:1px dashed var(--line2)}
+.tgroup:last-child{border-bottom:0}
+.tgroup-h{display:flex;align-items:center;gap:7px;min-height:34px;padding:7px 2px;cursor:pointer;user-select:none}
+.tgroup-h b{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.tgroup-h .n{margin-left:auto;font-size:11.5px;color:var(--ink3)}
+.tgroup-rows{display:none}
+.tgroup.open>.tgroup-rows{display:block}
 .crow{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;transition:.15s;font-size:13.5px}
 .crow:hover{background:#faf7f1}
 .crow.on{background:#fcfaf4}
@@ -184,6 +201,7 @@ tbody tr:hover{background:#fdfbf6}
 td.r,th.r{text-align:right}
 .tnum-in{width:52px;border:1px solid #eee7da;background:#fdfbf7;border-radius:6px;padding:2px 5px;font:inherit;font-size:13px;text-align:center;color:var(--ink)}
 .tnum-in.tterm{width:64px;text-align:left}
+.tnum-in.tk-sel{width:96px;text-align:left}
 .tnum-in::-webkit-inner-spin-button,.tnum-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #table-box .cdel{opacity:1}
 .tnum-in:hover{border-color:var(--line)}
@@ -394,6 +412,10 @@ footer b{color:var(--ink2);font-weight:600}
   .rule{font-size:11px;padding:2px 9px}
   .cgroup-h{flex-wrap:wrap;gap:4px 8px}
   .cgroup-h .n{margin-left:0;width:100%}
+  .mghead{padding:10px 10px;min-height:42px}
+  .tgroup-h{min-height:40px;padding:8px 4px}
+  .tgroup-h b{font-size:13px}
+  .tgroup-rows .crow{padding-left:4px;padding-right:4px}
 
   /* 课程行：未勾选时单行紧凑，勾选后展开成绩与删除 */
   .crow{display:grid;grid-template-columns:21px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:9px 6px;min-height:44px}
@@ -425,12 +447,13 @@ footer b{color:var(--ink2);font-weight:600}
   #table-box td:first-child{display:block;font-size:14.5px;font-weight:600;line-height:1.45;padding:0 0 8px;border-bottom:1px dashed var(--line2);margin-bottom:5px}
   #table-box td:first-child::before{display:none}
   #table-box td .modtag{font-size:11px}
-  #table-box td:nth-child(7){display:block;border-top:1px dashed var(--line2);margin-top:8px;padding-top:9px}
-  #table-box td:nth-child(7)::before{display:none}
-  #table-box td:nth-child(7) .cdel{width:100%;opacity:1;font-size:0;padding:8px 10px;color:var(--red);background:#fff7f6;border:1px solid #f0d9da;border-radius:8px;line-height:1.2}
-  #table-box td:nth-child(7) .cdel::after{content:"删除这门课";font-size:13px}
+  #table-box td:nth-child(8){display:block;border-top:1px dashed var(--line2);margin-top:8px;padding-top:9px}
+  #table-box td:nth-child(8)::before{display:none}
+  #table-box td:nth-child(8) .cdel{width:100%;opacity:1;font-size:0;padding:8px 10px;color:var(--red);background:#fff7f6;border:1px solid #f0d9da;border-radius:8px;line-height:1.2}
+  #table-box td:nth-child(8) .cdel::after{content:"删除这门课";font-size:13px}
   #table-box .tnum-in{width:76px;flex:0 0 auto;font-size:14px;padding:6px 8px}
   #table-box .tterm{width:76px;text-align:center}
+  #table-box .tk-sel{width:96px}
   /* 学分项批量操作条 */
   .mbar{display:flex;align-items:center;gap:6px;margin:0 0 12px;font-size:12px;color:var(--ink3)}
   .mbar .mb{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:12px;padding:6px 11px;border-radius:999px;min-height:32px;touch-action:manipulation}
@@ -976,6 +999,18 @@ function termLabel(term){
   return nums.length ? '第' + nums.join('/') + '学期' : s;
 }
 
+/* 学分进度里的课程排序：按开课学期先后排列；同一学期（或同一最早学期）保持原清单顺序；
+   待定 / 认定 / 统筹安排 这类没有具体学期的排在最后 */
+function courseStartTerm(cs){
+  const ts = (cs.terms && cs.terms.length) ? cs.terms : termsOf(cs.term);
+  return ts.length ? ts[0] : 99;
+}
+function sortedByTerm(list){
+  return list.map((cs, i) => ({cs, i, k: courseStartTerm(cs)}))
+    .sort((a, b) => a.k - b.k || a.i - b.i)
+    .map(x => x.cs);
+}
+
 /* 专业选修 · 外国语言文学类：按培养方案，只显示本人第一外语的语种模块（英语 14 学分 / 非通用语种 10 学分） */
 function langElectGroups(lang){
   const idx = Math.max(0, LANGS.findIndex(([k]) => k === lang));
@@ -1108,6 +1143,9 @@ const lsSet = (k, v) => { try{ localStorage.setItem(k, v); return true; }catch(e
 const AUTO_UNITS = {zyz:'vol', ld:'lab', zy:'career', tscp:['lect1','lect2'], yjxl:['research']};
 const AUTO_NAMES = {zyz:['志愿服务'], ld:['劳动教育'], zy:['职业生涯教育'], tscp:['专业特色创新训练'], yjxl:['研究训练']};
 const autoIdsOf = id => AUTO_UNITS[id] ? (Array.isArray(AUTO_UNITS[id]) ? AUTO_UNITS[id] : [AUTO_UNITS[id]]) : null;
+/* 专业核心课 / 专业选修课：按「模块 → 学期 → 课程」折叠分组显示（v2.14） */
+const GROUP_UNITS = ['core-fx', 'core-gz', 'lang-core', 'elect-fx', 'lang-elect'];
+const isGroupUnit = id => GROUP_UNITS.includes(id);
 
 /* 兼容旧数据：补齐预选课结构 */
 /* 同一门清单内课程只能预选一次：跨学期去重，保留最早学期（手工添加的不受限制） */
@@ -1195,6 +1233,24 @@ function rebuild(){
   ];
   BLOCKS.forEach((b, i) => b.need = blockUnits[i].reduce((a, u) => a + u.need, 0));
   totalNeed = BLOCKS.reduce((a, b) => a + b.need, 0);
+  ensureTakenTerms();
+}
+/* 实际学期（takenTerm）：单学期课自动补齐；旧记录若 term 正好是一个可修学期也沿用；
+   跨学期旧记录无法判断时留空，界面显示「已选（学期未记）」，可在「课程记录」里补选 */
+function ensureTakenTerms(){
+  (state && state.records ? state.records : []).forEach(r => {
+    if (r.custom) return;
+    const u = UNITS.find(x => x.id === r.unit);
+    if (!u) return;
+    const cs = (u.all || []).find(x => x.name === r.name);
+    if (!cs) return;
+    const ts = (cs.terms && cs.terms.length) ? cs.terms : termsOf(cs.term);
+    const cur = r.takenTerm == null ? '' : String(r.takenTerm).trim();
+    if (cur) { r.takenTerm = cur; return; }
+    if (ts.length === 1) { r.takenTerm = String(ts[0]); return; }
+    const t = String(r.term == null ? '' : r.term).trim();
+    r.takenTerm = (/^[1-8]$/.test(t) && ts.includes(Number(t))) ? t : '';
+  });
 }
 rebuild();
 
@@ -1345,6 +1401,8 @@ function renderBlocks(){
   const box = $('#blocks');
   const firstPaint = !box.querySelector('.unit');
   const openSet = new Set($$('.unit.open').map(e => e.dataset.id));
+  const openMods = new Set($$('.mgroup.open').map(e => e.dataset.mkey));
+  const openTerms = new Set($$('.tgroup.open').map(e => e.dataset.tkey));
   if (firstPaint && !state.records.length) openSet.add('szbx');
   box.innerHTML = blockUnits.map((units, bi) => {
     const b = BLOCKS[bi];
@@ -1356,7 +1414,7 @@ function renderBlocks(){
         <div class="bh-r"><b class="num">${fmt(got)}</b><span>/ ${b.need} 学分</span></div>
       </div>
       <div class="block-bar ${b.art}"><i style="width:${pct}%"></i></div>
-      ${units.map(u => unitHTML(u, openSet.has(u.id))).join('')}
+      ${units.map(u => unitHTML(u, openSet.has(u.id), openMods, openTerms)).join('')}
     </div>`;
   }).join('');
   bindUnits();
@@ -1365,7 +1423,9 @@ function renderBlocks(){
 const fmt = n => (Math.round(n * 10) / 10).toString();
 const KIND_TAG = {must:['必修','must'], pick:['限选 / 可选','pick'], free:['自选登记','free'], mile:['培养环节','mile']};
 
-function unitHTML(u, open){
+function unitHTML(u, open, openMods, openTerms){
+  openMods = openMods || new Set();
+  openTerms = openTerms || new Set();
   const got = sumOf(u.id);
   const pct = Math.min(100, got / u.need * 100);
   const done = got >= u.need - 1e-9;
@@ -1388,7 +1448,7 @@ function unitHTML(u, open){
       ${autoIdsOf(u.id) ? autoPanel(u) : `
         ${growthBanner(u)}
         ${u.rules ? ruleChecks(u) : ''}
-        ${u.groups.map(g => courseGroup(u, g)).join('')}
+        ${isGroupUnit(u.id) ? groupedUnitHTML(u, openMods, openTerms) : u.groups.map(g => courseGroup(u, g)).join('')}
         ${customBlock(u)}`}
       <div class="uactions">
         ${autoIdsOf(u.id) ? '' : `<button class="btn" data-add="${u.id}">+ 手工登记课程</button>`}
@@ -1420,14 +1480,66 @@ function autoPanel(u){
   </div>`;
 }
 
-function courseGroup(u, g){
-  const rows = g.courses.map(cs => {
-    const rec = recsOf(u.id).find(r => r.name === cs.name && !r.custom);
-    return courseRow(u, cs, rec);
+const recOfCourse = (u, cs) => recsOf(u.id).find(r => r.name === cs.name && !r.custom);
+
+/* v2.14：按开课学期把课程放进学期组；跨学期课在它能修的每个学期都出现一次（同一条记录、学分只算一次）；
+   没有具体学期的（待定 / 认定 / 统筹安排）归到最后一组 */
+function termGroupsOf(g){
+  const map = new Map();
+  const put = (key, label, cs) => {
+    if (!map.has(key)) map.set(key, {key, label, courses: []});
+    map.get(key).courses.push(cs);
+  };
+  g.courses.forEach(cs => {
+    const ts = (cs.terms && cs.terms.length) ? cs.terms : termsOf(cs.term);
+    if (ts.length) ts.forEach(t => put(String(t), '第' + t + '学期', cs));
+    else put('x', termLabel(cs.term) || '待定', cs);
+  });
+  return [...map.values()].sort((a, b) => (a.key === 'x' ? 99 : Number(a.key)) - (b.key === 'x' ? 99 : Number(b.key)));
+}
+function selectedInGroup(u, g){
+  const names = new Set(g.courses.map(cs => cs.name));
+  return recsOf(u.id).filter(r => !r.custom && names.has(r.name) && recMatch(u, r)).length;
+}
+function takenTag(u, cs, rec){
+  if (!rec) return '';
+  const ts = (cs.terms && cs.terms.length) ? cs.terms : termsOf(cs.term);
+  if (ts.length <= 1) return '';
+  const t = rec.takenTerm == null ? '' : String(rec.takenTerm).trim();
+  return t ? `<span class="ttag mine">${esc(termLabel(t))}已选</span>` : `<span class="ttag mine">已选（学期未记）</span>`;
+}
+function tgroupHTML(u, tg, openTerms, gi){
+  const tk = u.id + '|t|' + gi + '|' + tg.key;
+  const rows = tg.courses.map(cs => courseRow(u, cs, recOfCourse(u, cs), tg.key)).join('');
+  return `<div class="tgroup${openTerms.has(tk) ? ' open' : ''}" data-tkey="${esc(tk)}">
+    <div class="tgroup-h"><svg class="tcaret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg><b>${esc(tg.label)}</b><span class="n">${tg.courses.length} 门 · 合计 ${fmt(creditSum(tg.courses))} 学分</span></div>
+    <div class="tgroup-rows">${rows}</div>
+  </div>`;
+}
+function groupedUnitHTML(u, openMods, openTerms){
+  if (!u.groups.length) return '';
+  if (u.groups.length === 1) {
+    const g = u.groups[0];
+    return `<div class="cgroup">
+      <div class="cgroup-h"><b>课程清单</b><span class="n">${g.label ? esc(g.label) + ' · ' : ''}按学期分组 · 共 ${u.all.length} 门 · 合计 ${fmt(creditSum(u.all))} 学分</span></div>
+      ${termGroupsOf(g).map(tg => tgroupHTML(u, tg, openTerms, 0)).join('')}
+    </div>`;
+  }
+  return u.groups.map((g, gi) => {
+    const mk = u.id + '|m|' + gi;
+    return `<div class="mgroup${openMods.has(mk) ? ' open' : ''}" data-mkey="${esc(mk)}">
+      <div class="mghead"><svg class="mcaret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 6 6 6-6 6"/></svg><b>${esc(g.label || '课程清单')}</b><span class="mn">${g.courses.length} 门 · 已选 ${selectedInGroup(u, g)}</span></div>
+      <div class="mbody">${termGroupsOf(g).map(tg => tgroupHTML(u, tg, openTerms, gi)).join('')}</div>
+    </div>`;
   }).join('');
+}
+
+function courseGroup(u, g){
+  const courses = sortedByTerm(g.courses);
+  const rows = courses.map(cs => courseRow(u, cs, recOfCourse(u, cs))).join('');
   const picked = matchedRecs(u).filter(r => !r.custom && g.courses.some(cs => cs.name === r.name)).length;
   return `<div class="cgroup">
-    <div class="cgroup-h"><b>${esc(g.label || '课程清单')}</b><span class="n">${picked ? `已选 ${picked} 门 / ` : ''}清单 ${g.courses.length} 门 · 合计 ${fmt(creditSum(g.courses))} 学分</span></div>
+    <div class="cgroup-h"><b>${esc(g.label || '课程清单')}</b><span class="n">${picked ? `已选 ${picked} 门 / ` : ''}清单 ${courses.length} 门 · 合计 ${fmt(creditSum(courses))} 学分</span></div>
     ${rows}
   </div>`;
 }
@@ -1513,11 +1625,11 @@ function courseTags(cs, extra){
     + (extra || '');
 }
 
-function courseRow(u, cs, rec){
+function courseRow(u, cs, rec, tk){
   const on = !!rec;
   return `<div class="crow ${on ? 'on' : ''}">
-    <input class="cbox" type="checkbox" ${on ? 'checked' : ''} data-ck="${u.id}" data-name="${esc(cs.name)}">
-    <span class="cname"><span class="nm">${esc(cs.name)}</span>${courseTags(cs)}</span>
+    <input class="cbox" type="checkbox" ${on ? 'checked' : ''} data-ck="${u.id}" data-name="${esc(cs.name)}" data-tk="${esc(tk || '')}">
+    <span class="cname"><span class="nm">${esc(cs.name)}</span>${courseTags(cs, takenTag(u, cs, rec))}</span>
     <span class="ccr num">${fmt(cs.credits)}</span>
     <input class="cgrade num" data-grade="${on ? rec.id : ''}" value="${on && rec.grade != null ? rec.grade : ''}" placeholder="成绩" ${on ? '' : 'disabled'}>
   </div>`;
@@ -1525,13 +1637,18 @@ function courseRow(u, cs, rec){
 
 function bindUnits(){
   $$('.uhead').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+  $$('.mghead').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+  $$('.tgroup-h').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
   $$('[data-add]').forEach(b => b.onclick = e => { e.stopPropagation(); openModal(b.dataset.add); });
   $$('[data-gub]').forEach(b => b.onclick = e => { e.stopPropagation(); goGrowth(b.dataset.gub); });
   $$('input.cbox[data-ck]').forEach(cb => cb.onchange = () => {
     const u = UNITS.find(x => x.id === cb.dataset.ck);
     const cs = u.all.find(x => x.name === cb.dataset.name);
     if (cb.checked) {
-      state.records.push({id:uid(), unit:u.id, unitName:u.name, name:cs.name, credits:cs.credits, term:cs.term, grade:null, custom:false});
+      const rec = {id:uid(), unit:u.id, unitName:u.name, name:cs.name, credits:cs.credits, term:cs.term, grade:null, custom:false};
+      const tk = cb.dataset.tk || '';
+      if (isGroupUnit(u.id)) rec.takenTerm = (tk && tk !== 'x') ? tk : '';
+      state.records.push(rec);
       toast(`已登记「${cs.name}」 ${cs.credits} 学分`);
     } else {
       state.records = state.records.filter(r => !(r.unit === u.id && r.name === cs.name && !r.custom));
@@ -1546,6 +1663,10 @@ function bindUnits(){
       const v = inp.value.trim();
       r.grade = v === '' ? null : Math.max(0, Math.min(100, Number(v)));
       save(); renderStats(); renderHeader();
+      /* 同一门跨学期课有多个副本：改一处，所有副本与课程记录同步显示 */
+      const val = r.grade == null ? '' : r.grade;
+      $$('input[data-grade="' + r.id + '"]').forEach(x => { x.value = val; });
+      $$('input[data-edit-gr="' + r.id + '"]').forEach(x => { x.value = val; });
     };
   });
   $$('[data-del]').forEach(b => b.onclick = () => {
@@ -1558,7 +1679,7 @@ function bindUnits(){
 function renderTable(){
   const q = ($('#q').value || '').trim().toLowerCase();
   const rows = state.records
-    .filter(r => !q || r.name.toLowerCase().includes(q) || recUnitName(r).toLowerCase().includes(q) || String(r.term).includes(q))
+    .filter(r => !q || r.name.toLowerCase().includes(q) || recUnitName(r).toLowerCase().includes(q) || String(r.term).includes(q) || String(r.takenTerm || '').includes(q))
     .sort((a, b) => String(a.term).localeCompare(String(b.term)) || a.name.localeCompare(b.name, 'zh'));
   const box = $('#table-box');
   if (!state.records.length) {
@@ -1568,10 +1689,17 @@ function renderTable(){
   if (!rows.length) { box.innerHTML = `<div class="empty">没有匹配「${esc(q)}」的记录</div>`; return; }
   box.innerHTML = `<table>
     <thead><tr>
-      <th>课程名称</th><th>所属学分项</th><th class="r">学分</th><th class="r">成绩</th><th class="r">绩点</th><th>学期</th><th></th>
+      <th>课程名称</th><th>所属学分项</th><th class="r">学分</th><th class="r">成绩</th><th class="r">绩点</th><th>学期</th><th>实际学期</th><th></th>
     </tr></thead>
     <tbody>${rows.map(r => {
       const gp = gradePoint(r.grade);
+      const ru = unitOf(r.unit);
+      const rcs = r.custom ? null : (ru.all || []).find(x => x.name === r.name);
+      const rts = rcs ? ((rcs.terms && rcs.terms.length) ? rcs.terms : termsOf(rcs.term)) : [];
+      const tk = r.takenTerm == null ? '' : String(r.takenTerm);
+      const tkCell = (rts.length > 1)
+        ? `<select class="tnum-in tterm tk-sel" data-edit-tk="${r.id}" aria-label="实际学期"><option value="">未记</option>${rts.map(t => `<option value="${t}"${tk === String(t) ? ' selected' : ''}>第${t}学期</option>`).join('')}</select>`
+        : (tk ? esc(termLabel(tk)) : '—');
       return `<tr>
         <td data-l="课程名称">${esc(r.name)}${r.custom ? ' <span class="modtag">自定义</span>' : ''}</td>
         <td data-l="学分项"><span class="modtag">${esc(recUnitName(r))}</span>${recInScope(r) ? '' : ' <span class="modtag alt">其他方向</span>'}</td>
@@ -1579,6 +1707,7 @@ function renderTable(){
         <td class="r" data-l="成绩"><input class="tnum-in" type="number" min="0" max="100" placeholder="填成绩" value="${r.grade == null ? '' : r.grade}" data-edit-gr="${r.id}" aria-label="成绩"></td>
         <td class="r num" data-l="绩点" style="color:${gp == null ? 'var(--ink3)' : gp === 'P' ? 'var(--ink2)' : gp >= 3.7 ? 'var(--green)' : gp < 2 ? 'var(--red)' : 'var(--ink2)'}">${gp == null ? '—' : gp === 'P' ? 'P' : gp.toFixed(1)}</td>
         <td data-l="学期"><input class="tnum-in tterm" value="${esc(r.term || '')}" data-edit-tm="${r.id}"></td>
+        <td data-l="实际学期" class="tk-cell">${tkCell}</td>
         <td class="r td-del"><button class="cdel" data-del2="${r.id}">×</button></td>
       </tr>`;
     }).join('')}</tbody></table>`;
@@ -1597,6 +1726,12 @@ function renderTable(){
     const r = state.records.find(x => x.id === i.dataset.editTm);
     if (!r) return;
     r.term = i.value.trim(); save(); renderStats();
+  });
+  $$('[data-edit-tk]').forEach(s => s.onchange = () => {
+    const r = state.records.find(x => x.id === s.dataset.editTk);
+    if (!r) return;
+    r.takenTerm = s.value;
+    render();
   });
   $$('[data-del2]').forEach(b => b.onclick = () => {
     state.records = state.records.filter(r => r.id !== b.dataset.del2); render();
@@ -2615,7 +2750,7 @@ if ($col) $col.onclick = () => { $$('.unit').forEach(u => u.classList.remove('op
 if (window.__jsWarn && !document.querySelector('#blocks .unit')) window.__jsWarn('课程清单未能生成');
 
 /* ================= 装到桌面（PWA） ================= */
-const APP_VER = '2.12';
+const APP_VER = '2.14';
 const $ver = $('#ver'); if ($ver) $ver.textContent = 'v' + APP_VER;
 const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
