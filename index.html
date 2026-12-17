@@ -156,8 +156,13 @@ h1 .badge{font-size:11px;font-weight:500;letter-spacing:.1em;color:#fff;backgrou
 .cbox:checked{background:var(--red);border-color:var(--red)}
 .cbox:disabled{opacity:.55;cursor:not-allowed}
 .cbox:disabled:checked{opacity:.85}
+.cbox[data-lock]{opacity:.5;cursor:not-allowed}
+.cbox[data-lock]:checked{opacity:.8;background:#b9b1a3;border-color:#b9b1a3}
+.tk-sel:disabled{opacity:.6;cursor:not-allowed}
 .crow .ttag[data-jump]{cursor:pointer}
 .crow .ttag[data-jump]:hover{text-decoration:underline}
+.crow .ttag[data-gjump]{cursor:pointer}
+.crow .ttag[data-gjump]:hover{text-decoration:underline}
 .cbox:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
 .cname{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
 .cname .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1506,7 +1511,22 @@ function takenTag(u, cs, rec){
   const ts = (cs.terms && cs.terms.length) ? cs.terms : termsOf(cs.term);
   if (ts.length <= 1) return '';
   const t = rec.takenTerm == null ? '' : String(rec.takenTerm).trim();
-  return t ? `<span class="ttag mine">${esc(termLabel(t))}已选</span>` : `<span class="ttag mine">已选（学期未记）</span>`;
+  return t
+    ? `<span class="ttag mine" data-gjump="${esc(t)}" data-gjunit="${esc(u.id)}" data-gjname="${esc(cs.name)}" title="点这里跳到${esc(termLabel(t))}">${esc(termLabel(t))}已选</span>`
+    : `<span class="ttag mine">已选（学期未记）</span>`;
+}
+/* v2.15：跨学期课一旦选定实际学期，其他学期的副本只是「已选」展示，不能在那里取消/改选；
+   未记实际学期的旧记录全部锁定，去「课程记录」补选 */
+function lockMsgOf(u, cs, rec, tk){
+  if (!rec || !isGroupUnit(u.id)) return '';
+  const ts = (cs.terms && cs.terms.length) ? cs.terms : termsOf(cs.term);
+  if (ts.length <= 1) return '';
+  const t = rec.takenTerm == null ? '' : String(rec.takenTerm).trim();
+  if (!t) return '这门课是跨学期的，还没记实际学期；请到「课程记录」补选实际学期后再操作';
+  const k = tk == null ? '' : String(tk);
+  if (k === t) return '';
+  if (k === 'x') return `已在第${t}学期选修，不需要在这里勾选`;
+  return `已在第${t}学期选修；要换学期，先到第${t}学期取消`;
 }
 function tgroupHTML(u, tg, openTerms, gi){
   const tk = u.id + '|t|' + gi + '|' + tg.key;
@@ -1627,8 +1647,9 @@ function courseTags(cs, extra){
 
 function courseRow(u, cs, rec, tk){
   const on = !!rec;
-  return `<div class="crow ${on ? 'on' : ''}">
-    <input class="cbox" type="checkbox" ${on ? 'checked' : ''} data-ck="${u.id}" data-name="${esc(cs.name)}" data-tk="${esc(tk || '')}">
+  const lock = lockMsgOf(u, cs, rec, tk);
+  return `<div class="crow ${on ? 'on' : ''}${lock ? ' lock' : ''}">
+    <input class="cbox" type="checkbox" ${on ? 'checked' : ''} data-ck="${u.id}" data-name="${esc(cs.name)}" data-tk="${esc(tk || '')}"${lock ? ` data-lock="1" data-lockmsg="${esc(lock)}" aria-disabled="true" title="${esc(lock)}"` : ''}>
     <span class="cname"><span class="nm">${esc(cs.name)}</span>${courseTags(cs, takenTag(u, cs, rec))}</span>
     <span class="ccr num">${fmt(cs.credits)}</span>
     <input class="cgrade num" data-grade="${on ? rec.id : ''}" value="${on && rec.grade != null ? rec.grade : ''}" placeholder="成绩" ${on ? '' : 'disabled'}>
@@ -1639,9 +1660,22 @@ function bindUnits(){
   $$('.uhead').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
   $$('.mghead').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
   $$('.tgroup-h').forEach(h => h.onclick = () => h.parentElement.classList.toggle('open'));
+  $$('[data-gjump]').forEach(el => el.onclick = e => {
+    e.stopPropagation();
+    const tr = $$('.crow').find(r => {
+      const cb = r.querySelector('input.cbox[data-name]');
+      return cb && cb.dataset.ck === el.dataset.gjunit && cb.dataset.name === el.dataset.gjname && cb.dataset.tk === el.dataset.gjump;
+    });
+    if (!tr) return;
+    const mg = tr.closest('.mgroup'); if (mg) mg.classList.add('open');
+    const tg = tr.closest('.tgroup'); if (tg) tg.classList.add('open');
+    const un = tr.closest('.unit'); if (un) un.classList.add('open');
+    tr.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
   $$('[data-add]').forEach(b => b.onclick = e => { e.stopPropagation(); openModal(b.dataset.add); });
   $$('[data-gub]').forEach(b => b.onclick = e => { e.stopPropagation(); goGrowth(b.dataset.gub); });
   $$('input.cbox[data-ck]').forEach(cb => cb.onchange = () => {
+    if (cb.dataset.lock) { cb.checked = true; toast(cb.dataset.lockmsg || '这门课已在其他学期选修，要换学期请先到已选学期取消'); return; }
     const u = UNITS.find(x => x.id === cb.dataset.ck);
     const cs = u.all.find(x => x.name === cb.dataset.name);
     if (cb.checked) {
@@ -1698,7 +1732,7 @@ function renderTable(){
       const rts = rcs ? ((rcs.terms && rcs.terms.length) ? rcs.terms : termsOf(rcs.term)) : [];
       const tk = r.takenTerm == null ? '' : String(r.takenTerm);
       const tkCell = (rts.length > 1)
-        ? `<select class="tnum-in tterm tk-sel" data-edit-tk="${r.id}" aria-label="实际学期"><option value="">未记</option>${rts.map(t => `<option value="${t}"${tk === String(t) ? ' selected' : ''}>第${t}学期</option>`).join('')}</select>`
+        ? `<select class="tnum-in tterm tk-sel" data-edit-tk="${r.id}" aria-label="实际学期"${tk ? ` disabled title="已记${esc(termLabel(tk))}；要换学期，先取消这门课再重选"` : ''}><option value="">未记</option>${rts.map(t => `<option value="${t}"${tk === String(t) ? ' selected' : ''}>第${t}学期</option>`).join('')}</select>`
         : (tk ? esc(termLabel(tk)) : '—');
       return `<tr>
         <td data-l="课程名称">${esc(r.name)}${r.custom ? ' <span class="modtag">自定义</span>' : ''}</td>
@@ -1730,6 +1764,8 @@ function renderTable(){
   $$('[data-edit-tk]').forEach(s => s.onchange = () => {
     const r = state.records.find(x => x.id === s.dataset.editTk);
     if (!r) return;
+    const cur = r.takenTerm == null ? '' : String(r.takenTerm).trim();
+    if (cur) { s.value = cur; toast(`实际学期已记为${termLabel(cur)}；要换学期，先取消这门课再重选`); return; }
     r.takenTerm = s.value;
     render();
   });
@@ -2750,7 +2786,7 @@ if ($col) $col.onclick = () => { $$('.unit').forEach(u => u.classList.remove('op
 if (window.__jsWarn && !document.querySelector('#blocks .unit')) window.__jsWarn('课程清单未能生成');
 
 /* ================= 装到桌面（PWA） ================= */
-const APP_VER = '2.14';
+const APP_VER = '2.15';
 const $ver = $('#ver'); if ($ver) $ver.textContent = 'v' + APP_VER;
 const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
