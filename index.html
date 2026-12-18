@@ -1079,8 +1079,8 @@ function buildUnits(lang){
    req:'完成心理健康教育课程修读，计 2 学分。',
    courses: [c('大学生心理健康', 2, '1/2')]},
   {id:'zy', block:0, name:'职业生涯教育', need:1, kind:'must',
-   req:'完成职业生涯教育理论与实践两部分，计 1 学分（理论 8 学时 + 实践 30 学时）。',
-   courses: [c('职业生涯教育', 1, 'P')]},
+   req:'完成职业生涯教育理论与实践两部分，计 1 学分：理论 8 学时 / 0.5 学分（第 2 学期开课，在课程清单里打勾）+ 实践 30 学时 / 0.5 学分（在「成长」里记满后自动认定）。',
+   courses: [c('职业生涯教育（理论）', 0.5, '2')], autoPart: 0.5},
   {id:'js', block:0, name:'军事课', need:4, kind:'must',
    req:'完成军事理论与军事技能，共 4 学分。',
    courses: [c('军事理论', 2, '1/2'), c('军事技能', 2, '1')]},
@@ -1148,6 +1148,9 @@ const lsSet = (k, v) => { try{ localStorage.setItem(k, v); return true; }catch(e
 const AUTO_UNITS = {zyz:'vol', ld:'lab', zy:'career', tscp:['lect1','lect2'], yjxl:['research']};
 const AUTO_NAMES = {zyz:['志愿服务'], ld:['劳动教育'], zy:['职业生涯教育'], tscp:['专业特色创新训练'], yjxl:['研究训练']};
 const autoIdsOf = id => AUTO_UNITS[id] ? (Array.isArray(AUTO_UNITS[id]) ? AUTO_UNITS[id] : [AUTO_UNITS[id]]) : null;
+/* 混合学分项（v2.16）：理论部分是普通课程（打勾登记），实践部分按成长档案自动认定（autoPart 学分） */
+const autoPartOf = u => (autoIdsOf(u.id) && u.autoPart != null) ? u.autoPart : 0;
+const isHybridUnit = u => autoPartOf(u) > 0 && !!(u.all && u.all.length);
 /* 专业核心课 / 专业选修课：按「模块 → 学期 → 课程」折叠分组显示（v2.14） */
 const GROUP_UNITS = ['core-fx', 'core-gz', 'lang-core', 'elect-fx', 'lang-elect'];
 const isGroupUnit = id => GROUP_UNITS.includes(id);
@@ -1273,7 +1276,10 @@ const autoDone = u => {
   const ids = autoIdsOf(u.id);
   return !!ids && ids.every(id => { const it = gItemOf(id); return it && gDoneOf(it); });
 };
-const autoCreditsOf = u => (autoIdsOf(u.id) && autoDone(u)) ? u.need : 0;
+const autoCreditsOf = u => {
+  if (!autoIdsOf(u.id) || !autoDone(u)) return 0;
+  return u.autoPart != null ? u.autoPart : u.need;
+};
 const sumOf = id => {
   const u = unitOf(id);
   return (u && autoIdsOf(u.id) ? autoCreditsOf(u) : 0) + creditSum(matchedRecs(u));
@@ -1450,13 +1456,14 @@ function unitHTML(u, open, openMods, openTerms){
     </div>
     <div class="ubody">
       <div class="req">${esc(u.req)}</div>
-      ${autoIdsOf(u.id) ? autoPanel(u) : `
-        ${growthBanner(u)}
+      ${autoIdsOf(u.id) && !isHybridUnit(u) ? autoPanel(u) : `
+        ${isHybridUnit(u) ? '' : growthBanner(u)}
         ${u.rules ? ruleChecks(u) : ''}
         ${isGroupUnit(u.id) ? groupedUnitHTML(u, openMods, openTerms) : u.groups.map(g => courseGroup(u, g)).join('')}
+        ${isHybridUnit(u) ? autoPanel(u) : ''}
         ${customBlock(u)}`}
       <div class="uactions">
-        ${autoIdsOf(u.id) ? '' : `<button class="btn" data-add="${u.id}">+ 手工登记课程</button>`}
+        ${autoIdsOf(u.id) && !isHybridUnit(u) ? '' : `<button class="btn" data-add="${u.id}">+ 手工登记课程</button>`}
         <span class="uremain ${done ? 'ok' : ''}">${done ? '本项学分已满' : `还差 <b class="num">${fmt(remain)}</b> 学分`}</span>
       </div>
     </div>
@@ -1465,6 +1472,8 @@ function unitHTML(u, open, openMods, openTerms){
 /* 非课程项：只显示成长档案进度，达成即自动计学分 */
 function autoPanel(u){
   const ids = autoIdsOf(u.id), done = autoDone(u);
+  const part = u.autoPart != null ? u.autoPart : u.need;
+  const partial = part < u.need - 1e-9;
   const chips = ids.map(id => {
     const it = gItemOf(id);
     if (!it) return '';
@@ -1476,11 +1485,11 @@ function autoPanel(u){
     return `<span class="gub-k${ok ? ' ok' : ''}">${ok ? '✓ ' : ''}${esc(it.title)} ${txt}</span>`;
   }).join('');
   return `<div class="autobox${done ? ' ok' : ''}">
-    <div class="auto-h">非课程学分项 · 按「成长档案」自动认定</div>
+    <div class="auto-h">${partial ? '实践环节 · 按「成长档案」自动认定' : '非课程学分项 · 按「成长档案」自动认定'}</div>
     <div class="auto-chips">${chips}</div>
     <div class="auto-note">${done
-      ? `已自动计入 <b>${u.need}</b> 学分，不需要在课程清单里勾选。`
-      : `达成后自动计 <b>${u.need}</b> 学分；在「成长」里记够即可，学分进度会实时变化。`}</div>
+      ? `已自动计入 <b>${fmt(part)}</b> 学分${partial ? '；理论课请在上面的课程清单里打勾。' : '，不需要在课程清单里勾选。'}`
+      : `${partial ? '实践' : ''}达成后自动计 <b>${fmt(part)}</b> 学分${partial ? '；理论课请在上面的课程清单里打勾' : ''}；在「成长」里记够即可，学分进度会实时变化。`}</div>
     <button class="btn" data-gub="${ids[0]}">去成长档案记录 →</button>
   </div>`;
 }
@@ -2220,7 +2229,7 @@ const GROWTH = [
   {id:'lab', group:'school', title:'劳动实践', type:'hours', target:24, unit:'学时', link:'ld',
    desc:'劳动教育 = 理论 8 学时 + 劳动实践 24 学时，共 1 学分；原则上前 7 个学期完成。'},
   {id:'career', group:'school', title:'职业生涯实践', type:'hours', target:30, unit:'学时', link:'zy',
-   desc:'职业生涯教育 = 理论 8 学时 + 实践教育 30 学时，共 1 学分；原则上前 7 个学期完成。'},
+   desc:'职业生涯教育 = 理论 8 学时（0.5 学分，在「学分进度」课程清单里打勾）+ 实践教育 30 学时（0.5 学分，这里记满自动认定），共 1 学分；原则上前 7 个学期完成。'},
   {id:'human', group:'school', title:'科学与人文素养讲座', type:'count', target:4, unit:'次', editable:true,
    desc:'自主选听，学校按相关要求计算次数（方案未写具体次数，可自己设目标，如每学期 4 次）。'},
   {id:'art1', group:'school', title:'美育讲座', type:'count', target:2, unit:'次', editable:true,
@@ -2340,6 +2349,8 @@ function gPendOf(it){
 }
 function gCard(it){
   const done = gDoneOf(it), pct = gPctOf(it), t = gTargetOf(it);
+  const linkUnit = it.link ? unitOf(it.link) : null;
+  const linkHybrid = !!(linkUnit && isHybridUnit(linkUnit));
   const logs = it.type === 'honors' ? [] : gLogsOf(it.id);
   const extras = gChecksAll(it).filter(c => !(it.checks || []).some(x => x[0] === c[0]));
   const showBar = it.type !== 'honors' && (it.type === 'vol' || it.type === 'checks' || t > 0);
@@ -2350,7 +2361,7 @@ function gCard(it){
           ${done ? '<span class="gtag ok">已完成</span>' : ''}
           ${it.type === 'count' && !t ? '<span class="gtag">仅计数</span>' : ''}
       ${it.link ? (autoIdsOf(it.link) && gDoneOf(it)
-        ? `<span class="glink done">已自动计入学分</span>`
+        ? `<span class="glink done">${linkHybrid ? '实践已自动计入学分' : '已自动计入学分'}</span>`
         : `<button class="glink" data-goto="${it.link}">${autoIdsOf(it.link) ? '看学分进度' : '去登记学分'}</button>`) : ''}
         </div>
         <div class="gdesc">${esc(it.desc || '')}</div>
@@ -2786,7 +2797,7 @@ if ($col) $col.onclick = () => { $$('.unit').forEach(u => u.classList.remove('op
 if (window.__jsWarn && !document.querySelector('#blocks .unit')) window.__jsWarn('课程清单未能生成');
 
 /* ================= 装到桌面（PWA） ================= */
-const APP_VER = '2.15';
+const APP_VER = '2.16';
 const $ver = $('#ver'); if ($ver) $ver.textContent = 'v' + APP_VER;
 const isStandalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
